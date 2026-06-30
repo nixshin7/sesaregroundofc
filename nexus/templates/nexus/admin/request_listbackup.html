@@ -1,0 +1,297 @@
+{% extends 'nexus/base.html' %}
+{% block navbar %}{% include 'nexus/main_navbar.html' %}{% endblock navbar %}
+
+{% block content %}
+<link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #050505;
+        color: white;
+    }
+
+    .page-wrapper {
+        padding-top: 4rem;
+        padding-bottom: 6rem;
+        min-height: 100vh;
+    }
+
+    .content-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* Kartice */
+    .admin-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 12px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* Brojač */
+    .member-count {
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 4px;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: 'JetBrains Mono', monospace;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Korisnici */
+    .user-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .user-info h4 {
+        margin: 0;
+        font-size: 14px;
+        letter-spacing: 1px;
+        color: #ffffff;
+    }
+
+    .request-time {
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.4);
+        margin: 4px 0 0 0;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Dugmad */
+    .btn-action {
+        padding: 9px 18px;
+        border-radius: 4px;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+    /* Profil dugme - Light Hover */
+    .btn-profile {
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-profile:hover {
+        background: #f8f9fa;
+        color: #000;
+        border-color: #ffffff;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-reject {
+        background: transparent;
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-reject:hover {
+        background: #ef4444 !important;
+        color: white !important;
+    }
+
+    /* Kruna ikonice */
+    .crown-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        transition: 0.3s;
+    }
+
+    .crown-active {
+        stroke: rgba(255, 255, 255, 0.2);
+        fill: none;
+        transition: 0.3s;
+    }
+
+    .crown-btn:hover .crown-active {
+        stroke: #3b82f6;
+        filter: drop-shadow(0 0 5px #3b82f6);
+    }
+
+    .crown-admin {
+        stroke: #1e40af;
+        fill: #1e40af;
+        transition: 0.3s;
+    }
+
+    .crown-btn:hover .crown-admin {
+        stroke: #ef4444;
+        fill: #ef4444;
+        filter: drop-shadow(0 0 5px #ef4444);
+    }
+
+    /* Strelica */
+    .collapse-trigger {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding-top: 15px;
+        cursor: pointer;
+    }
+
+    .arrow-icon {
+        color: #1e40af;
+        animation: pulseBlue 2s infinite;
+        transition: 0.3s ease;
+    }
+
+    @keyframes pulseBlue {
+
+        0%,
+        100% {
+            transform: scale(1);
+            opacity: 0.4;
+        }
+
+        50% {
+            transform: scale(1.15);
+            opacity: 1;
+            filter: drop-shadow(0 0 8px #1e40af);
+        }
+    }
+
+    .bottom-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(30, 64, 175, 0.4), transparent);
+        margin-top: 10px;
+        display: none;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="content-container">
+
+        <div class="admin-card">
+            <div class="section-header">
+                <span class="section-title" style="color:#ef4444;">Zahtevi na čekanju</span>
+                <span class="member-count" style="color:#ef4444; border-color:rgba(239,68,68,0.2);">{{p_count}}</span>
+            </div>
+            {% for u in pending_users %}
+            <div class="user-item">
+                <div class="user-info">
+                    <h4>@{{u.username}}</h4>
+                    <p class="request-time">Poslato: {{u.date_joined|date:"d.m.Y \u\ H:i"}}</p>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <a href="{% url 'approve_user' u.id %}" class="btn-action"
+                        style="background:#1e40af; color:white;">Odobri</a>
+                    <a href="{% url 'reject_user' u.id %}" class="btn-action btn-reject">Odbij</a>
+                </div>
+            </div>
+            {% empty %}
+            <p style="text-align:center; font-size:11px; opacity:0.3; padding:10px;">Nema zahteva</p>
+            {% endfor %}
+        </div>
+
+        <div class="admin-card">
+            <div class="section-header">
+                <span class="section-title">Aktivni Članovi</span>
+                <span class="member-count">{{a_count}}</span>
+            </div>
+            <div id="activeListContent">
+                {% for u in active_users %}
+                <div class="user-item">
+                    <div class="user-info">
+                        <h4>@{{u.username}}</h4>
+                    </div>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <form action="{% url 'toggle_admin' u.id %}" method="POST" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="crown-btn">
+                                <svg class="crown-active" width="20" height="20" viewBox="0 0 24 24" stroke-width="1.5">
+                                    <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM5 16V19H19V16" />
+                                </svg>
+                            </button>
+                        </form>
+                        <a href="{% url 'profile' u.username %}" class="btn-action btn-profile">Profil</a>
+                        <a href="{% url 'reject_user' u.id %}" class="btn-action btn-reject">Ukloni</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div id="closedDivider" class="bottom-divider"></div>
+            <div class="collapse-trigger" id="toggleActiveList">
+                <svg id="arrowIcon" class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5">
+                    <path d="M18 15l-6-6-6 6" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="admin-card" style="background:rgba(30,64,175,0.03);">
+            <div class="section-header">
+                <span class="section-title" style="color:#60a5fa;">Admini Grupe</span>
+                <span class="member-count"
+                    style="color:#60a5fa; border-color:rgba(96,165,250,0.2);">{{adm_count}}</span>
+            </div>
+            {% for u in admin_users %}
+            <div class="user-item">
+                <div class="user-info">
+                    <h4 style="color:#60a5fa;">@{{u.username}}</h4>
+                </div>
+                <div style="display:flex; gap:12px; align-items:center;">
+                    <form action="{% url 'toggle_admin' u.id %}" method="POST" style="margin:0;">
+                        {% csrf_token %}
+                        <button type="submit" class="crown-btn">
+                            <svg class="crown-admin" width="20" height="20" viewBox="0 0 24 24" stroke-width="1">
+                                <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM5 16V19H19V16" />
+                            </svg>
+                        </button>
+                    </form>
+                    <a href="{% url 'profile' u.username %}" class="btn-action btn-profile">Profil</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('toggleActiveList').addEventListener('click', function () {
+        const list = document.getElementById('activeListContent');
+        const arrow = document.getElementById('arrowIcon');
+        const divider = document.getElementById('closedDivider');
+        const isHidden = list.style.display === "none";
+        list.style.display = isHidden ? "block" : "none";
+        divider.style.display = isHidden ? "none" : "block";
+        arrow.style.transform = isHidden ? "rotate(0deg)" : "rotate(180deg)";
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,343 @@
+{% extends 'nexus/base.html' %}
+
+{% block navbar %}
+{% include 'nexus/main_navbar/main_navbar.html' %}
+{% endblock navbar %}
+
+{% block content %}
+<link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+
+<style>
+    /* Globalni stilovi */
+    body {
+        font-family: 'Outfit', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        background-color: #050505;
+    }
+
+    #main-content {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
+
+    .page-wrapper {
+        padding-top: 6rem;
+        padding-bottom: 4rem;
+        min-height: 100vh;
+        color: white;
+    }
+
+    .content-container {
+        max-width: 1024px;
+        margin: 0 auto;
+        width: 100%;
+        padding: 0 1.5rem;
+        position: relative;
+    }
+
+    /* Pulsiranje ikonice */
+    @keyframes pulse-blue {
+        0% {
+            transform: scale(1);
+            opacity: 0.8;
+            box-shadow: 0 0 0 0 rgba(30, 64, 175, 0.7);
+        }
+
+        70% {
+            transform: scale(1.1);
+            opacity: 1;
+            box-shadow: 0 0 0 8px rgba(30, 64, 175, 0);
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 0.8;
+        }
+    }
+
+    .pulse-circle {
+        width: 38px;
+        height: 38px;
+        background: #1e40af;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse-blue 2s infinite ease-in-out;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        color: white;
+    }
+
+    /* Banner */
+    .profile-banner {
+        height: 320px;
+        width: 100%;
+        position: relative;
+        border-radius: 4px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        margin-top: 2rem;
+        cursor: pointer;
+    }
+
+    .profile-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .banner-edit-icon {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 50;
+    }
+
+    /* Profilna slika */
+    .profile-info-section {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: -80px;
+        z-index: 10;
+    }
+
+    .profile-pic-container {
+        width: 160px;
+        height: 160px;
+        border-radius: 9999px;
+        border: 4px solid #ffffff;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        position: relative;
+        cursor: pointer;
+    }
+
+    .pic-edit-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 50;
+    }
+
+    /* Tipografija */
+    .username-display {
+        font-family: 'Outfit', sans-serif;
+        font-size: 2.5rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        text-transform: lowercase;
+        margin-top: 1.5rem;
+        color: white;
+    }
+
+    .bio-input {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px dashed rgba(30, 64, 175, 0.4);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        margin-top: 1.5rem;
+        width: 100%;
+        max-width: 350px;
+        border-radius: 6px;
+    }
+
+    .bio-input:focus {
+        border-style: solid;
+        border-color: #1e40af;
+        outline: none;
+        background: rgba(30, 64, 175, 0.08);
+    }
+
+    /* Dugmad */
+    .action-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 1.5rem;
+    }
+
+    .btn-action {
+        padding: 10px 25px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition: 0.3s;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+    }
+
+    .btn-save {
+        background: #1e40af;
+        color: white;
+        border: none;
+    }
+
+    .btn-cancel {
+        background: transparent;
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Grid i Blur */
+    .blur-zone {
+        filter: blur(10px);
+        opacity: 0.2;
+        pointer-events: none;
+        transition: 0.5s;
+    }
+
+    .insta-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-top: 2.5rem;
+    }
+
+    @media (min-width: 768px) {
+        .insta-grid {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+    }
+
+    .square-item {
+        position: relative;
+        width: 100%;
+        padding-top: 100%;
+        background: #0a0a0a;
+        overflow: hidden;
+        border-radius: 4px;
+    }
+
+    .square-item img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .tab-btn {
+        background: transparent;
+        border: none;
+        padding: 1rem 0;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        font-size: 11px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.3);
+    }
+
+    .hidden-input {
+        display: none;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="content-container">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="profile-banner" onclick="document.getElementById('banner_file').click()">
+                {% if profile.banner %}
+                <img id="banner-preview" src="{{ profile.banner.url }}">
+                {% else %}
+                <img id="banner-preview" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070">
+                {% endif %}
+
+                <div class="banner-edit-icon">
+                    <div class="pulse-circle">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                            <circle cx="12" cy="13" r="4" />
+                        </svg>
+                    </div>
+                </div>
+                <input type="file" name="banner" id="banner_file" class="hidden-input"
+                    onchange="previewImage(this, 'banner-preview')">
+            </div>
+
+            <div class="profile-info-section">
+                <div class="profile-pic-container" onclick="document.getElementById('profile_file').click()">
+                    {% if profile.profile_pic %}
+                    <img id="profile-preview" src="{{ profile.profile_pic.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <img id="profile-preview"
+                        src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=1887"
+                        class="w-full h-full object-cover">
+                    {% endif %}
+
+                    <div class="pic-edit-icon">
+                        <div class="pulse-circle" style="width: 32px; height: 32px;">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2.5">
+                                <path d="M12 20h9" />
+                                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                            </svg>
+                        </div>
+                    </div>
+                    <input type="file" name="profile_pic" id="profile_file" class="hidden-input"
+                        onchange="previewImage(this, 'profile-preview')">
+                </div>
+
+                <div class="text-center w-full flex flex-col items-center">
+                    <h1 class="username-display">{{ user.username }}</h1>
+
+                    <input type="text" name="bio" class="bio-input" value="{{ profile.bio|default:'' }}"
+                        placeholder="UNESITE VAŠ BIO...">
+
+                    <div class="action-buttons">
+                        <a href="{% url 'profile' user.username %}" class="btn-action btn-cancel">Otkaži</a>
+                        <button type="submit" class="btn-save btn-action">Sačuvaj</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="blur-zone">
+            <div class="mt-20 border-b border-white/5 flex justify-center gap-12">
+                <button class="tab-btn">Slike</button>
+                <button class="tab-btn">Video</button>
+            </div>
+
+            <div class="insta-grid">
+                {% for i in "123456" %}
+                <div class="square-item">
+                    <img src="https://picsum.photos/800/800?random={{i}}">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function previewImage(input, previewId) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById(previewId).src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+{% endblock %}

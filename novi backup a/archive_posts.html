@@ -1,0 +1,46 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block content %}
+
+{% include 'nexus/main_navbar/main_navbar.html' %}
+
+<link rel="stylesheet" href="{% static 'nexus/css/post_card.css' %}">
+<link rel="stylesheet" href="{% static 'nexus/css/archive_posts.css' %}">
+
+<div class="min-h-screen font-['Sniglet']">
+
+    <!-- HEADER (UVJEK VIDLJIV) -->
+    {% include 'nexus/archive_posts/all_archive_posts.html' %}
+
+    <!-- LOADER OVERLAY -->
+    {% include 'nexus/archive_posts/archive_loader.html' %}
+
+    <!-- GRID WRAPPER (SKRIVEN INITIALLY) -->
+    <div id="posts-wrapper" class="hidden pb-20">
+
+        <div class="custom-archive-grid" id="main-grid"
+             data-active-filter="{{ active_filter|default:'all' }}">
+
+            {% for post in feed %}
+                <div class="post-card-item real-post"
+                     data-type="{% if post.video_fajl or '.mp4' in post.fajl.url|lower or '.mov' in post.fajl.url|lower %}video{% else %}image{% endif %}">
+
+                    {% include 'nexus/post_section/post_main_card.html' %}
+
+                </div>
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    window.DJANGO_ACTIVE_FILTER = "{{ active_filter|default:'all' }}";
+</script>
+
+<script src="{% static 'nexus/js/archive.js' %}"></script>
+<script src="{% static 'nexus/js/loader.js' %}"></script>
+
+{% endblock %}

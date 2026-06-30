@@ -1,0 +1,28 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'nexus/css/profile.css' %}">
+<link rel="stylesheet" href="{% static 'nexus/css/access.css' %}">
+
+<div class="profile-fixed-bg">
+    <img src="/media/wallpepers/sung_jinwoo.jpg" alt="Background">
+</div>
+
+<div class="profile-overlay"></div>
+
+<div class="max-w-5xl mx-auto px-4 pt-4">
+    {# Hero sekcija #}
+    {% include 'nexus/profiles/includes/profile_hero_section.html' %}
+
+    {# Tabovi I SADRŽAJ - Sve ide u jedan fajl radi lakše kontrole #}
+    {% include 'nexus/profiles/includes/profile_tabs_section.html' %}
+</div>
+
+{# Modali #}
+{% include 'nexus/profiles/includes/add_post_modal.html' %}
+
+<script type="module" src="{% static 'nexus/js/profile.js' %}"></script>
+<script src="{% static 'nexus/js/music_picker.js' %}"></script>
+<script type="module" src="{% static 'nexus/js/post_card/post_card_manager.js' %}"></script>
+{% endblock %}

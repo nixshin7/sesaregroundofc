@@ -1,0 +1,65 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block content %}
+<script>
+    // Hvatanje timestamp-a iz Django context-a (main_view)
+    window.latestPostTimestamp = "{{ latest_timestamp|escapejs }}";
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #050505;
+        color: white;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .sg-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sg-card:hover {
+        border-color: rgba(30, 64, 175, 0.3);
+        background: rgba(30, 64, 175, 0.02);
+    }
+
+    .meta-text {
+        font-family: 'JetBrains Mono', monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+    }
+</style>
+
+<div id="top" class="min-h-screen pb-20">
+    {% include 'nexus/includes/main_dashboard_stats.html' %}
+    
+    {% include 'nexus/includes/section_posts.html' %}
+    
+    {% include 'nexus/includes/archives.html' %}
+    {% include 'nexus/includes/member_list.html' %}
+
+    <a href="#top"
+        class="fixed bottom-10 right-10 w-14 h-14 bg-black border border-white/10 text-white flex items-center justify-center hover:bg-[#1e40af] hover:border-[#1e40af] transition-all z-[120] backdrop-blur-md">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </a>
+</div>
+{% endblock %}

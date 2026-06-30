@@ -1,0 +1,477 @@
+/* ==========================================================
+   1. GLOBALNE I NASLOVNE KOMPONENTE
+   ========================================================== */
+
+.section-title {
+    font-weight: 400 !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem !important;
+    color: white;
+    text-align: center;
+    display: block;
+    width: 100%;
+    contain: layout paint;
+}
+
+.nexus-feed-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    contain: layout;
+    transition: visibility 0.2s;
+}
+
+/* ==========================================================
+   2. GRID KARTICE (POST ITEM) - FIXED GLITCH
+   ========================================================== */
+
+.post-card-item {
+    margin: 0 !important;
+    flex-shrink: 0;
+
+    /* 🔥 KLJUČNI FIX */
+    position: relative;
+    isolation: isolate;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+}
+
+.post-item {
+    background: rgba(15, 15, 15, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.25s ease;
+
+    content-visibility: auto;
+    contain-intrinsic-size: 320px 450px;
+}
+
+/* 🔥 FIX ZA HOVER GLITCH */
+.post-card-item.real-post {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transform-origin: center center;
+}
+
+
+/* fallback hover unutra (ako ima .post-item wrapper) */
+.post-item:hover {
+    transform: translateY(-6px) translateZ(0);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+
+.author-wrapper:hover .profile-ring {
+    border-color: #1e40af !important;
+    transform: scale(1.05);
+}
+
+.author-wrapper:hover .author-name {
+    color: #3b82f6 !important;
+}
+
+
+
+.profile-ring{
+    border:2px solid #fff;
+    box-sizing:border-box;
+    transition:border-color .3s ease, transform .3s ease;
+}
+
+.author-name{
+    transition:color .3s ease;
+}
+
+.author-wrapper:hover .profile-ring{
+    border-color:#1e40af;
+    transform:scale(1.05);
+}
+
+.author-wrapper:hover .author-name{
+    color:#3b82f6;
+}
+
+/* ==========================================================
+   FILTER FIX
+   ========================================================== */
+
+.post-card-item.force-hide,
+#main-grid[data-active-filter="video"] .post-card-item[data-type="image"],
+#posts-wrapper[data-active-filter="video"] .post-card-item[data-type="image"],
+#main-grid[data-active-filter="image"] .post-card-item[data-type="video"],
+#posts-wrapper[data-active-filter="image"] .post-card-item[data-type="video"] {
+    display: none !important;
+}
+
+#main-grid[data-active-filter="all"] .post-card-item,
+#posts-wrapper[data-active-filter="all"] .post-card-item {
+    display: block !important;
+}
+
+/* ==========================================================
+   MODAL (NE DIRANO)
+   ========================================================== */
+
+.modal {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.25s;
+    will-change: opacity;
+    contain: strict;
+    z-index: 999;
+}
+
+.modal-toggle:checked + .modal {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* ==========================================================
+   MEDIA
+   ========================================================== */
+
+#post-media-content {
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    aspect-ratio: 16 / 9;
+}
+
+/* ==========================================================
+   MOBILE FIX (bitno za flicker)
+   ========================================================== */
+
+@media (max-width: 768px) {
+    .post-card-item.real-post:hover {
+        transform: scale(1.01); /* manje agresivno na mobile */
+    }
+
+    .post-item {
+        backdrop-filter: none !important;
+    }
+}
+
+
+/* ==========================================================
+   MOBILE RESPONSIVE ONLY (<= 425px)
+   ========================================================== */
+
+@media (max-width: 425px) {
+
+    /* ======================================================
+       CARD PADDING BALANCE
+       ====================================================== */
+
+    .post-item .p-5 {
+        padding: 14px 14px 12px 14px !important; /* simetrično */
+    }
+
+    /* ======================================================
+       AUTHOR WRAPPER (BALANCED LEFT/RIGHT SPACE)
+       ====================================================== */
+
+    .author-wrapper {
+        width: 100%;
+        gap: 10px;
+        align-items: center;
+    }
+
+    /* profilna malo manja */
+    .profile-ring {
+        width: 32px !important;
+        height: 32px !important;
+    }
+
+    /* ime korisnika */
+    .author-name {
+        font-size: 11.5px !important;
+        line-height: 1.1;
+        letter-spacing: 0.03em;
+    }
+
+    /* ======================================================
+       DATUM (MINIMAL EMPHASIS)
+       ====================================================== */
+
+    .author-wrapper span {
+        font-size: 8px !important;
+        opacity: 0.45;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ======================================================
+       TITLE SMALLER
+       ====================================================== */
+
+    .post-item h3 {
+        font-size: 13px !important;
+        margin-bottom: 14px !important;
+    }
+
+    /* ======================================================
+       ICON BAR (COMPACT BUT TOUCH FRIENDLY)
+       ====================================================== */
+
+    .post-item .flex.items-center.text-white\/40 {
+        justify-content: space-between !important;
+        gap: 2px;
+        width: 100%;
+    }
+
+    .post-item .group\/like,
+    .post-item .group\/comment,
+    .post-item .group\/save {
+        flex: 1;
+        padding: 10px 0;
+    }
+
+    .post-item .material-icons {
+        font-size: 23px !important;
+    }
+
+    .post-item span[id^="like-count"],
+    .post-item span[id^="comment-count"] {
+        font-size: 20px !important;
+    }
+
+    /* ======================================================
+       VIEWS (EYE FIX)
+       ====================================================== */
+
+    .post-item .text-white\/20 {
+        min-width: 40px;
+        justify-content: flex-end;
+    }
+
+    .post-item .text-white\/20 .material-icons {
+        font-size: 22px !important;
+    }
+
+    .post-item .text-white\/20 span {
+        font-size: 9px !important;
+    }
+}
+
+/* ==========================================================
+   EXTRA SMALL DEVICES (<= 360px)
+   ========================================================== */
+
+@media (max-width: 360px) {
+
+    .post-item .p-5 {
+        padding: 12px !important;
+    }
+
+    .author-name {
+        font-size: 11px !important;
+    }
+
+    .profile-ring {
+        width: 30px !important;
+        height: 30px !important;
+    }
+
+    .post-item .material-icons {
+        font-size: 15px !important;
+    }
+
+    .post-item .group\/like,
+    .post-item .group\/comment,
+    .post-item .group\/save {
+        padding: 4px 0;
+    }
+}
+
+
+/* ==========================================================
+   FINAL FIX: 425–426px ICON CUT + DATE CLEAN
+   ========================================================== */
+
+/* -------------------------
+   DATE CLEAN (NO TEXT)
+-------------------------- */
+.post-date {
+    font-size: 8px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* -------------------------
+   FIX FLEX HEADER STABILITY
+-------------------------- */
+.author-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.author-wrapper .flex.flex-col {
+    min-width: 0;
+    flex: 1;
+}
+
+
+/* NAME SAFE */
+.author-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (min-width: 426px) and (max-width: 480px) {
+
+    /* RESET ICON SIZE – vrati na desktop izgled */
+    .post-item .material-icons {
+        font-size: 19px !important;
+    }
+
+    /* RESET CONTAINERS da ne “smanjuju” layout */
+    .post-item .group\/like,
+    .post-item .group\/comment,
+    .post-item .group\/save {
+        flex: initial !important;
+        min-width: auto !important;
+        padding: 0 7px !important; /* isto kao desktop */
+    }
+
+    /* brojke isto kao desktop */
+    .post-item span[id^="like-count"],
+    .post-item span[id^="comment-count"] {
+        font-size: 11px !important;
+    }
+
+    /* eye icon fix */
+    .post-item .text-white\/20 .material-icons {
+        font-size: 17px !important;
+    }
+}
+
+/* -------------------------
+   425px TIGHT MODE
+-------------------------- */
+@media (max-width: 425px) {
+
+    .post-item .flex.items-center.text-white\/40 {
+        gap: 0;
+    }
+
+    .post-item span[id^="like-count"],
+    .post-item span[id^="comment-count"] {
+        font-size: 9px !important;
+    }
+}
+
+/* -------------------------
+   320px EDGE CASE FIX
+-------------------------- */
+@media (max-width: 320px) {
+
+    .post-item .material-icons {
+        font-size: 15px !important;
+    }
+
+    .author-date {
+        font-size: 7px !important;
+    }
+}
+
+
+@media (max-width: 425px) {
+    .post-date {
+        font-size: 8px !important;
+        opacity: 0.35;
+        white-space: nowrap;
+    }
+}
+
+/* FIX za 320px da ništa ne “pojede” desni rub */
+@media (max-width: 320px) {
+    .post-item {
+        margin: 0 6px !important;
+        border-radius: 14px;
+    }
+
+    .post-item .p-5 {
+        padding: 10px !important;
+    }
+
+    .post-item .flex.items-center.mb-4 {
+        overflow: hidden;
+    }
+}
+
+
+
+@media (max-width: 425px) {
+    .post-item .group\/like,
+    .post-item .group\/comment,
+    .post-item .group\/save {
+        min-width: 0;
+        flex: 1 1 0;
+    }
+
+    .post-item .flex.items-center.text-white\/40 {
+        overflow: visible;
+    }
+}
+
+
+@media (min-width: 480px) and (max-width: 600px){ 
+        /* RESET CONTAINERS da ne “smanjuju” layout */
+    .post-item .group\/like,
+    .post-item .group\/comment,
+    .post-item .group\/save {
+        flex: initial !important;
+        min-width: auto !important;
+        padding: 0 7px !important; /* isto kao desktop */
+    }
+
+        .post-item .material-icons {
+        font-size: 18px !important;
+    }
+}
+
+
+@media (max-width: 425px) {
+    .nexus-feed-container {
+        padding: 10px 0px !important; /* 👈 KLJUČ */
+        gap: 8px; /* malo tighter spacing između kartica */
+    }
+}

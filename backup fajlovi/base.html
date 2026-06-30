@@ -1,0 +1,321 @@
+{% load static %}
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="sr" class="bg-black">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SESAREGROUND{% endblock %}</title>
+    {% tailwind_css %}
+    
+    <link rel="stylesheet" href="{% static 'nexus/css/post_card.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400;700&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root { 
+            --accent-blue: #3b82f6; 
+            --main-py: 3rem;   
+            --main-px: 1.5rem; 
+        }
+        
+        @media (min-width: 768px) {
+            :root { --main-py: 5rem; }
+        }
+
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background-color: #000; 
+            color: white;
+            margin: 0;
+        }
+
+        body.menu-open { overflow: hidden; }
+
+        .brand-text { font-family: 'Sniglet', system-ui; font-weight: 400; }
+        .mono-text { font-family: 'JetBrains Mono', monospace; }
+
+        /* NAVBAR */
+        .glass-navbar {
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(25px) saturate(200%);
+            -webkit-backdrop-filter: blur(25px) saturate(200%);
+        }
+
+        .btn-glow-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-glow-hover:hover, .btn-glow-hover:active {
+            background: linear-gradient(90deg, #1e40af, #3b82f6, #93c5fd, #3b82f6, #1e40af);
+            background-size: 200% auto;
+            animation: sync-glow 2s linear infinite;
+            border-color: transparent;
+            color: white !important;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-access { border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; }
+
+        .ground-glow {
+            font-weight: 400;
+            background: linear-gradient(90deg, #3b82f6 0%, #1e40af 40%, #93c5fd 50%, #1e40af 60%, #3b82f6 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: sync-glow 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .scan-line-container {
+            position: relative;
+            overflow: hidden;
+            height: 1px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .scan-line-active {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent 0%, #1e40af 40%, #93c5fd 50%, #1e40af 60%, transparent 100%);
+            animation: sync-line 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes sync-line { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        @keyframes sync-glow { 0% { background-position: 200% center; } 100% { background-position: 0% center; } }
+
+        /* --- OPTIMIZOVAN KURSOR (NE BLOKIRA KLIKOVE) --- */
+        @media (min-width: 1025px) {
+            html, body { cursor: none !important; }
+            a, button, .post-item, .like-container, i, input, select, textarea, [onclick], .modal, .modal-box { 
+                cursor: none !important; 
+            }
+
+            .custom-cursor, .cursor-glow {
+                position: fixed;
+                top: 0; left: 0;
+                pointer-events: none !important; /* Klikovi prolaze kroz kursor */
+                will-change: transform;
+                z-index: 10000000;
+            }
+
+            .custom-cursor {
+                width: 8px;
+                height: 8px;
+                background-color: #3b82f6;
+                border-radius: 50%;
+            }
+
+            .cursor-glow {
+                width: 32px;
+                height: 32px;
+                border: 1px solid rgba(59, 130, 246, 0.3);
+                border-radius: 50%;
+                transition: width 0.3s, height 0.3s, background 0.3s, border-color 0.3s, box-shadow 0.3s;
+                box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+            }
+
+            .cursor-active {
+                width: 55px !important;
+                height: 55px !important;
+                background: rgba(59, 130, 246, 0.1);
+                border-color: rgba(59, 130, 246, 0.6);
+                box-shadow: 0 0 25px rgba(59, 130, 246, 0.3);
+            }
+        }
+
+        /* MOBILNI MENI */
+        #mobile-menu {
+            position: fixed; inset: 0; width: 100%; height: 100vh; background-color: #000; z-index: 115;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); opacity: 0; visibility: hidden; pointer-events: none; overflow: hidden;
+        }
+
+        .mobile-menu-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(to right, rgba(59, 130, 246, 0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+            background-size: 60px 60px; background-position: center center; z-index: -1;
+        }
+
+        .mobile-menu-overlay { position: absolute; inset: 0; background: radial-gradient(circle at center, transparent 10%, rgba(0,0,0,0.85) 70%, #000 100%); z-index: -1; }
+        #mobile-menu.active { opacity: 1; visibility: visible; pointer-events: auto; }
+        .mobile-nav-btn { position: relative; z-index: 10; backdrop-filter: blur(8px); background: rgba(255, 255, 255, 0.02); }
+
+        #main-content, footer, .footer-line-container { transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .footer-line-container { width: 100%; display: flex; justify-content: center; position: relative; z-index: 20; background: #000; }
+        .footer-line-gradient { width: 65%; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-blue), transparent); opacity: 0.6; }
+        .footer-glow { background: #000 !important; border-top: 1px solid rgba(255, 255, 255, 0.05); position: relative; z-index: 20; }
+    </style>
+</head>
+
+<body class="antialiased min-h-screen flex flex-col overflow-x-hidden">
+    <div class="custom-cursor"></div>
+    <div class="cursor-glow"></div>
+
+    {% block navbar %}
+        {% if request.resolver_match.url_name == 'home' or request.resolver_match.url_name == 'login' or request.resolver_match.url_name == 'access' %}
+            <nav class="fixed top-0 w-full z-[150] glass-navbar">
+                <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+                    <a href="/" class="no-underline relative z-[160]">
+                        <span class="brand-text uppercase text-[18px] sm:text-[22px] tracking-wider text-white">
+                            SESARE<span class="ground-glow">GROUND</span>
+                        </span>
+                    </a>
+                    
+                    <div class="hidden md:flex items-center gap-6">
+                        <a href="{% url 'login' %}" class="btn-glow-hover mono-text text-[11px] px-8 py-3 rounded-sm text-white/80 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                            Prijavi se
+                        </a>
+                        <a href="{% url 'access' %}" class="btn-glow-hover btn-access mono-text text-[11px] px-8 py-3 rounded-sm flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                            Pristupi Grupi
+                        </a>
+                    </div>
+
+                    <div class="md:hidden relative z-[160]">
+                        <label class="btn btn-ghost btn-circle swap swap-rotate text-white">
+                            <input type="checkbox" id="mobile-menu-toggle" />
+                            <svg class="swap-off fill-current w-6 h-6" viewBox="0 0 512 512"><path d="M64,384H448V341.33H64Zm0-106.67H448V234.67H64ZM64,128v42.67H448V128Z"/></svg>
+                            <svg class="swap-on fill-current w-6 h-6" viewBox="0 0 512 512"><polygon points="400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49"/></svg>
+                        </label>
+                    </div>
+                </div>
+                <div class="scan-line-container">
+                    <div class="scan-line-active"></div>
+                </div>
+            </nav>
+
+            <div id="mobile-menu">
+                <div class="mobile-menu-grid"></div>
+                <div class="mobile-menu-overlay"></div>
+                <a href="{% url 'login' %}" class="mobile-nav-btn btn-glow-hover mono-text text-[13px] px-8 py-4 rounded-sm text-white flex items-center gap-3 w-64 justify-center">Prijavi se</a>
+                <a href="{% url 'access' %}" class="mobile-nav-btn btn-glow-hover btn-access mono-text text-[13px] px-8 py-4 rounded-sm flex items-center gap-3 w-64 justify-center">Pristupi Grupi</a>
+            </div>
+            <div class="h-[97px]"></div>
+        {% else %}
+            {% include 'nexus/main_navbar.html' %}
+        {% endif %}
+    {% endblock navbar %}
+
+    <main id="main-content" class="flex-grow pt-8 pb-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <div id="footer-wrap"> 
+        <div class="footer-line-container">
+            <div class="footer-line-gradient"></div>
+        </div>
+        <footer class="footer-glow py-16">
+            <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-12">
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="brand-text text-[14px] tracking-[0.4em] text-white mb-2 uppercase">SESARE<span class="text-blue-500">GROUND</span></div>
+                    <div class="mono-text text-[10px] uppercase text-white/60 tracking-wider">© 2026 Sva prava zadržana</div>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="text-[8px] uppercase tracking-[0.5em] text-white/50 mb-1">Dizajnirao i sproveo</div>
+                    <div class="mono-text text-[12px] text-blue-400 font-bold tracking-[0.2em] uppercase">NIXSHIN7</div>
+                </div>
+                <div class="flex items-center gap-4 bg-white/[0.05] px-6 py-3 rounded-full border border-white/10">
+                    <div class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-40"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                    </div>
+                    <span class="mono-text text-[10px] uppercase tracking-[0.2em] text-white/90">Status: <span class="text-green-400 font-bold">Online</span></span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        /* --- UI KONTROLE --- */
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mainContent = document.getElementById('main-content');
+        const footerWrap = document.getElementById('footer-wrap');
+        const body = document.body;
+
+        function updateUI() {
+            if (toggle && toggle.checked) {
+                mobileMenu.classList.add('active');
+                if(mainContent) mainContent.style.filter = "blur(20px) brightness(0.2)";
+                if(footerWrap) footerWrap.style.filter = "blur(20px) brightness(0.2)";
+                body.classList.add('menu-open');
+            } else if (toggle) {
+                mobileMenu.classList.remove('active');
+                if(mainContent) mainContent.style.filter = "none";
+                if(footerWrap) footerWrap.style.filter = "none";
+                body.classList.remove('menu-open');
+            }
+        }
+
+        if (toggle) toggle.addEventListener('change', updateUI);
+
+        /* --- LIGHTWEIGHT GPU KURSOR --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.innerWidth <= 1024) return;
+
+            const cursor = document.querySelector('.custom-cursor');
+            const glow = document.querySelector('.cursor-glow');
+            
+            // Osiguravamo da je kursor na samom vrhu DOM-a
+            document.body.appendChild(cursor);
+            document.body.appendChild(glow);
+
+            let mouseX = 0, mouseY = 0;
+            let cursorX = 0, cursorY = 0;
+            let glowX = 0, glowY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            }, { passive: true });
+
+            function animate() {
+                // Brži i lakši "smoothing" (0.25 i 0.15)
+                cursorX += (mouseX - cursorX) * 0.25;
+                cursorY += (mouseY - cursorY) * 0.25;
+                glowX += (mouseX - glowX) * 0.15;
+                glowY += (mouseY - glowY) * 0.15;
+
+                cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+                glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0) translate(-50%, -50%)`;
+
+                requestAnimationFrame(animate);
+            }
+            requestAnimationFrame(animate);
+
+            // Hover efekti preko delegacije (najbrži metod)
+            document.addEventListener('mouseover', (e) => {
+                if (e.target.closest('a, button, input, textarea, .post-item, .like-container, [onclick]')) {
+                    glow.classList.add('cursor-active');
+                }
+            });
+
+            document.addEventListener('mouseout', (e) => {
+                if (e.target.closest('a, button, input, textarea, .post-item, .like-container, [onclick]')) {
+                    glow.classList.remove('cursor-active');
+                }
+            });
+
+            // Vizuelni feedback na klik bez menjanja transform baze
+            document.addEventListener('mousedown', () => {
+                cursor.style.opacity = "0.5";
+                glow.style.borderColor = "rgba(59, 130, 246, 0.9)";
+            });
+            document.addEventListener('mouseup', () => {
+                cursor.style.opacity = "1";
+                glow.style.borderColor = "rgba(59, 130, 246, 0.3)";
+            });
+        });
+    </script>
+</body>
+</html>

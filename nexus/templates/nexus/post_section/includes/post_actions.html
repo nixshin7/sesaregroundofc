@@ -1,0 +1,14 @@
+<div class="flex items-center gap-4">
+    <div class="like-container" onclick="event.stopPropagation(); handleLike('{{ post.id }}', '{% if '.mp4' in type or '.mov' in type %}video{% else %}image{% endif %}')">
+        <i id="like-icon-{{ post.id }}" 
+           class="{% if user in post.likes.all %}fa-solid active-red{% else %}fa-regular text-white/50{% endif %} fa-heart"></i>
+        
+        <span id="like-count-{{ post.id }}" class="like-count">
+            {{ post.likes.count }}
+        </span>
+    </div>
+
+    <i id="save-icon-{{ post.id }}" 
+       onclick="event.stopPropagation(); handleSave('{{ post.id }}', '{% if '.mp4' in type or '.mov' in type %}video{% else %}image{% endif %}')"
+       class="{% if user in post.saves.all %}fa-solid text-yellow-100{% else %}fa-regular text-white/50{% endif %} fa-bookmark transition-colors"></i>
+</div>

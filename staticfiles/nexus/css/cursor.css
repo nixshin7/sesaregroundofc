@@ -1,0 +1,139 @@
+/* cursor.css */
+
+@media (min-width: 1025px) {
+
+    /* 1. SAKRIVANJE SISTEMSKOG KURSORA - Dodati i dialog/backdrop da ne "probija" */
+    html,
+    body,
+    body *,
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    .post-item,
+    .like-container,
+    i,
+    span,
+    div,
+    img,
+    video,
+    dialog,
+    dialog *,
+    dialog::backdrop {
+        cursor: none !important;
+    }
+
+    /* 2. ZAJEDNIČKI STILOVI - BRUTALNA GPU IZOLACIJA */
+    .custom-cursor,
+    .cursor-glow {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        pointer-events: none !important;
+        will-change: transform;
+        z-index: 2147483647 !important;
+
+        /* Forsiranje čistog 2D GPU sloja bez suvišne 3D logike */
+        backface-visibility: hidden;
+        transform: translateZ(0);
+    }
+
+    /* 3. OSNOVNA TAČKA */
+    .custom-cursor {
+        width: 10px;
+        height: 10px;
+        background-color: #3b82f6;
+        border-radius: 50%;
+        /* KLJUČNO: Eksplicitno kažemo da transform traje 0 sekundi */
+        transition:
+            transform 0s linear,
+            width 0.2s ease-out,
+            height 0.2s ease-out,
+            background-color 0.2s ease-out,
+            border-radius 0.2s ease-out,
+            opacity 0.2s ease-out;
+    }
+
+    /* 4. TRANSFORMACIJA U STRELICU (Hover stanje) */
+    .cursor-glow.cursor-active+.custom-cursor {
+        background-color: transparent !important;
+        border-radius: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+        border-left: 8px solid transparent !important;
+        border-right: 8px solid transparent !important;
+        border-bottom: 16px solid #3b82f6 !important;
+        /* Transformacijom upravlja JS, ovde samo dodajemo GPU optimizaciju */
+        transform: translate3d(-50%, -50%, 0) scale(1.4) translateY(-5px) !important;
+    }
+
+    /* 5. GLOW (Prsten oko kursora) */
+    .cursor-glow {
+        width: 35px;
+        height: 35px;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 50%;
+        /* OPTIMIZACIJA: Izbačen 'all'. 
+           Transition NE SME da sadrži 'transform' jer ga JS ažurira 60 puta u sekundi. */
+        transition:
+            width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+            height 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+            background-color 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    /* 6. AKTIVNO STANJE (Kada je miš iznad linka) */
+    .cursor-active {
+        width: 65px !important;
+        height: 65px !important;
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.8) !important;
+        box-shadow: 0 0 25px rgba(59, 130, 246, 0.3);
+    }
+}
+
+
+/* Ekstremna optimizacija za rad unutar modala */
+#post_modal_daisy .custom-cursor,
+#post_modal_daisy .cursor-glow {
+    /* Isključujemo sve što može da koči renderovanje unutar modala */
+    transition: transform 0s !important;
+    mix-blend-mode: normal !important;
+    filter: none !important;
+}
+
+/* Smanji blur na modalu ako laguje - md je pretežak za neke browsere */
+.backdrop-blur-md {
+    backdrop-filter: blur(4px) !important;
+    -webkit-backdrop-filter: blur(4px) !important;
+}
+
+
+/* cursor.css */
+.custom-cursor,
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 999999;
+    will-change: transform;
+    /* Ključno: Najavljuje GPU-u promenu */
+    /* IZBEGAVAJ transition: all ili transition: transform */
+    transition: opacity 0.3s, background 0.3s, width 0.3s, height 0.3s;
+}
+
+/* Smanji blur na modalu jer on guši kursor */
+.modal-backdrop {
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+    transition: none !important;
+    /* Brže otvaranje bez laga */
+}
+
+/* Kada je modal otvoren, kursor mora biti iznad svega i bez ikakvog filtera */
+#post-modal:checked~* .custom-cursor {
+    mix-blend-mode: normal !important;
+}

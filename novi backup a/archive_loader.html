@@ -1,0 +1,16 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'nexus/css/archive_loader.css' %}">
+
+<!-- FULL SCREEN OVERLAY -->
+<div id="grid-loader"
+     class="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/90 backdrop-blur-sm">
+
+    <div class="loader-wrapper">
+        <i class="fa-solid fa-circle-notch loader-icon text-4xl text-blue-500 animate-spin"></i>
+    </div>
+
+    <div class="loading-text text-white/40 uppercase text-[11px] font-normal tracking-[0.2em] font-['Sniglet'] mt-3">
+        Učitavanje arhive...
+    </div>
+
+</div>

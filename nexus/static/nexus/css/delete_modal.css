@@ -1,0 +1,101 @@
+/* --- ANIMACIJE (SA GPU INTEGRACIJOM) --- */
+@keyframes modal-in {
+    0% {
+        opacity: 0;
+        /* translate3d aktivira GPU bez seckanja */
+        transform: translate3d(0, 10px, 0) scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes spin-loader {
+    from {
+        /* translateZ(0) drži spinner na grafičkoj karti tokom okretanja */
+        transform: translateZ(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateZ(0) rotate(360deg);
+    }
+}
+
+/* --- MODAL I STRUKTURA --- */
+.animate-modal-in {
+    animation: modal-in 0.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    will-change: transform, opacity;
+}
+
+#delete-confirm-modal.flex {
+    display: flex !important;
+}
+
+/* --- SL-WINDOW (Glavni prozor) --- */
+.sl-window {
+    /* Umesto translateZ(0) ovde, koristimo ga samo za stabilizaciju */
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- DUGMAD --- */
+.sl-btn-base {
+    border-width: 1px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    /* Da dugmad ne trepere pri hoveru */
+    transform: translateZ(0);
+}
+
+/* --- SPINNER --- */
+.delete-spinner {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(220, 38, 38, 0.1);
+    border-top: 2px solid #dc2626;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.delete-spinner.active {
+    opacity: 1;
+    animation: spin-loader 0.8s linear infinite;
+    will-change: transform;
+}
+
+/* --- PROGRESS BAR (Najveći krivac za lag) --- */
+#delete-progress-bar {
+    /* Širina (width) uvek secka jer CPU mora da računa layout.
+       Zato koristimo scaleX koji radi isključivo preko GPU. */
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+}
+
+/* Stanje dok se brisanje izvršava */
+.form-loading {
+    pointer-events: none;
+    filter: saturate(0.8);
+    opacity: 0.9;
+}
+
+/* Sken-linija */
+.sl-scan-line {
+    transform: translateZ(0);
+    will-change: top;
+}

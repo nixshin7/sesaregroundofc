@@ -1,0 +1,31 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block content %}
+<div id="django-data" 
+     data-username="{{ request.user.username }}" 
+     data-csrf="{{ csrf_token }}" 
+     style="display: none;">
+</div>
+
+<div class="max-w-5xl mx-auto px-4 pt-4">
+    {# Hero sekcija sa avatarom, imenom itd. #}
+    {% include 'nexus/profiles/includes/profile_hero_section.html' %}
+
+    {# Tabovi (Slike, Snimci, Sačuvano) #}
+    {% include 'nexus/profiles/includes/profile_tabs_section.html' %}
+
+    {# Gridovi – svaki fajl već ima svoj ID (content-images, content-videos, content-saved) #}
+    <div class="mt-8">
+        {% include 'nexus/profiles/includes/grid_images.html' %}
+        {% include 'nexus/profiles/includes/grid_videos.html' %}
+        {% include 'nexus/profiles/includes/grid_saved.html' %}
+    </div>
+</div>
+
+{# MODAL ZA PRIKAZ POSTA #} 
+{% include 'nexus/profiles/includes/profile_modal_post_view.html' %}
+
+
+<script src="{% static 'nexus/js/profile.js' %}"></script>
+{% endblock %}

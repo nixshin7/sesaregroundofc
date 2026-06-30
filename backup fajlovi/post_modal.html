@@ -1,0 +1,100 @@
+<div class="relative bg-[#080808] rounded-[1.5rem] overflow-hidden border border-white/[0.05] 
+            hover:border-[#1e40af]/40 transition-all duration-500 flex flex-col w-full max-w-xs mx-auto cursor-pointer" 
+     onclick="openPostModal(
+        '{{ post.fajl.url }}',
+        '{{ post.tip }}',
+        '{{ post.naslov|default:"Bez opisa" }}',
+        '{{ post.id }}',
+        '{{ post.autor.username }}',
+        '{% if post.autor.profile.profile_pic %}{{ post.autor.profile.profile_pic.url }}{% else %}/static/img/default.png{% endif %}',
+        '{% url 'profile' username=post.autor.username %}',
+        '{{ post.datum_objave|date:"d.m.Y H:i" }}',
+        '{% if request.user == post.autor %}true{% else %}false{% endif %}'
+     )">
+    
+    <!-- Slika / Video -->
+    <div class="relative overflow-hidden bg-[#0d0d0d]">
+        {% if post.tip == "video" %}
+            <video src="{{ post.fajl.url }}" 
+                   class="w-full h-56 object-cover" 
+                   muted loop playsinline 
+                   onmouseover="this.play()" 
+                   onmouseout="this.pause()"></video>
+        {% elif post.tip == "slika" %}
+            <img src="{{ post.fajl.url }}" 
+                 alt="{{ post.naslov }}" 
+                 class="w-full h-56 object-cover" />
+        {% endif %}
+        <div class="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-50"></div>
+    </div>
+
+    <!-- Tekstualni deo -->
+    <div class="p-5 flex flex-col bg-[#080808]">
+        <!-- Autor -->
+        <div class="flex items-center gap-3 mb-4 group">
+            <div class="relative shrink-0">
+                <a href="{% url 'profile' username=post.autor.username %}" 
+                   class="block w-10 h-10 rounded-full ring-2 ring-white group-hover:ring-[#1e40af] overflow-hidden bg-[#111] transition-colors">
+                    {% if post.autor.profile.profile_pic %}
+                        <img src="{{ post.autor.profile.profile_pic.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                        <span class="flex items-center justify-center w-full h-full text-white font-bold text-xs uppercase">
+                            {{ post.autor.username|slice:":1" }}
+                        </span>
+                    {% endif %}
+                </a>
+                <!-- Zelena tačka -->
+                <div class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-[#22c55e] border-2 border-[#080808] rounded-full"></div>
+            </div>
+            
+            <div class="flex flex-col min-w-0">
+                <a href="{% url 'profile' username=post.autor.username %}" 
+                   class="text-[13px] font-black text-white uppercase truncate leading-none mb-1 group-hover:text-[#1e40af] transition-colors">
+                    {{ post.autor.username }}
+                </a>
+                <span class="text-[9px] text-white/30 font-bold uppercase tracking-widest">
+                    Objavljeno pre {{ post.datum_objave|timesince }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Naslov -->
+        <h3 class="text-[15px] font-black text-white/90 line-clamp-1 mb-4 hover:text-white transition-colors">
+            {{ post.naslov|default:"Bez naslova" }}
+        </h3>
+
+        <!-- Ikonice -->
+
+    <div class="pt-3 border-t border-white/[0.05] flex items-center justify-between">
+        <div class="flex items-center text-white/30 divide-x divide-white/20">
+            
+            <div class="flex flex-col items-center justify-center px-4 hover:text-red-500 transition-all cursor-pointer group" 
+                onclick="event.stopPropagation(); handleLike('{{ post.id }}', '{{ post.tip }}')">
+                <span id="like-icon-{{ post.id }}" 
+                    class="material-icons text-2xl transition-transform group-active:scale-125 {% if request.user in post.likes.all %}text-red-500{% endif %}">
+                    {% if request.user in post.likes.all %}favorite{% else %}favorite_border{% endif %}
+                </span> 
+                <span id="like-count-{{ post.id }}" class="text-[13px] font-black uppercase tracking-tighter">{{ post.likes.count }}</span>
+            </div>
+
+            <div class="flex flex-col items-center justify-center px-4 hover:text-blue-500 transition-all cursor-pointer group">
+                <span class="material-icons text-2xl transition-transform group-hover:scale-110">chat_bubble_outline</span> 
+                <span id="comment-count-{{ post.id }}" class="text-[13px] font-black uppercase tracking-tighter">{{ post.komentari.count }}</span>
+            </div>
+
+            <div class="flex items-center justify-center px-4 hover:text-yellow-500 transition-all cursor-pointer group"
+                onclick="event.stopPropagation(); handleSave('{{ post.id }}', '{{ post.tip }}')">
+                <span id="save-icon-{{ post.id }}" 
+                    class="material-icons text-2xl transition-transform group-active:scale-125 {% if request.user in post.saves.all %}text-yellow-500{% endif %}">
+                    {% if request.user in post.saves.all %}bookmark{% else %}bookmark_border{% endif %}
+                </span> 
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-1.5 text-white/30 pr-2">
+            <span class="material-icons text-sm">visibility</span>
+            <span class="text-[12px] font-black uppercase tracking-tighter">{{ post.pregledi|default:"0" }}</span>
+        </div>
+    </div>
+        
+</div>

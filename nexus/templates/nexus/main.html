@@ -1,0 +1,35 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'nexus/css/main.css' %}">
+<script src="{% static 'nexus/js/main.js' %}" defer></script>
+
+<script>
+    window.latestPostTimestamp = "{{ latest_timestamp|escapejs }}";
+</script>
+
+<div class="igris-fixed-bg">
+    <img src="/media/wallpepers/sung_jinwoo.jpg" alt="Background" loading="eager" fetchpriority="high">
+</div>
+
+<div class="main-overlay"></div>
+
+<div id="top" class="min-h-screen  relative z-10">
+    {% include 'nexus/includes/main_dashboard_stats.html' %}
+    
+    {% include 'nexus/post_section/posts.html' %}
+    
+    {% include 'nexus/archive_section/archive.html' %}
+    
+    {% include 'nexus/member_section/member_list.html' %}
+
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+        style="z-index: 9999 !important;"
+        class="fixed bottom-10 right-10 w-14 h-14 bg-black/80 border border-white/10 text-white flex items-center justify-center hover:bg-[#1e40af] hover:border-[#1e40af] transition-all backdrop-blur-md">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </button>
+</div>
+{% endblock %}

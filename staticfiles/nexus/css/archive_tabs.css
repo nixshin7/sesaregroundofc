@@ -1,0 +1,79 @@
+/* --- ARHIVA TABOVI (Dugmad za filtriranje) --- */
+.tabs-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 220px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    backdrop-filter: blur(5px);
+}
+
+.tab-btn i {
+    font-size: 14px;
+    width: 18px;
+    text-align: center;
+}
+
+.tab-btn:hover {
+    background: rgba(30, 64, 175, 0.15);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: white;
+}
+
+.tab-btn.active {
+    color: white;
+    background: rgba(30, 64, 175, 0.3);
+    border-color: #1e40af;
+    box-shadow: 0 0 15px rgba(30, 64, 175, 0.2);
+}
+
+/* Brojač unutar dugmeta */
+.tab-count {
+    font-family: monospace;
+    opacity: 0.3;
+    margin-left: auto;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.tab-btn.active .tab-count {
+    opacity: 1;
+    color: #3b82f6;
+}
+
+/* Linija ispod naslova */
+.nav-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #1e40af, transparent);
+    width: 60%;
+    margin: 25px auto 40px auto;
+    opacity: 0.4;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 640px) {
+    .tab-btn {
+        width: 100%;
+        /* Na mobilnom dugmad idu jedno ispod drugog ili se šire */
+        max-width: 300px;
+    }
+}

@@ -1,0 +1,12 @@
+/* member_mobile.css - Mobile Only */
+
+/* Sakrij sve od 4. člana pa nadalje */
+.member-card:nth-child(n+4) {
+    display: none !important;
+}
+
+/* Kada se klikne dugme, prikaži sakrivene kartice uz animaciju */
+.member-card:nth-child(n+4).show-all {
+    display: flex !important;
+    animation: fadeInMember 0.4s ease-out forwards;
+}

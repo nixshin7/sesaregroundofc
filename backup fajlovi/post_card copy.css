@@ -1,0 +1,159 @@
+/* --- NASLOV SEKCIJE --- */
+.section-title {
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 5rem !important;
+    color: white;
+    text-align: center;
+    display: block;
+    width: 100%;
+}
+
+/* --- GRID ZA OBJAVE --- */
+.nexus-feed-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
+    gap: 2rem;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.post-item {
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    /* OPTIMIZACIJA PERFORMANSI */
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    /* Forsira GPU render */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    /* Pametno renderovanje: ne crta postove van ekrana */
+    content-visibility: auto;
+    contain-intrinsic-size: 320px 450px;
+}
+
+.post-item:hover {
+    transform: translateY(-5px) translateZ(0);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* --- MODAL FIKSEVI (DaisyUI kompatibilno) --- */
+
+.modal-toggle:checked+.modal {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+    display: flex;
+}
+
+/* Glavni kontejner modala - Optimizacija blura */
+.modal {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(8px);
+    /* Smanjeno sa 12px radi brzine */
+    -webkit-backdrop-filter: blur(8px);
+    transition: opacity 0.3s ease-in-out;
+    will-change: opacity;
+}
+
+.modal-toggle:checked+.modal .modal-box {
+    transform: scale(1) translateZ(0);
+}
+
+/* --- MEDIJA UNUTAR MODALA --- */
+#post-media-content img,
+#post-media-content video {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    /* Sprečava treperenje tokom animacije modala */
+    backface-visibility: hidden;
+}
+
+/* --- VIDEO SLIDER (NEON BLUE) --- */
+.video-slider-container {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    z-index: 30;
+}
+
+.video-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    outline: none;
+}
+
+.video-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #3b82f6;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+    /* Optimizovan sjaj */
+    border: 2px solid white;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+
+.group:hover .video-slider::-webkit-slider-thumb {
+    opacity: 1;
+}
+
+/* --- MOBILNA OPTIMIZACIJA (KLJUČNO ZA LAG) --- */
+@media screen and (max-width: 768px) {
+    .post-item {
+        /* Isključujemo blur na mobilnom jer previše troši bateriju i RAM */
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(12, 12, 12, 0.95);
+        /* Tamnija boja menja blur */
+    }
+
+    .modal {
+        /* Isključujemo blur pozadine modala na mobilnom */
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: rgba(0, 0, 0, 0.9) !important;
+    }
+
+    .section-title {
+        margin-bottom: 2.5rem !important;
+        font-size: 1.25rem;
+    }
+}
+
+/* --- OSTALO --- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+#modal-author-pic,
+.comment-author-pic {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}

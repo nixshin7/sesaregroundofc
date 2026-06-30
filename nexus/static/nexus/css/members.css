@@ -1,0 +1,12 @@
+/* members.css - Desktop Only */
+
+/* Sakrij sve od 5. člana pa nadalje */
+.member-card:nth-child(n+5) {
+    display: none !important;
+}
+
+/* Kada se klikne dugme, prikaži sakrivene kartice uz animaciju */
+.member-card:nth-child(n+5).show-all {
+    display: flex !important;
+    animation: fadeInMember 0.4s ease-out forwards;
+}

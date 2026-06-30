@@ -1,0 +1,29 @@
+<div class="max-w-7xl mx-auto px-8 pt-24 mb-16 text-center">
+    <h1 class="text-3xl md:text-5xl tracking-[0.15em] uppercase mb-4 text-white">
+        Dobrodošli <span class="text-[#1e40af]">{{ request.user.username }}</span>
+    </h1>
+    <div class="flex items-center justify-center gap-4">
+        <span class="w-8 h-[1px] bg-[#1e40af]/50"></span>
+        <p class="meta-text text-[10px] text-white/70">
+            Sesareground Glavna Stranica • Sistem: <span class="text-[#22c55e] font-medium">Aktivan</span>
+        </p>
+        <span class="w-8 h-[1px] bg-[#1e40af]/50"></span>
+    </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-4 mb-24 pt-8">
+    <div class="sg-card p-6 flex flex-col items-center justify-center border-b-2 border-b-[#1e40af]/30">
+        <span class="meta-text text-[9px] text-white/80 mb-2 uppercase tracking-tighter">Arhivirano Objava</span>
+        <span class="text-2xl font-light tracking-widest text-white">{{ total_posts }}</span>
+    </div>
+    
+    <div class="sg-card p-6 flex flex-col items-center justify-center border-b-2 border-b-[#1e40af]/30">
+        <span class="meta-text text-[9px] text-white/80 mb-2 uppercase tracking-tighter">Aktivni Članovi</span>
+        <span class="text-2xl font-light tracking-widest text-white">{{ active_users_count }}</span>
+    </div>
+    
+    <div class="sg-card p-6 flex flex-col items-center justify-center border-b-2 border-b-[#1e40af]/30">
+        <span class="meta-text text-[9px] text-white/80 mb-2 uppercase tracking-tighter">Status Servera</span>
+        <span class="text-2xl font-light tracking-widest text-[#22c55e]">ONLINE</span>
+    </div>
+</div>

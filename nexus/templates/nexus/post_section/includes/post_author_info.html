@@ -1,0 +1,8 @@
+<div class="flex items-center justify-between w-full">
+    <div class="flex items-center gap-2">
+        <img src="{% if post.autor.profile.profile_pic %}{{ post.autor.profile.profile_pic.url }}{% else %}/static/img/default_pp.jpg{% endif %}" 
+             class="w-10 h-10  rounded-full border border-white/10 object-cover">
+        <span class="text-white text-[12px] font-black uppercase tracking-tighter">{{ post.autor.username }}</span>
+    </div>
+    <span class="text-white/100 text-[9px] font-medium">{{ post.datum_objave|date:'d.m.Y' }}</span>
+</div>

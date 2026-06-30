@@ -1,0 +1,63 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'nexus/css/posts.css' %}">
+
+<section class="max-w-7xl mx-auto px-4 pt-8 font-['Sniglet']">
+    <h1 class="section-title text-3xl md:text-5xl mx-auto text-center mb-6 font-[400!important] uppercase">
+        Najnovije <span class="text-[#1e40af]">Objave</span>
+    </h1>
+    
+    <div class="nexus-feed-container" id="main-feed-container">
+        {% if feed %}
+            {% for post in feed|slice:":3" %}
+                <div class="post-card-item transition-all duration-500">
+                    {% include 'nexus/post_section/post_main_card.html' %}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div id="empty-feed-message" class="{% if feed %}hidden{% endif %} py-0 pb-40 text-center flex justify-center px-4">
+        <div class="relative group max-w-2xl w-full py-16 px-8 bg-black/60 border border-white/[0.05] rounded-[3rem] backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+            
+            <div class="absolute inset-0 rounded-[3rem] bg-gradient-to-b from-white/[0.02] to-transparent pointer-events-none"></div>
+
+            <div class="relative flex flex-col items-center gap-8">
+                
+                <div class="relative">
+                    <span class="material-icons text-[180px] text-white/20 drop-shadow-[0_10px_30px_rgba(0,0,0,0.8)] transition-all duration-1000 group-hover:text-white/30 group-hover:scale-105">
+                        dashboard_customize
+                    </span>
+                    <div class="absolute inset-0 bg-blue-500/5 blur-[50px] -z-10 rounded-full"></div>
+                </div>
+                
+                <div class="space-y-4">
+                    <h3 class="text-2xl xs:text-3xl font-[400] text-white/90 tracking-[0.25em] uppercase font-['Sniglet']">
+                        Trenutno nema objava
+                    </h3>
+
+                </div>
+
+                <div class="mt-4 px-6 py-2 rounded-full border border-white/5 bg-white/[0.02] text-[9px] text-white/20 tracking-[0.3em] uppercase">
+                    Očekujemo vašu prvu objavu
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="view-all-container" class="{% if not feed %}hidden{% endif %} mt-10 text-center pt-6 pb-32">
+        <a href="{% url 'all_posts' %}" 
+        class="group inline-flex items-center gap-3 px-10 py-4 bg-[#1e40af]/40 text-white text-[11px] uppercase tracking-[0.2em] rounded-xl border border-blue-500/20 backdrop-blur-md hover:bg-[#1e40af] hover:border-blue-400 transition-all duration-700 active:scale-95 shadow-xl font-['Sniglet']">
+            
+            <span class="material-icons text-[20px] text-blue-300 group-hover:[transform:rotate(360deg)] transition-transform duration-700 ease-in-out">
+                explore
+            </span> 
+            
+            Prikaži sve objave
+        </a>
+    </div>
+</section>
+
+
+
+<script type="module" src="{% static 'nexus/js/post_card/post_card_manager.js' %}"></script>

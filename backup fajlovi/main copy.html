@@ -1,0 +1,96 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block content %}
+<script>
+    // Timestamp za proveru novih objava
+    window.latestPostTimestamp = "{{ latest_timestamp|escapejs }}";
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+    /* Fiksna pozadina koja stoji iza svega */
+    .igris-fixed-bg {
+        position: fixed; /* Ovo drži sliku uvek u vidnom polju */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1; /* Mora biti negativno da bi sadržaj bio preko */
+        pointer-events: none; /* Da ne možeš slučajno da klikneš na sliku */
+        background-color: #000; /* Rezervna boja */
+    }
+
+    .igris-fixed-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        filter: brightness(0.25) saturate(1.2);
+        display: block;
+    }
+
+    /* --- OSNOVNI STILOVI --- */
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: transparent !important; 
+        color: white;
+    }
+
+    /* Osigurava providnost glavnih kontejnera */
+    #main-content, #top {
+        background: transparent !important;
+    }
+
+    /* --- KARTICE (GLASSMORPHISM) --- */
+    .sg-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .sg-card:hover {
+        border-color: rgba(30, 64, 175, 0.3);
+        background: rgba(30, 64, 175, 0.04);
+    }
+
+    .meta-text {
+        font-family: 'JetBrains Mono', monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+    }
+
+    /* --- SCROLLBAR --- */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+<div class="igris-fixed-bg">
+    <img src="/media/wallpepers/jinwoo5.jpg"
+    alt="Background"  
+         alt="Background" 
+         loading="eager" 
+         fetchpriority="high">
+</div>
+
+<div id="top" class="min-h-screen pb-20 relative z-10">
+    {% include 'nexus/includes/main_dashboard_stats.html' %}
+    
+    {% include 'nexus/includes/section_posts.html' %}
+    
+    {% include 'nexus/includes/archives.html' %}
+    {% include 'nexus/includes/member_list.html' %}
+
+    <a href="#top"
+       class="fixed bottom-10 right-10 w-14 h-14 bg-black/80 border border-white/10 text-white flex items-center justify-center hover:bg-[#1e40af] hover:border-[#1e40af] transition-all z-[120] backdrop-blur-md">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </a>
+</div>
+{% endblock %}

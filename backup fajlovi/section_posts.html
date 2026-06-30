@@ -1,0 +1,39 @@
+{% load static %}
+<section class="max-w-7xl mx-auto px-4 pt-24">
+    <h1 class="section-title text-3xl md:text-5xl mx-auto text-center mb-10">
+        Najnovije <span class="text-[#1e40af]">Objave</span>
+    </h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" id="main-feed-container">
+
+        {% if not feed %}
+        <div class="skeleton-card bg-white/5 rounded-xl aspect-square animate-pulse"></div>
+        <div class="skeleton-card bg-white/5 rounded-xl aspect-square animate-pulse"></div>
+        <div class="skeleton-card bg-white/5 rounded-xl aspect-square animate-pulse"></div>
+        {% else %}
+        {% for post in feed|slice:":6" %}
+        <div class="post-card-item">
+            {% include 'nexus/includes/post_main_card.html' %}
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+
+    <div class="view-all-wrapper mt-12 text-center">
+        <a href="{% url 'all_posts' %}"
+            class="inline-flex items-center gap-2 px-6 py-3 bg-[#1e40af] text-white rounded-lg hover:bg-[#1e3a8a] transition-all">
+            <i class="fa-solid fa-images"></i>
+            Prikaži sve objave
+        </a>
+    </div>
+</section>
+
+{% include 'nexus/includes/post_card/post_modal_view.html' %}
+
+<script>
+    if (typeof window.latestPostTimestamp === 'undefined') {
+        window.latestPostTimestamp = "{{ latest_timestamp|default:'' }}";
+    }
+</script>
+
+<script src="{% static 'nexus/js/post_card.js' %}"></script>

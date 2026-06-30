@@ -1,0 +1,136 @@
+{% for komentar in komentari %}
+    {% if not komentar.parent %}
+    <div id="comment-box-{{ komentar.id }}" class="comment-item-wrapper group/main-comment">
+        <div class="flex items-start gap-3">
+            <a href="{% url 'profile' komentar.author.username %}" class="shrink-0 mt-1 relative group/avatar">
+                <div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 transition-all duration-300 group-hover/avatar:ring-2 group-hover/avatar:ring-[#1e40af] group-hover/avatar:ring-offset-2 group-hover/avatar:ring-offset-[#080808] group-hover/avatar:scale-105">
+                    <img src="{% if komentar.author.profile.profile_pic %}{{ komentar.author.profile.profile_pic.url }}{% else %}/media/default_profile_image/default_profile_image.jpg{% endif %}" 
+                         class="w-full h-full object-cover" />
+                </div>
+            </a>
+            
+            <div class="flex-1 min-w-0">
+                <div class="bg-white/[0.03] p-3 rounded-2xl rounded-tl-none border border-white/[0.05] transition-all group-hover/main-comment:bg-white/[0.05]">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2">
+                            <a href="{% url 'profile' komentar.author.username %}" class="hover:text-[#1e40af] transition-colors">
+                                <span class="text-[11px] font-[400] uppercase tracking-wider text-white font-['Sniglet']">
+                                    {{ komentar.author.username }}
+                                </span>
+                            </a>
+                            <span class="text-[8px] font-[400] text-white/30 uppercase font-['Sniglet'] tracking-widest">
+                                pre {{ komentar.created_at|timesince }}
+                            </span>
+                        </div>
+                        
+                        {% if komentar.author == request.user %}
+                        <button onclick="instantDeleteComment('{{ komentar.id }}')" 
+                                class="text-red-500/20 hover:text-red-500 transition-colors p-1">
+                            <span class="material-icons text-[15px]">delete_outline</span>
+                        </button>
+                        {% endif %}
+                    </div>
+                    
+                    <p class="text-[12px] text-white/80 font-[400] uppercase leading-snug tracking-normal break-words font-['Sniglet']">
+                        {{ komentar.text }}
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-5 mt-2 ml-2 font-['Sniglet']">
+                    <button onclick="prepareReply('{{ komentar.id }}', '{{ komentar.author.username }}')" 
+                            class="text-[9px] font-[400] uppercase tracking-widest text-[#1e40af] hover:text-blue-400 transition-all">
+                        ODGOVORI
+                    </button>
+
+                    {% if komentar.replies.exists %}
+                    <button onclick="toggleReplies('{{ komentar.id }}')" 
+                            class="text-[9px] font-[400] uppercase tracking-widest text-white/40 hover:text-white flex items-center gap-1 transition-colors">
+                        <span id="toggle-icon-{{ komentar.id }}" class="material-icons text-[13px]">subdirectory_arrow_right</span>
+                        <span id="toggle-text-{{ komentar.id }}">ODGOVORI ({{ komentar.replies.count }})</span>
+                    </button>
+                    {% endif %}
+                </div>
+
+                <div id="replies-{{ komentar.id }}" class="hidden mt-4 space-y-4 border-l border-white/[0.05] ml-1 pl-4 replies-container">
+                    {% for reply in komentar.replies.all %}
+                        <div id="comment-box-{{ reply.id }}" class="flex items-start gap-2 group/reply">
+                            <a href="{% url 'profile' reply.author.username %}" class="shrink-0 relative group/avatar-reply">
+                                <div class="w-6 h-6 rounded-full overflow-hidden border border-white/10 transition-all duration-300 group-hover/avatar-reply:ring-2 group-hover/avatar-reply:ring-[#1e40af] group-hover/avatar-reply:ring-offset-2 group-hover/avatar-reply:ring-offset-[#080808] group-hover/avatar-reply:scale-105">
+                                    <img src="{% if reply.author.profile.profile_pic %}{{ reply.author.profile.profile_pic.url }}{% else %}/media/default_profile_image/default_profile_image.jpg{% endif %}" 
+                                         class="w-full h-full object-cover" />
+                                </div>
+                            </a>
+                            
+                            <div class="bg-white/[0.02] p-2.5 flex-1 border border-white/[0.05] group-hover/reply:bg-white/[0.04] transition-all 
+                                        rounded-xl {% if not forloop.first %}rounded-tl-none{% else %}mt-2{% endif %}">
+                                <div class="flex items-center justify-between mb-0.5">
+                                    <div class="flex items-center gap-2">
+                                        <a href="{% url 'profile' reply.author.username %}" class="hover:text-[#1e40af] transition-colors">
+                                            <span class="text-[10px] font-[400] text-white uppercase font-['Sniglet'] tracking-wide">{{ reply.author.username }}</span>
+                                        </a>
+                                        <span class="text-[7px] text-white/30 font-[400] font-['Sniglet'] uppercase">pre {{ reply.created_at|timesince }}</span>
+                                    </div>
+
+                                    {% if reply.author == request.user %}
+                                    <button onclick="instantDeleteComment('{{ reply.id }}')" 
+                                            class="text-red-500/20 hover:text-red-500 transition-colors">
+                                        <span class="material-icons text-[13px]">delete_outline</span>
+                                    </button>
+                                    {% endif %}
+                                </div>
+                                <p class="text-[11px] text-white/70 font-[400] uppercase leading-tight font-['Sniglet']">
+                                    {{ reply.text }}
+                                </p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if not forloop.last %}
+            <div class="h-[1px] bg-white/[0.03] my-6 mx-4"></div>
+        {% endif %}
+    </div>
+    {% endif %}
+{% empty %}
+    <div class="flex flex-col items-center justify-center py-10 pb-16 font-['Sniglet'] text-center">
+        <div class="mb-4 text-white/10">
+            <span class="material-icons text-4xl">chat_bubble_outline</span>
+        </div>
+        <h3 class="text-white/40 text-xs font-[400] uppercase tracking-[4px] mb-2">Nema komentara</h3>
+    </div>
+{% endfor %}
+
+
+<style>
+.replies-container {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+  transition: max-height 0.3s ease;
+}
+
+.replies-container::-webkit-scrollbar {
+  width: 6px;
+}
+.replies-container::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+}
+.replies-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.comment-item-wrapper {
+  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.comment-hidden {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.4s ease, max-height 0.4s ease;
+}
+</style>

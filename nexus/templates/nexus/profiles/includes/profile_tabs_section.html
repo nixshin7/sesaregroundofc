@@ -1,0 +1,38 @@
+<div class="border-b border-white/10 mt-10 mx-auto max-w-3xl w-full">
+    <div class="max-w-4xl mx-auto flex justify-center"> 
+        <div id="tabs-container" class="flex justify-center w-full gap-8">
+            <button id="tab-images" class="custom-tab tab-active h-14 px-4 text-[10px] md:text-[11px] uppercase font-black tracking-[0.2em] transition-all flex items-center gap-2" onclick="switchTab('images')">
+                <span class="material-icons text-xl">grid_on</span>
+                <span class="hidden md:inline">Slike</span>
+            </button>
+
+            <button id="tab-videos" class="custom-tab h-14 px-4 text-[10px] md:text-[11px] uppercase font-black tracking-[0.2em] transition-all flex items-center gap-2" onclick="switchTab('videos')">
+                <span class="material-icons text-xl">movie</span>
+                <span class="hidden md:inline">Snimci</span>
+            </button>
+
+            {% if request.user == viewed_user %}
+            <button id="tab-saved" class="custom-tab h-14 px-4 text-[10px] md:text-[11px] uppercase font-black tracking-[0.2em] transition-all flex items-center gap-2" onclick="switchTab('saved')">
+                <span class="material-icons text-xl">bookmark</span>
+                <span class="hidden md:inline">Sačuvano</span>
+            </button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="max-w-6xl mx-auto py-8 px-4">
+    {% include 'nexus/profiles/includes/grid_images.html' %}
+    {% include 'nexus/profiles/includes/grid_videos.html' %}
+    {% if request.user == viewed_user %}
+        {% include 'nexus/profiles/includes/grid_saved.html' %}
+    {% endif %}
+</div>
+
+<style>
+    .custom-tab { position: relative; border: none !important; background: none !important; color: rgba(255, 255, 255, 0.3) !important; outline: none !important; cursor: pointer; }
+    .custom-tab.tab-active { color: white !important; }
+    .custom-tab.tab-active::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: #2563eb !important; }
+    .custom-tab:hover { color: white !important; }
+    .content-hidden { display: none !important; }
+</style>

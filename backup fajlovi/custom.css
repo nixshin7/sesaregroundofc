@@ -1,0 +1,244 @@
+/* --- 1. LUKSUZNI SCROLLBAR --- */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) #020202;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #020202;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+/* --- 2. LUKSUZNE LINIJE --- */
+.nav-border-bottom {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+    width: 100%;
+}
+
+.footer-border-top {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.15), transparent);
+    width: 100%;
+}
+
+/* --- 3. LOGO I BRENDING (FIXED BLUE) --- */
+.brand-text {
+    text-rendering: optimizeLegibility;
+    letter-spacing: 0.25em !important;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 200;
+}
+
+.brand-text span {
+    /* Popravljeno: Puna plava boja bez providnosti */
+    color: rgb(30, 64, 175) !important;
+    font-weight: 900;
+}
+
+/* --- 4. FORM KONTEJNER (Glow & Isticanje) --- */
+.form-container-glow {
+    background: #050505;
+    backdrop-filter: blur(40px);
+    padding: 3.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    box-shadow: 0 0 60px -15px rgba(30, 64, 175, 0.15),
+        0 30px 60px -12px rgba(0, 0, 0, 0.8);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-container-glow:focus-within {
+    box-shadow: 0 0 70px -10px rgba(30, 64, 175, 0.25),
+        0 30px 60px -12px rgba(0, 0, 0, 0.9);
+    border-color: rgba(255, 255, 255, 0.07);
+}
+
+/* --- 5. LUXURY INPUTS --- */
+.luxury-input {
+    font-family: 'Montserrat', sans-serif !important;
+    font-size: 10px !important;
+    letter-spacing: 0.3em !important;
+    font-weight: 300 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: transparent !important;
+}
+
+.luxury-input::placeholder {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: rgba(255, 255, 255, 0.2) !important;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+}
+
+.luxury-input:focus::placeholder {
+    opacity: 0;
+}
+
+/* --- 6. DUGMAD (Svetliji Puls & Zoom) --- */
+.nav-btn-fixed {
+    width: 145px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 9px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: #ffffff !important;
+    font-weight: 600;
+    cursor: pointer !important;
+    border: none;
+    outline: none;
+}
+
+.btn-login-custom {
+    background: rgba(107, 114, 128, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-login-custom:hover {
+    background-color: #1e40af !important;
+    box-shadow: 0 0 25px rgba(30, 64, 175, 0.5);
+    transform: scale(1.03);
+}
+
+.btn-access-custom {
+    background-color: #1e40af !important;
+    border: 1px solid #1e40af;
+    animation: luxury-pulse 3.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    cursor: pointer !important;
+}
+
+@keyframes luxury-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(30, 64, 175, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px rgba(30, 64, 175, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(30, 64, 175, 0);
+    }
+}
+
+.btn-access-custom:hover {
+    animation: none !important;
+    background-color: #1d4ed8 !important;
+    box-shadow: 0 0 25px rgba(30, 64, 175, 0.5);
+    transform: scale(1.03);
+}
+
+/* --- 7. FOOTER I OSTALO --- */
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #1e40af;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #1e40af;
+}
+
+.designer-name {
+    font-weight: 700;
+    font-style: italic;
+    color: #ffffff;
+}
+
+button[type="submit"] {
+    cursor: pointer !important;
+}
+
+/* --- 8. MODAL ANIMATIONS --- */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-content-animate {
+    animation: modalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+
+
+/* Emoji dugme stil i glow */
+.emoji-trigger {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 4px;
+}
+
+.emoji-trigger:hover {
+    color: #1e40af;
+    text-shadow: 0 0 8px rgba(30, 64, 175, 0.8);
+    filter: drop-shadow(0 0 5px rgba(30, 64, 175, 0.5));
+}
+
+/* Opciono: Popup za emojije ako ne želiš sistemski */
+.emoji-menu {
+    position: absolute;
+    bottom: 70px;
+    right: 20px;
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    padding: 10px;
+    border-radius: 8px;
+    z-index: 1001;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.emoji-item {
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    transition: transform 0.2s;
+}
+
+.emoji-item:hover {
+    transform: scale(1.2);
+}

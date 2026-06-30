@@ -1,0 +1,301 @@
+/* ==========================================================
+   1. GLOBALNE I NASLOVNE KOMPONENTE
+   ========================================================== */
+
+.section-title {
+    font-weight: 400 !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem !important;
+    color: white;
+    text-align: center;
+    display: block;
+    width: 100%;
+    contain: layout paint;
+}
+
+.nexus-feed-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    contain: layout;
+    transition: visibility 0.2s;
+    /* Glatko uspavljivanje grida */
+}
+
+/* ==========================================================
+   2. GRID KARTICE (POST ITEM) - OPTIMIZACIJA ZA SKROLOVANJE
+   ========================================================== */
+
+.post-card-item {
+    margin: 0 !important;
+    flex-shrink: 0;
+    contain: layout style;
+}
+
+.post-item {
+    background: rgba(15, 15, 15, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.25s ease;
+
+    content-visibility: auto;
+    contain-intrinsic-size: 320px 450px;
+}
+
+.post-item:hover {
+    transform: translateY(-6px) translateZ(0);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.post-card-item.force-hide,
+#main-grid[data-active-filter="video"] .post-card-item[data-type="image"],
+#main-grid[data-active-filter="image"] .post-card-item[data-type="video"] {
+    display: none !important;
+}
+
+/* ==========================================================
+   3. MODAL SISTEM (SMOOTH 60FPS + ZOOM LEVEL PERFORMANCE)
+   ========================================================== */
+
+.modal {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.25s;
+
+    will-change: opacity;
+    contain: strict;
+    -webkit-overflow-scrolling: touch;
+    z-index: 999;
+
+    /* Dodatak za Zoom-level brzinu kursora */
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+/* KLJUČ: Kada je modal otvoren, sakrij grid za render engine (kao u Zoom-u) */
+body:has(#post-modal:checked) .nexus-feed-container {
+    visibility: hidden !important;
+}
+
+.modal-toggle:checked+.modal {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-box {
+    /* Forsiranje Hardware Overlay-a */
+    transform: scale(0.95) translate3d(0, 0, 0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    /* Izolacija modala kao zasebnog prozora */
+    isolation: isolate;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    overflow: hidden;
+    contain: content;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.modal-toggle:checked+.modal .modal-box {
+    transform: scale(1) translate3d(0, 0, 0);
+}
+
+/* ==========================================================
+   4. MEDIJA I LOADER UNUTAR MODALA
+   ========================================================== */
+
+#post-media-content {
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    aspect-ratio: 16 / 9;
+    contain: content;
+}
+
+#modal-video-element,
+#modal-main-img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+    transform: translate3d(0, 0, 0);
+    will-change: opacity;
+}
+
+.media-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#modal-video-loader {
+    z-index: 20;
+    background-color: rgba(0, 0, 0, 1);
+    /* Čista crna je brža za GPU */
+    backdrop-filter: none !important;
+}
+
+#modal-controls-container {
+    z-index: 40;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    pointer-events: auto;
+    bottom: 2px !important;
+}
+
+/* ==========================================================
+   5. VIDEO SLIDER (FULL WIDTH)
+   ========================================================== */
+
+.video-slider-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 15%;
+    /* Malo veći hit-box za lakši klik */
+    display: flex;
+    align-items: center;
+    z-index: 50;
+    width: 100%;
+}
+
+.video-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    cursor: pointer;
+    margin: 0;
+    background-image: linear-gradient(#3b82f6, #3b82f6);
+    background-size: var(--value, 0%) 100%;
+    background-repeat: no-repeat;
+    transition: height 0.15s ease;
+}
+
+
+
+.video-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #3b82f6;
+    border-radius: 50%;
+    border: 2px solid white;
+    opacity: 0;
+    transform: translateZ(0);
+    transition: opacity 0.2s ease;
+}
+
+.video-slider-container:hover .video-slider::-webkit-slider-thumb {
+    opacity: 1;
+}
+
+/* ==========================================================
+   6. ZOOM FULLSCREEN POPRAVKE
+   ========================================================== */
+
+#zoom-content-container {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    contain: strict;
+    background: #000;
+}
+
+#zoom-video {
+    width: 100vw !important;
+    height: 100vh !important;
+    object-fit: contain !important;
+    transform: translate3d(0, 0, 0);
+}
+
+#zoom-overlay span,
+#zoom-overlay p {
+    display: none !important;
+}
+
+#zoom-overlay button span.material-icons {
+    display: inline-block !important;
+}
+
+
+/* ==========================================================
+   7. MOBILNA OPTIMIZACIJA (BEZ KOMPROMISA)
+   ========================================================== */
+
+@media (max-width: 768px) {
+
+    .post-item,
+    .modal,
+    #post-modal:checked~.modal {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgb(10, 10, 10) !important;
+        /* Bez prozirnosti za mobilni kursor */
+    }
+
+    .post-item {
+        will-change: auto;
+        contain-intrinsic-size: 100vw 300px;
+    }
+}
+
+/* ==========================================================
+   8. POMOĆNE KLASE
+   ========================================================== */
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+#modal-author-pic,
+.comment-author-pic {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+.btn-close-modal {
+    background: transparent !important;
+    border: none !important;
+}

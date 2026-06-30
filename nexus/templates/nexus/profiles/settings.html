@@ -1,0 +1,403 @@
+{% extends 'nexus/base.html' %}
+
+{% block navbar %}
+{% include 'nexus/main_navbar/main_navbar.html' %}
+{% endblock navbar %}
+
+{% block content %}
+<link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+
+
+<div class="settings-fixed-bg">
+    <img src="/media/wallpepers/sung_jinwoo.jpg" alt="Background">
+</div>
+
+<div class="settings-overlay"></div>
+
+<style>
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #050505;
+        color: white;
+    }
+
+    .page-wrapper {
+        padding-top: 4rem;
+        padding-bottom: 6rem;
+        min-height: 100vh;
+        z-index: 10;
+    }
+
+    .content-container {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    .settings-header {
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+
+    .settings-header h1 {
+        font-size: 2.2rem;
+        font-weight: 600;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .settings-card {
+        background: rgba(17, 24, 39, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+    }
+
+    .section-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: #1e40af;
+        margin-bottom: 2rem;
+        display: block;
+        border-bottom: 1px solid rgba(30, 64, 175, 0.1);
+        padding-bottom: 10px;
+    }
+
+    /* Info Grid */
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .info-item label {
+        display: block;
+        font-size: 10px;
+        color: #1e40af;
+        text-transform: uppercase;
+        margin-bottom: 5px;
+    }
+
+    .info-item span {
+        font-size: 15px;
+        font-weight: 300;
+    }
+
+    /* Forma */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    .form-group input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px;
+        border-radius: 8px;
+        color: white;
+        box-sizing: border-box;
+    }
+
+    .btn-save {
+        background: #1e40af;
+        color: white;
+        border: none;
+        padding: 14px 45px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    .danger-zone {
+        border: 1px solid rgba(239, 68, 68, 0.15);
+        transition: border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .danger-zone:hover {
+        border-color: #ef4444;
+        box-shadow: 0 0 25px rgba(239, 68, 68, .18);
+    }
+
+
+    .settings-card:not(.danger-zone):hover {
+    border-color: rgba(30, 64, 175, .8);
+    box-shadow: 0 0 25px rgba(30, 64, 175, .18);
+    }
+
+    .btn-delete {
+        background: transparent;
+        color: #ef4444;
+        border: 1px solid #ef4444;
+        padding: 10px 25px;
+        border-radius: 6px;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    /* --- FINALNI MODAL FIX --- */
+    #deleteModal {
+        display: none; /* Inicijalno sakriven */
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.85); /* Zatamnjenje */
+        backdrop-filter: blur(10px);
+        z-index: 999999 !important; /* Iznad svega */
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background: #0a0a0a;
+        padding: 40px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(0,0,0,1);
+    }
+
+    /* Fiksna pozadina za Settings */
+
+    .settings-fixed-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -2;
+        pointer-events: none;
+        background: #000;
+    }
+
+    .settings-fixed-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 20%;
+        display: block;
+        filter: brightness(0.4) saturate(1.2);
+    }
+
+    .settings-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background:
+            radial-gradient(circle at center,
+                transparent 10%,
+                rgba(0,0,0,.8) 50%,
+                #000 95%),
+            linear-gradient(
+                to bottom,
+                #000 0%,
+                transparent 15%,
+                transparent 85%,
+                #000 100%
+            );
+    }
+
+
+    /* INPUT */
+
+    .form-group input {
+        transition: all .25s ease;
+    }
+
+    .form-group input:hover {
+        border-color: rgba(30, 64, 175, .7);
+    }
+
+    .form-group input:focus {
+        outline: none;
+        border-color: #1e40af;
+        box-shadow: 0 0 0 3px rgba(30, 64, 175, .25);
+    }
+
+    /* SAVE */
+
+    .btn-save {
+        transition: .25s;
+    }
+
+    .btn-save:hover {
+        background: #2563eb;
+    }
+
+    /* DELETE */
+
+    .btn-delete {
+        transition: .25s;
+    }
+
+    .btn-delete:hover {
+        background: #ef4444;
+        color: #fff;
+        border-color: #ef4444;
+        box-shadow: 0 0 20px rgba(239, 68, 68, .35);
+    }
+
+
+
+    .settings-card {
+        background: rgba(255, 255, 255, 0.020);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        transition: border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .settings-card:not(.danger-zone):hover {
+        border-color: rgba(30, 64, 175, .8);
+        box-shadow: 0 0 25px rgba(30, 64, 175, .18);
+    }
+
+    .danger-zone:hover {
+        border-color: #ef4444;
+        box-shadow: 0 0 25px rgba(239, 68, 68, .25);
+    }
+
+    .error-text { color: #ef4444; font-size: 10px; margin-top: 5px; }
+</style>
+
+<div class="page-wrapper">
+    <div class="content-container">
+
+        <div class="settings-header">
+            <h1>PODEŠAVANJA NALOGA</h1>
+            <p>upravljajte sigurnošću i privatnošću vašeg nexus profila.</p>
+        </div>
+
+        <div class="settings-card">
+            <span class="section-title">Vaš Identitet</span>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Ime i Prezime</label>
+                    <span>{{ user.first_name }} {{ user.last_name }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Korisničko ime</label>
+                    <span>@{{ user.username }}</span>
+                </div>
+                <div class="info-item">
+                    <label>E-mail adresa</label>
+                    <span>{{ user.email }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Član od</label>
+                    <span>{{ user.date_joined|date:"d. M Y." }}</span>
+                </div>
+                <div class="info-item">
+                    <label>Status naloga</label>
+                    <span style="color: #22c55e; font-size: 12px; font-weight: 600;">AKTIVAN</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-card">
+            <span class="section-title">Bezbednost</span>
+            <form method="POST" novalidate>
+                {% csrf_token %}
+                {% for field in password_form %}
+                <div class="form-group">
+                    <label>{{ field.label|upper }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<div class="error-text">{{ error }}</div>{% endfor %}
+                </div>
+                {% endfor %}
+                <div style="text-align: center;">
+                    <button type="submit" class="btn-save">sačuvaj izmene</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="settings-card danger-zone">
+            <span class="section-title" style="color: #ef4444;">Zona Opasnosti</span>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h4 style="margin: 0; font-size: 14px;">Trajno brisanje naloga</h4>
+                    <p style="margin: 5px 0 0 0; font-size: 12px; color: rgba(255,255,255,0.4);">Podaci će biti zauvek uklonjeni.</p>
+                </div>
+                <button type="button" class="btn-delete" onclick="showModal()">Obriši</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="deleteModal">
+    <div class="modal-content">
+        <h2 style="font-size: 1.5rem; margin-bottom: 10px;">POTVRDA</h2>
+        <p style="color: #666; margin-bottom: 30px;">Da li ste sigurni da želite da obrišete nalog? Ova akcija je nepovratna.</p>
+        
+        <form method="POST" action="{% url 'delete_account' %}">
+            {% csrf_token %}
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button type="button" onclick="hideModal()" class="btn-save" style="background: #333;">Nazad</button>
+                <button type="submit" class="btn-save" style="background: #ef4444;">Obriši</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // 1. REFRESH NA VRH
+    if (history.scrollRestoration) {
+        history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+
+    // 2. MODAL LOGIKA - Direktan stil
+    function showModal() {
+        const modal = document.getElementById('deleteModal');
+        modal.style.display = 'flex'; // Prikazuje ga kao flexbox na sredini ekrana
+        document.body.style.overflow = 'hidden'; // Isključuje scroll
+    }
+
+    function hideModal() {
+        const modal = document.getElementById('deleteModal');
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto'; // Vraća scroll
+    }
+
+    // Klik van modala zatvara
+    window.onclick = function(event) {
+        const modal = document.getElementById('deleteModal');
+        if (event.target == modal) {
+            hideModal();
+        }
+    }
+
+    // 3. UKLANJANJE AUTOFOKUSA
+    window.onload = function() {
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(i => i.blur());
+        window.scrollTo(0, 0);
+    };
+</script>
+{% endblock %}

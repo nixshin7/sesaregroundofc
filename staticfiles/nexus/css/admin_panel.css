@@ -1,0 +1,434 @@
+/* nexus/css/admin_panel.css */
+
+/* NOVE KLASE ZA POZADINU I OVERLAY (Povezano sa tvojim HTML-om) */
+.admin-panel-fixed-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.admin-panel-fixed-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-panel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.90) 0%, #050505 100%);
+    z-index: -1;
+}
+
+.login-glow-center {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vw;
+    height: 80vh;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* TVOJ POSTOJEĆI KOD (NIŠTA NIJE BRISANO) */
+
+/* OVERLAY I POZADINSKA LOGIKA */
+.page-wrapper {
+    position: relative;
+    z-index: 1;
+    background-color: transparent !important;
+    /* Promenjeno u transparent da se vidi smile1.jpeg */
+    padding-top: 4rem;
+    padding-bottom: 6rem;
+    min-height: 100vh;
+}
+
+/* Osiguravamo da je container iznad overlay-a */
+.content-container {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Stilizovana stat kartica da bude malo više "glass" efekat na toj pozadini */
+.stat-card,
+.admin-card {
+    backdrop-filter: blur(8px);
+    /* Malo pojačan blur za bolju čitljivost na slici */
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* OSNOVNI STIL I FONT */
+body {
+    font-family: 'Sniglet', cursive;
+    font-weight: 400 !important;
+    background-color: #050505;
+    color: white;
+}
+
+.main-admin-title {
+    text-align: center;
+    color: #3b82f6;
+    /* Plava boja */
+    text-transform: uppercase;
+    font-size: 28px;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    font-weight: 400 !important;
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+    /* Suptilan sjaj */
+}
+
+/* GLOBALNI UPPECASE I TEŽINA FONTA ZA SVE TEXT ELEMENTE */
+.stat-label,
+.stat-value,
+.section-title,
+.stat-number,
+.username-text,
+.real-name-hint,
+.btn-action,
+.empty-msg,
+#noResults,
+.search-input,
+.request-date {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 400 !important;
+}
+
+/* STATS GRID */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 16px;
+}
+
+/* SEARCH SEKCIJA */
+.search-container {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    font-family: 'Sniglet', cursive !important;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 15px 14px 45px;
+    border-radius: 12px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+    font-weight: 400 !important;
+}
+
+.search-input:focus {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.05);
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* KARTICE I SEKCIJE - BORDERI SA STRANE */
+.admin-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+#sectionRequests {
+    border-left: 3px solid #ef4444;
+}
+
+#sectionActive {
+    border-left: 3px solid #ffffff;
+}
+
+#sectionAdmins {
+    border-left: 3px solid #3b82f6;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 12px;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.stat-number {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* USER STAVKE */
+.user-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.3s ease;
+}
+
+.hidden-row {
+    display: none !important;
+}
+
+.user-info-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+    color: inherit;
+}
+
+.admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.2);
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.user-info-wrapper:hover .admin-avatar {
+    border-color: #3b82f6;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+.username-text {
+    margin: 0;
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 400 !important;
+}
+
+.real-name-hint {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-left: 5px;
+    font-weight: 400 !important;
+}
+
+.request-date {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-top: 3px;
+}
+
+/* DUGMAD */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-action {
+    font-family: 'Sniglet', cursive !important;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 10px;
+    text-decoration: none !important;
+    transition: 0.3s;
+    cursor: pointer;
+    border: none;
+    font-weight: 400 !important;
+}
+
+.btn-approve {
+    background: #1e40af;
+    color: white;
+}
+
+.btn-profile {
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-reject {
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: transparent;
+}
+
+.btn-approve:hover {
+    background: #3b82f6;
+}
+
+.btn-profile:hover {
+    background: #fff;
+    color: #000;
+}
+
+.btn-reject:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* KRUNE (LOGIKA ZA BOJE) */
+.crown-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    transition: 0.3s;
+}
+
+.crown-member {
+    stroke: rgba(255, 255, 255, 0.8);
+    fill: none;
+    transition: 0.3s;
+    stroke-width: 1.5;
+}
+
+.crown-btn:hover .crown-member {
+    stroke: #3b82f6;
+    filter: drop-shadow(0 0 8px #3b82f6);
+}
+
+.crown-admin-icon {
+    stroke: #3b82f6;
+    fill: #3b82f6;
+    transition: 0.3s;
+    stroke-width: 1;
+}
+
+.crown-btn:hover .crown-admin-icon {
+    stroke: #ef4444;
+    fill: #ef4444;
+    filter: drop-shadow(0 0 8px #ef4444);
+}
+
+/* STRELICA ZA PROŠIRENJE (MODIFIKOVANO) */
+.collapse-trigger {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px 0;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.arrow-icon {
+    color: #3b82f6;
+    font-size: 18px;
+    cursor: pointer;
+    /* Kockasta pozadina sa blagim zaobljenjem */
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: transparent;
+    transition: all 0.4s ease;
+}
+
+/* Hover radi samo kada je miš direktno iznad strelice */
+.arrow-icon:hover {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+.arrow-icon.rotated {
+    transform: rotate(180deg);
+}
+
+/* PORUKE */
+.empty-msg {
+    text-align: center;
+    font-size: 11px;
+    opacity: 0.3;
+    padding: 10px;
+    font-weight: 400 !important;
+}
+
+#noResults {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    opacity: 0.5;
+    font-size: 13px;
+    font-weight: 400 !important;
+}
+
+
+/* SPINNER STYLING - PREUZETO IZ LOGIN CSS-A */
+.login-spinner {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    width: 22px;
+    height: 22px;
+    border: 2px solid rgba(96, 165, 250, 0.1);
+    border-top: 2px solid #60a5fa;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 50;
+    pointer-events: none;
+}
+
+.login-spinner.active {
+    opacity: 1;
+    animation: spin-loader 0.8s linear infinite;
+}
+
+@keyframes spin-loader {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Osiguraj da admin-card ima relative poziciju kako bi spinner bio unutar nje */
+.admin-card {
+    position: relative;
+}

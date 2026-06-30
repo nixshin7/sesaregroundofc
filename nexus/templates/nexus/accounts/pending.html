@@ -1,0 +1,46 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'nexus/css/pending.css' %}">
+
+<div class="pending-fixed-bg">
+    <img src="/media/wallpepers/god_smile.jpg" alt="Background" loading="eager" fetchpriority="high">
+</div>
+<div class="pending-overlay"></div>
+
+<section class="pending-wrapper">
+    <div class="login-glow-center"></div>
+
+    <div class="form-glass-card">
+        <div class="text-center">
+            <h2 class="brand-text text-[24px] tracking-[0.5em] text-white uppercase mb-1">Zahtev Primljen</h2>
+            <div class="mono-text text-[10px] tracking-[0.5em] text-blue-400 uppercase opacity-70 mb-10">Status: Na čekanju</div>
+            
+            <div class="w-12 h-px bg-blue-500 mx-auto mb-10 shadow-[0_0_15px_#3b82f6]"></div>
+            
+            <p class="mono-text text-[12px] tracking-[0.3em] text-white/80 uppercase leading-loose mb-12">
+                Vaši podaci su uspešno <br> 
+                procesuirani u sistem. <br>
+                <span class="text-white">Pristup će biti omogućen</span> <br>
+                nakon verifikacije od strane <br>
+                <span class="text-blue-400">Administratora</span>.
+                
+                <br><br>
+                
+                <span class="text-[10px] text-blue-300/80 border-t border-blue-500/20 pt-4 inline-block">
+                    Bićete obavešteni putem <br>
+                    <span class="text-white">GMAIL</span> adrese o ishodu zahteva.
+                </span>
+            </p>
+
+            <div class="pt-4 flex justify-center">
+                <a href="{% url 'home' %}" 
+                class="btn-access-action w-full py-4 rounded-sm mono-text text-[10px] text-white uppercase font-bold text-center block">
+                    Povratak na početak
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

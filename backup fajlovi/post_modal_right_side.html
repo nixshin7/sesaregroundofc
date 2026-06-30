@@ -1,0 +1,185 @@
+{% load static %}
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+
+<div
+    class="flex flex-col h-full bg-[#080808] font-['Sniglet'] border-l border-white/[0.05] min-h-0 relative overflow-hidden">
+
+    <div class="navbar bg-[#080808] border-b border-white/[0.05] z-30 px-3 xs:px-4 h-14 xs:h-16 shrink-0">
+        <div class="flex items-center gap-2 xs:gap-3 w-fit group/modal-author" onclick="event.stopPropagation();">
+
+            <a id="modal-profile-link" href="javascript:void(0)"
+                class="relative shrink-0 flex items-center justify-center w-10 h-10 xs:w-12 xs:h-12 cursor-pointer">
+
+                <div id="modal-ring"
+                    class="w-8 h-8 xs:w-10 xs:h-10 rounded-full overflow-hidden bg-[#111] transition-all duration-300 ring-2 ring-white/90 ring-offset-2 ring-offset-[#080808] group-hover/modal-author:ring-[#1e40af] group-hover/modal-author:scale-105">
+                    <img id="modal-author-pic" src="" alt="Profile" class="w-full h-full object-cover" />
+                </div>
+                <div
+                    class="absolute bottom-1 right-1 w-2.5 h-2.5 xs:w-3 xs:h-3 bg-[#22c55e] border-2 border-[#080808] rounded-full">
+                </div>
+            </a>
+
+            <div class="flex flex-col min-w-0">
+                <a id="modal-profile-link-name" href="javascript:void(0)" class="cursor-pointer w-fit block">
+                    <h2 id="modal-author-name"
+                        class="text-[12px] xs:text-[13px] font-[400] text-white uppercase truncate tracking-wide transition-colors mb-0.5 group-hover/modal-author:text-[#1e40af]">
+                    </h2>
+                </a>
+                <p id="modal-post-date"
+                    class="text-[8px] xs:text-[9px] font-[400] text-white/50 uppercase tracking-widest cursor-default">
+                </p>
+            </div>
+        </div>
+
+        <div class="ml-auto flex items-center gap-0.5 xs:gap-1">
+            <button id="modal-save-btn-main"
+                class="btn btn-ghost btn-circle btn-xs xs:btn-sm text-white/30 hover:text-yellow-500 transition-colors"
+                onclick="handleSaveFromModal(this)">
+                <span id="modal-save-icon" class="material-icons text-[18px] xs:text-[20px]">
+                    {% if request.user in post.saves.all %}
+                    bookmark
+                    {% else %}
+                    bookmark_border
+                    {% endif %}
+                </span>
+            </button>
+            <label for="post-modal" class="btn btn-ghost btn-circle btn-xs xs:btn-sm cursor-pointer">
+                <span
+                    class="material-icons text-white/30 hover:text-red-500 transition-colors text-[18px] xs:text-[20px]">close</span>
+            </label>
+        </div>
+    </div>
+
+    <div id="modal-comments-list"
+        class="skrol-sekcija overflow-y-auto p-4 xs:p-5 space-y-5 custom-scrollbar bg-[#080808] relative">
+        <div class="relative pl-3 border-l-2 border-[#1e40af]/30 mb-6 mt-1">
+            <div id="post-description-text"
+                class="text-[12px] xs:text-[13px] font-[400] text-white/90 uppercase tracking-wide leading-relaxed">
+            </div>
+        </div>
+        <div id="comments-container-inner" class="space-y-5 pb-4">
+            <div class="flex justify-center py-8 opacity-20"><span
+                    class="loading loading-spinner loading-md text-[#1e40af]"></span></div>
+        </div>
+    </div>
+
+    <div class="p-3 xs:p-4 border-t border-white/[0.05] bg-[#080808] shrink-0 relative z-[60] fiksni-footer-mobilni">
+
+        <div id="emoji-picker-wrapper" class="emoji-universal-fix hidden">
+            <div
+                class="bg-[#0f0f0f] border border-white/10 rounded-2xl shadow-[0_-15px_60px_rgba(0,0,0,1)] overflow-hidden">
+                <div class="emoji-picker-scroll custom-scrollbar overflow-y-auto overflow-x-hidden">
+                    {% include 'nexus/includes/post_card/post_emoji_picker.html' %}
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="flex items-center gap-1.5 xs:gap-3 bg-[#111] rounded-2xl px-3 xs:px-4 py-2 w-full border border-white/[0.05] relative z-20">
+            <button class="flex items-center gap-1 text-white/30 hover:text-red-500 transition-all group shrink-0 pr-1"
+                onclick="handleLikeFromModal(this)">
+                <span id="modal-like-icon" class="material-icons text-[18px] xs:text-[20px]">
+                    {% if request.user in post.likes.all %}
+                    favorite
+                    {% else %}
+                    favorite_border
+                    {% endif %}
+                </span>
+                <span id="modal-like-count" class="text-[10px] xs:text-[11px] font-[400] tracking-tighter">
+                    {{ post.likes.count }}
+                </span>
+            </button>
+            <div class="w-px h-4 bg-white/10 shrink-0"></div>
+            <input id="main-comment-input" type="text" placeholder="KOMENTAR..."
+                class="flex-1 min-w-0 bg-transparent text-[11px] xs:text-[12px] focus:outline-none uppercase font-[400] tracking-tight pl-2 pr-1 placeholder:text-white/20 h-8" />
+            <div class="flex items-center gap-2 xs:gap-2.5 shrink-0 pl-1">
+                <button
+                    class="text-white/30 hover:text-white transition-colors flex items-center justify-center shrink-0"
+                    onclick="toggleEmojiBox(event)">
+                    <span class="material-icons text-[18px] xs:text-[20px]">sentiment_satisfied_alt</span>
+                </button>
+                <button
+                    class="flex items-center justify-center w-7 h-7 xs:w-8 xs:h-8 rounded-full bg-[#1e40af] text-white hover:bg-blue-600 transition-all shadow-lg active:scale-95 shrink-0 ml-0.5"
+                    onclick="submitComment()">
+                    <span class="material-icons text-[14px] xs:text-[16px] leading-none">rocket_launch</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .flex.flex-col.h-full {
+        position: relative !important;
+        height: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+
+    .skrol-sekcija {
+        flex: 1 !important;
+        height: calc(100% - 80px) !important;
+    }
+
+    .fiksni-footer-mobilni {
+        position: relative !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        z-index: 70 !important;
+        background: #080808 !important;
+    }
+
+    .emoji-picker-scroll {
+        display: block !important;
+        width: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .emoji-picker-scroll>* {
+        max-width: 100% !important;
+        word-wrap: break-word !important;
+    }
+
+    @media screen and (max-width: 767px) {
+        .emoji-universal-fix {
+            position: fixed !important;
+            bottom: 90px !important;
+            left: 20px !important;
+            right: 20px !important;
+            width: auto !important;
+            z-index: 9999 !important;
+        }
+
+        .emoji-picker-scroll {
+            max-height: 50vh !important;
+        }
+    }
+
+    @media screen and (min-width: 768px) {
+        .emoji-universal-fix {
+            position: absolute !important;
+            bottom: 100% !important;
+            left: 16px !important;
+            right: 16px !important;
+            margin-bottom: 10px !important;
+            z-index: 100 !important;
+            width: auto !important;
+        }
+
+        .emoji-picker-scroll {
+            max-height: 300px !important;
+        }
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px !important;
+        display: block !important;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border-radius: 10px;
+    }
+</style>

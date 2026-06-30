@@ -1,0 +1,86 @@
+<div id="post-media-content" class="w-full h-1/2 md:h-full md:w-2/3 bg-black flex items-center justify-center relative group overflow-hidden">
+    </div>
+
+<style>
+/* 1. GPU AKCELERACIJA - Ključno protiv laga */
+#modal-main-video, #modal-main-img {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000;
+    will-change: transform, opacity;
+    /* Forsira browser da tretira video kao poseban sloj */
+    contain: strict;
+}
+
+/* 2. SLIDER STILOVI (Dinamički ubačeni) */
+.video-slider-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    cursor: pointer;
+    z-index: 30;
+    /* Onemogućava interakciju sa elementima ispod klizača */
+    pointer-events: auto;
+}
+
+.video-slider {
+    width: 100%;
+    height: 100%;
+    display: block;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* Izgled same trake napretka */
+.video-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+}
+
+/* Plava linija koja "puni" slider */
+.video-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 4px;
+    width: 2px; /* Skoro nevidljiv thumb */
+    background: #1e40af;
+    box-shadow: -100vw 0 0 100vw #1e40af; /* Trik za punjenje boje levo od thumba */
+}
+
+/* 3. OPTIMIZACIJA KONTROLA */
+#modal-controls-container {
+    /* Sprečava jittering (podrhtavanje) tokom tranzicije */
+    pointer-events: auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 4. OSTALO */
+#post-media-content {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    /* Sprečava neželjeni scroll tokom touch interakcije na mobilnom */
+    touch-action: none;
+}
+
+#post-media-content::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hover efekat: Ako JS postavi opacity-40, na hover ide na 100% */
+.group:hover #modal-controls-container {
+    opacity: 1 !important;
+}
+
+/* Specijalna klasa za loader da ne blokira klikove */
+#modal-video-loader {
+    pointer-events: none;
+}
+</style>

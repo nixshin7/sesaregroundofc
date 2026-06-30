@@ -1,0 +1,212 @@
+/* --- NASLOV SEKCIJE --- */
+.section-title {
+    font-weight: 400 !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem !important;
+    color: white;
+    text-align: center;
+    display: block;
+    width: 100%;
+}
+
+/* --- GRID ZA OBJAVE --- */
+.nexus-feed-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Osiguravamo da wrapper kartice sluša zbijenost */
+.post-card-item {
+    margin: 0 !important;
+    flex-shrink: 0;
+}
+
+.post-item {
+    background: rgba(10, 10, 10, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    /* OPTIMIZACIJA PERFORMANSI */
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    /* Pametno renderovanje: ne crta postove van ekrana */
+    content-visibility: auto;
+    contain-intrinsic-size: 320px 450px;
+}
+
+.post-item:hover {
+    transform: translateY(-5px) translateZ(0);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.post-card-item.force-hide {
+    display: none !important;
+}
+
+#main-grid[data-active-filter="video"] .post-card-item[data-type="image"],
+#posts-wrapper[data-active-filter="video"] .post-card-item[data-type="image"],
+#main-grid[data-active-filter="image"] .post-card-item[data-type="video"],
+#posts-wrapper[data-active-filter="image"] .post-card-item[data-type="video"] {
+    display: none !important;
+}
+
+#main-grid[data-active-filter="all"] .post-card-item,
+#posts-wrapper[data-active-filter="all"] .post-card-item {
+    display: block !important;
+}
+
+/* --- MODAL FIKSEVI (DaisyUI kompatibilno) --- */
+
+.modal-toggle:checked+.modal {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+    display: flex;
+}
+
+/* Glavni kontejner modala - Optimizacija blura */
+.modal {
+    background-color: rgba(0, 0, 0, 0.8) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: opacity 0.3s ease-in-out;
+    will-change: opacity;
+}
+
+.modal-toggle:checked+.modal .modal-box {
+    transform: scale(1) translateZ(0);
+}
+
+/* --- MEDIJA UNUTAR MODALA (POPRAVLJENO ZA NULTI LAG) --- */
+#post-media-content {
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#modal-video-element,
+#modal-main-img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    backface-visibility: hidden;
+    /* Forsiramo vidljivost kada JS ukloni hidden */
+    display: block;
+    z-index: 10;
+}
+
+/* Specifična klasa za glatko pojavljivanje videa */
+#modal-video-element {
+    transition: opacity 0.5s ease-in-out;
+    will-change: transform, opacity;
+}
+
+/* Popravka za Loader - mora biti iznad pozadine, ali ispod kontrola */
+#modal-video-loader {
+    z-index: 20 !important;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Kontrole moraju biti na vrhu */
+#modal-controls-container {
+    z-index: 40 !important;
+}
+
+/* --- VIDEO SLIDER (NEON BLUE) --- */
+.video-slider-container {
+    position: absolute;
+    bottom: 30px;
+    left: 20px;
+    right: 20px;
+    height: 12px;
+    display: flex;
+    align-items: center;
+    z-index: 50;
+    /* Veći z-index da bi slider uvek bio klikabilan */
+}
+
+.video-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    outline: none;
+}
+
+.video-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #3b82f6;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.8);
+    border: 2px solid white;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    cursor: pointer;
+}
+
+.group:hover .video-slider::-webkit-slider-thumb {
+    opacity: 1;
+}
+
+/* --- MOBILNA OPTIMIZACIJA (KLJUČNO ZA LAG) --- */
+@media screen and (max-width: 768px) {
+    .post-item {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(12, 12, 12, 0.95);
+    }
+
+    .modal {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background-color: rgba(0, 0, 0, 0.9) !important;
+    }
+
+    .section-title {
+        margin-bottom: 2rem !important;
+        font-size: 1.25rem;
+    }
+
+    .nexus-feed-container {
+        gap: 8px;
+    }
+}
+
+/* --- OSTALO --- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+#modal-author-pic,
+.comment-author-pic {
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}

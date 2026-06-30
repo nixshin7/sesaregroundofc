@@ -1,0 +1,89 @@
+/* Import Google fonta */
+@import url('https://fonts.googleapis.com/css2?family=Sniglet:wght@400&display=swap');
+
+/* Primenjujemo font na celu stranicu profila i sve njene elemente */
+body,
+.profile-hero-section,
+.max-w-5xl,
+button,
+input,
+a {
+    font-family: 'Sniglet', cursive !important;
+    font-weight: 400 !important;
+}
+
+/* Fiksna pozadina specifična za profil */
+.profile-fixed-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    /* Smanjen z-index da bi overlay bio između slike i sadržaja */
+    pointer-events: none;
+    background-color: #000;
+}
+
+.profile-fixed-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: brightness(0.4) saturate(1.2);
+    /* Blago pojačan brightness jer overlay dodatno tamni */
+    display: block;
+}
+
+/* --- DODATE KLASE IZ ACCESS.CSS --- */
+
+.profile-overlay {
+    position: fixed;
+    inset: 0;
+    /* Radialni gradijent stvara mračnu auru oko centra, linear-gradient zatamnjuje vrh i dno */
+    background: radial-gradient(circle at center, transparent 10%, rgba(0, 0, 0, 0.4) 50%, #000 95%),
+        linear-gradient(to bottom, #000 0%, transparent 15%, transparent 85%, #000 100%);
+    z-index: -1;
+    /* Iznad slike (z-2), ispod sadržaja (z-1) */
+    pointer-events: none;
+}
+
+/* Opciono: Plavi sjaj u centru ako želiš dodatnu dubinu kao na login-u */
+.login-glow-center {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- KRAJ DODATIH KLASA --- */
+
+/* Osiguravamo da je glavni kontejner iznad svega */
+.max-w-5xl {
+    position: relative;
+    z-index: 10;
+}
+
+.sniglet-font {
+    font-family: 'Sniglet', cursive !important;
+    font-weight: 400 !important;
+}
+
+
+/* Kada je modal otvoren, profil mora da se povuče */
+body:has(#post-modal:checked) .max-w-5xl {
+    z-index: 1 !important;
+}
+
+/* Osiguraj da pozadina profila ne "prekrije" modal u tranziciji */
+body:has(#post-modal:checked) .profile-fixed-bg,
+body:has(#post-modal:checked) .profile-overlay {
+    opacity: 0.5;
+    /* Blago zatamnjenje pozadine profila */
+    filter: blur(5px);
+}

@@ -1,0 +1,350 @@
+/* --- BAZNI STIL --- */
+body {
+    background-color: #050505;
+    background-image: linear-gradient(to bottom, rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0.98)), url('/static/nexus/images/bg.jpg');
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+.nav-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #1e40af, transparent);
+    width: 60%;
+    margin: 25px auto 40px auto;
+    opacity: 0.4;
+}
+
+/* --- LOADER --- */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loader-icon {
+    animation: spin 1s linear infinite;
+    color: #3b82f6;
+    filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5));
+}
+
+#grid-loader {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 100px 0;
+}
+
+/* EMPTY STATE */
+#empty-state {
+    grid-column: 1 / -1;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 100px 0;
+    opacity: 0.3;
+    transition: all 0.3s ease;
+}
+
+/* --- TABOVI --- */
+.tabs-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 220px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.tab-btn i {
+    font-size: 14px;
+    width: 18px;
+    text-align: center;
+}
+
+.tab-btn:hover {
+    background: rgba(30, 64, 175, 0.15);
+    border-color: rgba(59, 130, 246, 0.4);
+    color: white;
+}
+
+.tab-btn.active {
+    color: white;
+    background: rgba(30, 64, 175, 0.3);
+    border-color: #1e40af;
+}
+
+.tab-count {
+    font-family: monospace;
+    opacity: 0.3;
+    margin-left: auto;
+}
+
+.tab-btn.active .tab-count {
+    opacity: 1;
+    color: #3b82f6;
+}
+
+/* --- GRID I KARTICE --- */
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 320px);
+    gap: 2rem;
+    justify-content: center;
+    padding: 40px 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.real-post {
+    display: none;
+    font-family: 'Sniglet', cursive !important;
+    width: 320px !important;
+    max-width: 320px !important;
+    transition: all 0.3s ease;
+}
+
+.real-post .relative.overflow-hidden.bg-black\/40 {
+    height: 224px !important;
+    width: 100% !important;
+}
+
+.real-post img,
+.real-post video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+/* --- PROFILNA I USER INFO --- */
+.user-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none !important;
+}
+
+.profile-img-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    object-fit: cover;
+}
+
+.username-txt {
+    color: white;
+    font-weight: 800;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+/* --- MODAL SISTEM (SPOJENO I OPTIMIZOVANO) --- */
+.modal {
+    display: none !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: rgba(0, 0, 0, 0.9) !important;
+    backdrop-filter: blur(10px);
+    z-index: 100000 !important;
+    transition: opacity 0.3s ease;
+    pointer-events: auto;
+}
+
+.modal-toggle:checked+.modal {
+    display: flex !important;
+    opacity: 1 !important;
+}
+
+.modal-box {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    animation: modalPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+#post-media-content img,
+#post-media-content video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    background: #000;
+    display: block;
+    transform: translateZ(0);
+}
+
+/* Scrollbar za opis unutar modala */
+#post-description-text::-webkit-scrollbar {
+    width: 3px;
+}
+
+#post-description-text::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+/* Zoom Overlay Stil */
+#zoom-overlay {
+    backdrop-filter: blur(15px);
+    background-color: rgba(0, 0, 0, 0.95);
+}
+
+#zoom-content-container img,
+#zoom-content-container video {
+    max-width: 95%;
+    max-height: 95%;
+    object-fit: contain;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+/* --- DELETE MODAL --- */
+#delete-confirm-modal {
+    backdrop-filter: blur(20px);
+}
+
+.scale-up-animation {
+    animation: scaleUp 0.3s ease-out;
+}
+
+@keyframes scaleUp {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* --- RESPONSIVE --- */
+@media screen and (max-width: 767px) {
+    .archive-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .real-post {
+        width: 100% !important;
+        max-width: 340px !important;
+    }
+
+    .modal-box {
+        width: 100% !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        flex-direction: column !important;
+    }
+
+    #post-media-content {
+        height: 50vh !important;
+        min-height: 50vh !important;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .modal-box {
+        height: 85vh !important;
+        flex-direction: row !important;
+    }
+}
+
+/* Onemogući skrolovanje pozadine kada je bilo koji modal otvoren */
+body:has(.modal-toggle:checked),
+body:has(#post-modal-toggle:checked) {
+    overflow: hidden !important;
+}
+
+/* --- MATERIAL ICONS & HOVERS --- */
+.material-icons {
+    font-family: 'Material Icons' !important;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+}
+
+.modal button:hover .material-icons {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
+
+/* Hover efekti za ikonice unutar kartice i modala */
+.group\/like:hover .material-icons,
+.modal .group\/like:hover .material-icons {
+    color: #ef4444;
+}
+
+.group\/comment:hover .material-icons,
+.modal .group\/comment:hover .material-icons {
+    color: #3b82f6;
+}
+
+.group\/save:hover .material-icons,
+.modal .group\/save:hover .material-icons {
+    color: #eab308;
+}
+
+#post-media-content img {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}

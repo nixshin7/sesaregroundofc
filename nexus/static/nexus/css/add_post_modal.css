@@ -1,0 +1,207 @@
+/* --- GLOBALNI RESET --- */
+#addPostModal,
+#addPostModal * {
+    font-weight: 400 !important;
+    box-sizing: border-box;
+}
+
+/* --- Trigger Dugme --- */
+.sl-trigger {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: #000;
+    border: 2px solid #1e40af;
+    /* Tamno plava */
+    border-radius: 50%;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #1e40af;
+    /* Inicijalna boja ikone/teksta */
+}
+
+/* Pulse efekat (plavi krug koji se širi) */
+.sl-trigger::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid #3b82f6;
+    /* Svetlo plava boja pulsa */
+    animation: sl-pulse-blue 2s infinite;
+    opacity: 0;
+}
+
+/* Hover efekat */
+.sl-trigger:hover {
+    border-color: #3b82f6;
+    /* Svetlo plava na hover */
+    color: #3b82f6;
+    /* Ikona svetli plavo */
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+    /* Blagi sjaj */
+}
+
+/* Animacija pulsa */
+@keyframes sl-pulse-blue {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}
+
+/* --- Modal Prozor --- */
+.sl-window {
+    width: 100%;
+    max-height: 98vh;
+    /* Koristimo skoro punu visinu */
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.9);
+    overflow: hidden;
+    background: #01040a;
+}
+
+#add-post-form {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 10px;
+}
+
+/* DESKTOP VISINA */
+.sl-preview-box {
+    height: 300px;
+    /* Standardna visina za desktop */
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(30, 64, 175, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+#emoji-picker-wrapper {
+    position: absolute !important;
+    inset: 0;
+    z-index: 10005 !important;
+    background: rgba(1, 4, 10, 0.98);
+}
+
+.sl-textarea {
+    width: 100%;
+    height: 70px;
+    background: rgba(0, 0, 0, 0.8) !important;
+    border: 1px solid #1e40af !important;
+    color: #fff !important;
+    padding: 10px;
+    resize: none;
+    outline: none;
+}
+
+.sl-btn-base {
+    padding: 10px 30px;
+    border: 1px solid;
+    cursor: pointer;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* --- SCAN LINE --- */
+.sl-scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #3b82f6, transparent);
+    animation: scan 3s linear infinite;
+}
+
+@keyframes scan {
+    0% {
+        top: 0;
+    }
+
+    100% {
+        top: 100%;
+    }
+}
+
+/* --- FIX ZA MOBILNE (320px - 768px) --- */
+@media screen and (max-width: 768px) {
+    .sl-window {
+        max-height: 95vh;
+        margin: 5px;
+        height: auto !important;
+    }
+
+    #add-post-form {
+        /* Ključno: Puno paddinga na dnu da dugmad iskoče iznad browser bara */
+        padding-bottom: 10px !important;
+        gap: 8px;
+    }
+
+    .sl-preview-box {
+        /* DRASTIČNO SMANJENJE: Sa 300px na 140px */
+        height: 140px !important;
+        min-height: 140px !important;
+    }
+
+    .sl-textarea {
+        height: 60px !important;
+    }
+
+    .sl-btn-base {
+        padding: 12px 10px;
+        font-size: 10px;
+        flex: 1;
+        /* Dugmad idu jedno pored drugog */
+    }
+
+    /* Kontejner dugmadi */
+    .flex.justify-center.gap-4 {
+        margin-top: 5px;
+        margin-bottom: 10px;
+    }
+}
+
+
+
+@keyframes shake-border {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    50% {
+        transform: translateX(6px);
+    }
+
+    75% {
+        transform: translateX(-6px);
+    }
+}
+
+.error-shake {
+    border-color: #ef4444 !important;
+    /* Tailwind red-500 */
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4) !important;
+    animation: shake-border 0.4s ease-in-out;
+}

@@ -1,0 +1,12 @@
+<div id="content-videos" class="hidden flex flex-wrap justify-center gap-1 sm:gap-2">
+    {% for post in videi %}
+        <div class="basis-[calc(50%-4px)] sm:basis-[320px] max-w-[350px] min-w-0">
+            {% include 'nexus/post_section/post_main_card.html' with post=post %}
+        </div>
+    {% empty %}
+        <div class="w-full text-center py-20 opacity-80">
+            <span class="material-icons text-5xl mb-2">videocam_off</span>
+            <p class="uppercase tracking-widest text-xs">Nema objavljenih snimaka</p>
+        </div>
+    {% endfor %}
+</div>

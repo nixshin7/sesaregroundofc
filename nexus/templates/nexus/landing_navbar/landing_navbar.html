@@ -1,0 +1,38 @@
+<nav class="fixed top-0 w-full z-[150] glass-navbar">
+    <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+        <a href="/" class="no-underline relative z-[160]">
+            <span class="brand-text uppercase text-[18px] sm:text-[22px] tracking-wider text-white">
+                SESARE<span class="ground-glow">GROUND</span>
+            </span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-6">
+            <a href="{% url 'login' %}" class="btn-glow-hover mono-text text-[11px] px-8 py-3 rounded-sm text-white/80 flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                Prijavi se
+            </a>
+            <a href="{% url 'access' %}" class="btn-glow-hover btn-access mono-text text-[11px] px-8 py-3 rounded-sm flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/></svg>
+                Pristupi Grupi
+            </a>
+        </div>
+
+        <div class="md:hidden relative z-[160]">
+            <label class="btn btn-ghost btn-circle swap swap-rotate text-white">
+                <input type="checkbox" id="mobile-menu-toggle" />
+                <svg class="swap-off fill-current w-6 h-6" viewBox="0 0 512 512"><path d="M64,384H448V341.33H64Zm0-106.67H448V234.67H64ZM64,128v42.67H448V128Z"/></svg>
+                <svg class="swap-on fill-current w-6 h-6" viewBox="0 0 512 512"><polygon points="400 145.49 366.51 112 256 222.51 145.49 112 112 145.49 222.51 256 112 366.51 145.49 400 256 289.49 366.51 400 400 366.51 289.49 256 400 145.49"/></svg>
+            </label>
+        </div>
+    </div>
+    <div class="scan-line-container">
+        <div class="scan-line-active"></div>
+    </div>
+</nav>
+
+<div id="mobile-menu">
+    <div class="mobile-menu-grid"></div>
+    <div class="mobile-menu-overlay"></div>
+    <a href="{% url 'login' %}" class="mobile-nav-btn btn-glow-hover mono-text text-[13px] px-8 py-4 rounded-sm text-white flex items-center gap-3 w-64 justify-center">Prijavi se</a>
+    <a href="{% url 'access' %}" class="mobile-nav-btn btn-glow-hover btn-access mono-text text-[13px] px-8 py-4 rounded-sm flex items-center gap-3 w-64 justify-center">Pristupi Grupi</a>
+</div>

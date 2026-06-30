@@ -1,0 +1,144 @@
+{% load static %}
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="{% static 'nexus/css/main_navbar.css' %}">
+
+<script src="{% static 'nexus/js/main_navbar.js' %}" defer></script>
+
+<nav class="fixed top-0 left-0 right-0 w-full z-[9999] glass-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-24 flex items-center justify-between nav-container">
+        
+        <div class="flex items-center">
+            <a href="{% url 'main' %}" class="group no-underline">
+                <span class="brand-text uppercase text-[18px] sm:text-[22px] tracking-wider text-white">
+                    SESARE<span class="ground-glow">GROUND</span>
+                </span>
+            </a>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-4">
+            
+            <div id="user-text-info" class="flex flex-col items-end border-r border-white/10 pr-4">
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-40"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-600"></span>
+                    </span>
+                    <span class="mono-text text-[8px] tracking-[0.3em] text-blue-400 uppercase font-bold">Pristup Odobren</span>
+                </div>
+                <span class="mono-text text-[10px] text-white/70 mt-1 lowercase text-right">
+                    {% if request.user.is_authenticated %} @{{ request.user.username }} {% else %} @gost {% endif %}
+                </span>
+            </div>
+
+            {% include 'nexus/main_navbar/notifications_dropdown.html' %}
+
+            <div class="dropdown dropdown-end">
+                <button tabindex="0" class="avatar-btn btn btn-ghost btn-circle p-0 min-h-0 h-10 w-10 sm:h-11 sm:w-11 rounded-full overflow-hidden shadow-none">
+                    <div class="w-full h-full rounded-full overflow-hidden pointer-events-none">
+                        {% if request.user.is_authenticated and request.user.profile.profile_pic %}
+                            <img src="{{ request.user.profile.profile_pic.url }}" class="w-full h-full object-cover" />
+                        {% else %}
+                            <div class="w-full h-full bg-[#0a0a0a] flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white/20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z" />
+                                </svg>
+                            </div>
+                        {% endif %}
+                    </div>
+                </button>
+                
+                <ul tabindex="0" class="mt-4 z-[9999] p-2 dropdown-content profile-dropdown menu menu-sm solid-dropdown rounded-md">
+                    {% if request.user.is_authenticated %}
+                        <li class="px-4 py-4 border-b border-white/5 mb-2 pointer-events-none">
+                            <span class="mono-text text-[7px] tracking-[0.4em] text-blue-500 uppercase font-bold block mb-1">Autorizovan Korisnik</span>
+                            <p class="mono-text text-[10px] sm:text-[11px] text-white tracking-wider">@{{ request.user.username }}</p>
+                        </li>
+                        
+                        <li>
+                            <a href="{% url 'profile' request.user.username %}" class="flex items-center gap-3 py-3 text-white/70 hover:text-white transition-colors">
+                                <svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                                </svg>
+                                <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Moj Profil</span>
+                            </a>
+                        </li>
+                        
+                        {% if request.user.is_staff %}
+                            <li>
+                                <a href="{% url 'access_requests' %}" class="flex items-center gap-3 py-3 text-blue-400 font-bold hover:bg-blue-500/5 transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                    <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Admin Panel</span>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li>
+                                <div onclick="denyAdminAccess(this)" class="flex items-center gap-3 py-3 cursor-pointer group">
+                                    <svg class="w-4 h-4 text-red-500/70" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                        <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                    </svg>
+                                    <span id="admin-text" class="mono-text text-[10px] text-white/80 tracking-[0.2em] uppercase group-hover:text-white">Admin Panel</span>
+                                </div>
+                            </li>
+                        {% endif %}
+
+                        <li>
+                            <a href="{% url 'settings' %}" class="flex items-center gap-3 py-3 text-white/70 hover:text-white transition-colors">
+                                <svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h1.5M18 12h1.5M12 4.5v1.5M12 18v1.5M7.28 7.28l1.06 1.06M15.66 15.66l1.06 1.06M7.28 16.72l1.06-1.06M15.66 8.34l1.06-1.06" />
+                                </svg>
+                                <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Podešavanja</span>
+                            </a>
+                        </li>
+
+                        <div class="h-px bg-white/5 my-1"></div>
+
+                        <li>
+                            <a href="{% url 'logout' %}" class="flex items-center gap-3 py-3 text-red-500/80 hover:bg-red-500/5 transition-all">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path d="M17 16l4-4m0 0l4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                                </svg>
+                                <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Odjavi se</span>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li>
+                            <a href="{% url 'login' %}" class="flex items-center gap-3 py-3 text-white/70 hover:text-white transition-colors">
+                                <svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                                </svg>
+                                <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Prijavi se</span>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="scan-line-container">
+        <div class="scan-line-active"></div>
+    </div>
+</nav>
+
+<script>
+function denyAdminAccess(element) {
+    const icon = element.querySelector('svg');
+    const textSpan = element.querySelector('#admin-text');
+    const originalText = "Admin Panel";
+    const warningText = "Samo Admini! ";
+
+    icon.classList.add('animate-shake');
+    textSpan.innerText = warningText;
+    textSpan.classList.add('text-red-500');
+
+    setTimeout(() => {
+        icon.classList.remove('animate-shake');
+        textSpan.innerText = originalText;
+        textSpan.classList.remove('text-red-500');
+    }, 700);
+}
+</script>

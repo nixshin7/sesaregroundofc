@@ -1,0 +1,84 @@
+/* nexus/css/main.css */
+
+/* FONTOVI */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;600&family=JetBrains+Mono:wght@400&display=swap');
+
+/* FIKSNA POZADINA */
+.igris-fixed-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #000;
+}
+
+.igris-fixed-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: brightness(0.25) saturate(1.2);
+    display: block;
+}
+
+/* MOĆNI OVERLAY (AURA) */
+.main-overlay {
+    position: fixed;
+    inset: 0;
+    /* Identičan gradient kao na Home i Access stranicama */
+    background: radial-gradient(circle at center, transparent 10%, rgba(0, 0, 0, 0.4) 50%, #000 95%),
+        linear-gradient(to bottom, #000 0%, transparent 15%, transparent 85%, #000 100%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* OSNOVNI STILOVI */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: transparent !important;
+    color: white;
+}
+
+/* Providnost kontejnera */
+#main-content,
+#top {
+    background: transparent !important;
+}
+
+/* KARTICE (GLASSMORPHISM) */
+.sg-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.sg-card:hover {
+    border-color: rgba(30, 64, 175, 0.3);
+    background: rgba(30, 64, 175, 0.04);
+    transform: translateY(-2px);
+}
+
+.meta-text {
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+}
+
+/* SCROLLBAR */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}

@@ -1,0 +1,486 @@
+{% extends 'nexus/base.html' %}
+{% block navbar %}{% include 'nexus/main_navbar.html' %}{% endblock navbar %}
+
+{% block content %}
+<link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+    body {
+        font-family: 'Outfit', sans-serif;
+        background-color: #050505;
+        color: white;
+    }
+
+    .page-wrapper {
+        padding-top: 4rem;
+        padding-bottom: 6rem;
+        min-height: 100vh;
+    }
+
+    .content-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+    }
+
+    /* STATS */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .stat-label {
+        font-size: 9px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 5px;
+    }
+
+    .stat-value {
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'JetBrains Mono';
+    }
+
+    /* SEARCH */
+    .search-container {
+        margin-bottom: 2rem;
+        position: relative;
+    }
+
+    .search-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 14px 15px 14px 45px;
+        border-radius: 12px;
+        color: white;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    .search-input:focus {
+        border-color: #3b82f6;
+        background: rgba(59, 130, 246, 0.05);
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* KARTICE */
+    .admin-card {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 12px;
+        margin-bottom: 10px;
+    }
+
+    .section-title {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    /* USER ITEMS & HOVER EFEKTI */
+    .user-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .user-info-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none !important;
+        color: inherit;
+    }
+
+    .admin-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.4);
+        object-fit: cover;
+        transition: all 0.3s ease;
+    }
+
+    .user-info-wrapper:hover .admin-avatar {
+        border-color: #3b82f6;
+        box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+        transform: scale(1.05);
+    }
+
+    .user-info-wrapper:hover .username-text {
+        color: #3b82f6 !important;
+    }
+
+    .username-text {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 400;
+        color: #ffffff;
+        transition: 0.3s;
+    }
+
+    /* Stil za pravo ime pored username-a */
+    .real-name-hint {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-left: 5px;
+        font-weight: 300;
+    }
+
+    .request-date {
+        font-size: 10px;
+        color: rgba(255, 255, 255, 0.3);
+        margin-top: 3px;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* DUGMAD */
+    .btn-action {
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-size: 9px;
+        font-weight: 800;
+        text-transform: uppercase;
+        text-decoration: none !important;
+        transition: 0.3s;
+        cursor: pointer;
+        display: inline-block;
+    }
+
+    .btn-profile {
+        background: rgba(255, 255, 255, 0.05);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-profile:hover {
+        background: #f8f9fa;
+        color: #000;
+    }
+
+    .btn-reject {
+        color: #ef4444;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-reject:hover {
+        background: #ef4444;
+        color: white;
+    }
+
+    /* KRUNE */
+    .crown-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+        transition: 0.3s;
+    }
+
+    .crown-member {
+        stroke: rgba(255, 255, 255, 0.2);
+        fill: none;
+        transition: 0.3s;
+    }
+
+    .crown-btn:hover .crown-member {
+        stroke: #3b82f6;
+        filter: drop-shadow(0 0 8px #3b82f6);
+    }
+
+    .crown-admin-icon {
+        stroke: #1e40af;
+        fill: #1e40af;
+        transition: 0.3s;
+    }
+
+    .crown-btn:hover .crown-admin-icon {
+        stroke: #ef4444;
+        fill: #ef4444;
+        filter: drop-shadow(0 0 8px #ef4444);
+    }
+
+    .hidden-members {
+        display: none;
+    }
+
+    .collapse-trigger {
+        display: flex;
+        justify-content: center;
+        padding-top: 15px;
+        cursor: pointer;
+        width: 100%;
+    }
+
+    .arrow-icon {
+        color: #1e40af;
+        transition: 0.3s;
+    }
+
+    .arrow-icon.rotated {
+        transform: rotate(180deg);
+    }
+
+    #noResults {
+        display: none;
+        text-align: center;
+        padding: 20px;
+        opacity: 0.5;
+        font-size: 13px;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="content-container">
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Sistem</div>
+                <div class="stat-value" style="color:#10b981;">● ONLINE</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Članova</div>
+                <div class="stat-value">{{ a_count|add:adm_count }}</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Zahtevi</div>
+                <div class="stat-value" style="color:#ef4444;">{{ p_count }}</div>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="memberSearch" class="search-input" placeholder="Pretraži korisnike...">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+        </div>
+
+        <div id="noResults">Korisnik "<span id="searchQuery" style="color:#ef4444"></span>" nije pronađen.</div>
+
+        <div class="admin-card section-to-filter" style="border-left: 3px solid #ef4444;">
+            <div class="section-header">
+                <span class="section-title" style="color:#ef4444;">Zahtevi na čekanju</span>
+                <span style="font-family:'JetBrains Mono'; font-size:11px;">{{ p_count }}</span>
+            </div>
+            <div class="list-wrapper">
+                {% for u in pending_users %}
+                <div class="user-item member-row">
+                    <div class="user-info-wrapper" style="cursor: default;">
+                        <img src="{% if u.profile.profile_pic %}{{ u.profile.profile_pic.url }}{% else %}/media/default_pp.jpg{% endif %}"
+                            class="admin-avatar">
+                        <div class="user-details">
+                            <h4 class="username-text">
+                                {{ u.username }} <span class="real-name-hint">({{ u.first_name }} {{ u.last_name }})</span>
+                            </h4>
+                            <p class="request-date">
+                                <i class="fa-regular fa-clock"></i>
+                                Zahtev poslat: {{ u.date_joined|date:"d.m.Y. H:i" }}
+                            </p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:8px;">
+                        <a href="{% url 'approve_user' u.id %}" class="btn-action"
+                            style="background:#1e40af; color:white;">Odobri</a>
+                        <a href="{% url 'reject_user' u.id %}" class="btn-action btn-reject">Odbij</a>
+                    </div>
+                </div>
+                {% empty %}
+                <p style="text-align:center; font-size:11px; opacity:0.3; padding:10px;">Nema zahteva.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="admin-card section-to-filter">
+            <div class="section-header">
+                <span class="section-title">Aktivni Članovi</span>
+                <span style="font-family:'JetBrains Mono'; font-size:11px;">{{ a_count }}</span>
+            </div>
+            <div id="visibleActive">
+                {% for u in active_users %}
+                {% if forloop.counter <= 3 %} 
+                <div class="user-item member-row">
+                    <a href="{% url 'profile' u.username %}" class="user-info-wrapper">
+                        <img src="{% if u.profile.profile_pic %}{{ u.profile.profile_pic.url }}{% else %}/media/default_pp.jpg{% endif %}"
+                            class="admin-avatar">
+                        <h4 class="username-text">
+                            {{ u.username }} <span class="real-name-hint">({{ u.first_name }} {{ u.last_name }})</span>
+                        </h4>
+                    </a>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <form action="{% url 'toggle_admin' u.id %}" method="POST" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="crown-btn" title="Promoviši u admina">
+                                <svg class="crown-member" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.5">
+                                    <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM5 16V19H19V16" />
+                                </svg>
+                            </button>
+                        </form>
+                        <a href="{% url 'profile' u.username %}" class="btn-action btn-profile">Profil</a>
+                        <a href="{% url 'reject_user' u.id %}" class="btn-action btn-reject">Ukloni</a>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <div id="hiddenActive" class="hidden-members">
+                {% for u in active_users %}
+                {% if forloop.counter > 3 %}
+                <div class="user-item member-row">
+                    <a href="{% url 'profile' u.username %}" class="user-info-wrapper">
+                        <img src="{% if u.profile.profile_pic %}{{ u.profile.profile_pic.url }}{% else %}/media/default_pp.jpg{% endif %}"
+                            class="admin-avatar">
+                        <h4 class="username-text">
+                            {{ u.username }} <span class="real-name-hint">({{ u.first_name }} {{ u.last_name }})</span>
+                        </h4>
+                    </a>
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <form action="{% url 'toggle_admin' u.id %}" method="POST" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="crown-btn" title="Promoviši u admina">
+                                <svg class="crown-member" width="18" height="18" viewBox="0 0 24 24" stroke-width="1.5">
+                                    <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM5 16V19H19V16" />
+                                </svg>
+                            </button>
+                        </form>
+                        <a href="{% url 'profile' u.username %}" class="btn-action btn-profile">Profil</a>
+                        <a href="{% url 'reject_user' u.id %}" class="btn-action btn-reject">Ukloni</a>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% if a_count > 3 %}
+            <div class="collapse-trigger" onclick="toggleMembers()">
+                <svg id="arrowIcon" class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="admin-card section-to-filter" style="background: rgba(30,64,175,0.05);">
+            <div class="section-header">
+                <span class="section-title" style="color:#60a5fa;">Admini Grupe</span>
+                <span style="font-family:'JetBrains Mono'; font-size:11px;">{{ adm_count }}</span>
+            </div>
+            <div class="list-wrapper">
+                {% for u in admin_users %}
+                <div class="user-item member-row">
+                    <a href="{% url 'profile' u.username %}" class="user-info-wrapper">
+                        <img src="{% if u.profile.profile_pic %}{{ u.profile.profile_pic.url }}{% else %}/media/default_pp.jpg{% endif %}"
+                            class="admin-avatar">
+                        <h4 class="username-text" style="color:#60a5fa;">
+                            {{ u.username }} <span class="real-name-hint" style="color:#60a5fa; opacity:0.6;">({{ u.first_name }} {{ u.last_name }})</span>
+                        </h4>
+                    </a>
+
+                    <div style="display:flex; gap:12px; align-items:center;">
+                        <form action="{% url 'toggle_admin' u.id %}" method="POST" style="margin:0;">
+                            {% csrf_token %}
+                            <button type="submit" class="crown-btn" title="Ukloni admina">
+                                <svg class="crown-admin-icon" width="18" height="18" viewBox="0 0 24 24" stroke-width="1">
+                                    <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5ZM5 16V19H19V16" />
+                                </svg>
+                            </button>
+                        </form>
+                        <a href="{% url 'profile' u.username %}" class="btn-action btn-profile">Profil</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function toggleMembers() {
+        const hiddenDiv = document.getElementById('hiddenActive');
+        const arrow = document.getElementById('arrowIcon');
+        const isHidden = hiddenDiv.style.display === "none" || hiddenDiv.style.display === "";
+        hiddenDiv.style.display = isHidden ? "block" : "none";
+        arrow.classList.toggle('rotated', isHidden);
+    }
+
+    document.getElementById('memberSearch').addEventListener('input', function () {
+        const filter = this.value.toLowerCase();
+        const sections = document.querySelectorAll('.section-to-filter');
+        const noResults = document.getElementById('noResults');
+        const hiddenDiv = document.getElementById('hiddenActive');
+        let anyResultFound = false;
+
+        if (filter.length > 0 && hiddenDiv) {
+            hiddenDiv.style.display = "block";
+        } else if (hiddenDiv && !document.getElementById('arrowIcon')?.classList.contains('rotated')) {
+            hiddenDiv.style.display = "none";
+        }
+
+        sections.forEach(section => {
+            const rows = section.querySelectorAll('.member-row');
+            let foundInSection = false;
+
+            rows.forEach(row => {
+                const name = row.querySelector('.username-text').textContent.toLowerCase();
+                if (name.includes(filter)) {
+                    row.style.display = "flex";
+                    foundInSection = true;
+                    anyResultFound = true;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            if (filter.length > 0) {
+                section.style.display = foundInSection ? "block" : "none";
+            } else {
+                section.style.display = "block";
+            }
+        });
+
+        noResults.style.display = (!anyResultFound && filter.length > 0) ? "block" : "none";
+        document.getElementById('searchQuery').textContent = filter;
+    });
+</script>
+{% endblock %}

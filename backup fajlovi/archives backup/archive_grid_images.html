@@ -1,0 +1,4 @@
+{% for post in feed %}
+    {% if '.mp4' not in post.fajl.url|lower and '.mov' not in post.fajl.url|lower %}
+        {% endif %}
+{% endfor %}

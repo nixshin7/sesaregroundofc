@@ -1,0 +1,71 @@
+/* cursor.css */
+
+/* Sakrivanje sistemskog kursora na celom sajtu */
+@media (min-width: 1025px) {
+
+    html,
+    body,
+    body *,
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    .post-item,
+    .like-container,
+    i,
+    span,
+    div,
+    img,
+    video {
+        cursor: none !important;
+    }
+
+    .custom-cursor,
+    .cursor-glow {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        pointer-events: none !important;
+        will-change: transform;
+        z-index: 2147483647 !important;
+    }
+
+    /* Osnovna tacka */
+    .custom-cursor {
+        width: 10px;
+        height: 10px;
+        background-color: #3b82f6;
+        /* Koristi fiksnu boju jer var() nekad pravi problem u eksternim fajlovima */
+        border-radius: 50%;
+        transition: width 0.2s, height 0.2s, border-radius 0.2s, background-color 0.2s;
+    }
+
+    /* Transformacija u PLAVU STRELICU na hover */
+    .cursor-glow.cursor-active+.custom-cursor {
+        background-color: transparent !important;
+        border-radius: 0 !important;
+        width: 0 !important;
+        height: 0 !important;
+        border-left: 8px solid transparent !important;
+        border-right: 8px solid transparent !important;
+        border-bottom: 16px solid #3b82f6 !important;
+        transform: translate3d(-50%, -50%, 0) scale(1.4) translateY(-5px) !important;
+    }
+
+    .cursor-glow {
+        width: 35px;
+        height: 35px;
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 50%;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .cursor-active {
+        width: 65px !important;
+        height: 65px !important;
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(59, 130, 246, 0.8) !important;
+        box-shadow: 0 0 25px rgba(59, 130, 246, 0.3);
+    }
+}

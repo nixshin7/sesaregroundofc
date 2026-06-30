@@ -1,0 +1,235 @@
+/* --- POSEBNI ELEMENTI PRIKAZA --- */
+/* Sakrivanje korisničkog info bloka na mobilnom */
+@media (max-width: 768px) {
+    #user-text-info {
+        display: none !important;
+    }
+}
+
+/* --- TIPOGRAFIJA --- */
+.brand-text {
+    font-family: 'Sniglet', system-ui;
+    font-weight: 400;
+}
+
+.mono-text {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* --- NAVBAR STILIZACIJA --- */
+.glass-navbar {
+    background: rgba(10, 10, 10, 0.85) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 9999 !important;
+}
+
+/* --- ANIMACIJE I EFEKTI --- */
+.ground-glow {
+    background: linear-gradient(90deg, #3b82f6 0%, #1e40af 40%, #93c5fd 50%, #1e40af 60%, #3b82f6 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: sync-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* --- DUGMADI I DROPDOWN KONTEJNERI (GLOW EFEKTI) --- */
+.avatar-btn,
+.notif-btn,
+.solid-dropdown {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Hover efekt za dugmad */
+.avatar-btn:hover,
+.dropdown:focus-within .avatar-btn,
+.notif-btn:hover,
+.dropdown:focus-within .notif-btn {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5) !important;
+}
+
+/* Hover efekt za same dropdown menije */
+.solid-dropdown:hover {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 10px 40px -5px rgba(59, 130, 246, 0.2), 0 0 15px rgba(59, 130, 246, 0.2) !important;
+}
+
+.solid-dropdown {
+    background: #0a0a0a !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* --- DROPDOWN LOGIKA --- */
+
+/* 1. PROFIL DROPDOWN */
+.profile-dropdown {
+    position: absolute !important;
+    top: 100% !important;
+    right: 0 !important;
+    left: auto !important;
+    width: 15rem !important;
+    transform: none !important;
+    z-index: 9999 !important;
+}
+
+/* 2. NOTIFICATIONS SIDE-PANEL (Slide-in Effect) */
+
+.dropdown .dropdown-content.notifications-dropdown-content {
+    position: fixed !important;
+    top: 97px !important;
+    /* h-24 visina tvog navbara */
+    right: 0 !important;
+    height: calc(100vh - 96px) !important;
+    background: #0a0a0a !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-bottom: none !important;
+    border-right: none !important;
+    border-top: none !important;
+    box-shadow: -20px 0 40px rgba(0, 0, 0, 0.6) !important;
+
+    /* Animacija: Slide-in sa desne strane */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(100%) !important;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.3s !important;
+    display: flex !important;
+    /* Koristimo flex za unutrašnji layout */
+    flex-direction: column;
+}
+
+/* Stanje kada je dropdown otvoren (DaisyUI koristi fokus/open klasu) */
+.dropdown-open .dropdown-content.notifications-dropdown-content,
+.dropdown:focus-within .dropdown-content.notifications-dropdown-content,
+.dropdown:focus .dropdown-content.notifications-dropdown-content {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+}
+
+/* Desktop: 40% širine */
+@media (min-width: 641px) {
+    .dropdown .dropdown-content.notifications-dropdown-content {
+        width: 40% !important;
+        min-width: 380px !important;
+        max-width: 480px !important;
+    }
+}
+
+/* Mobilni: Full width, ali zadržava odmak od navbara */
+@media (max-width: 640px) {
+    .dropdown .dropdown-content.notifications-dropdown-content {
+        width: 100vw !important;
+        max-width: 100vw !important;
+        top: 96px !important;
+        /* I na mobilnom kreće ispod navbara */
+        height: calc(100vh - 96px) !important;
+    }
+}
+
+/* --- UNREAD INDICATOR & STYLING --- */
+.unread-notif-glow {
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.1) 0%, transparent 100%) !important;
+}
+
+.unread-notif-glow::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #2563eb;
+    box-shadow: 2px 0 10px rgba(37, 99, 235, 0.4);
+}
+
+/* Custom Scrollbar unutar panela */
+.notifications-dropdown-content .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.notifications-dropdown-content .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.notifications-dropdown-content .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+}
+
+/* 1. Uklanjanje podrazumevane plave boje i sjaja */
+.notifications-dropdown-content label.btn-circle,
+.dropdown:focus-within .notifications-dropdown-content label.btn-circle {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    transition: all 0.2s ease !important;
+    /* Glatka promena boje */
+}
+
+/* 2. Hover efekat: Menja boju u crvenu */
+.notifications-dropdown-content label.btn-circle:hover {
+    color: #ef4444 !important;
+    /* Tailwind red-500 */
+    border-color: #ef4444 !important;
+    /* Crveni okvir na hover */
+    background: rgba(239, 68, 68, 0.1) !important;
+    /* Blaga crvena pozadina */
+}
+
+
+
+
+
+
+/* --- SKENIRAJUĆA LINIJA --- */
+.scan-line-container {
+    position: relative;
+    overflow: hidden;
+    height: 1px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.scan-line-active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, #1e40af 40%, #93c5fd 50%, #1e40af 60%, transparent 100%);
+    animation: sync-line 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes sync-line {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes sync-glow {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: 0% center;
+    }
+}
+
+/* --- CUSTOM SCROLLBAR --- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.2);
+    border-radius: 10px;
+}

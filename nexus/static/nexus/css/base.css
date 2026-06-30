@@ -1,0 +1,63 @@
+/* --- OSNOVNE PROMENLJIVE --- */
+:root {
+    --accent-blue: #3b82f6;
+    --main-py: 3rem;
+    --main-px: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --main-py: 5rem;
+    }
+}
+
+/* --- OSNOVNI STIL TELA --- */
+body {
+    font-family: 'Sniglet', system-ui, sans-serif;
+    font-weight: 400 !important;
+    /* Transparent je ključan da se ne vidi crna boja pre slike */
+    background-color: transparent !important;
+    color: white;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- NASLOVI --- */
+h1,
+h2,
+h3,
+.section-title {
+    font-family: 'Sniglet', system-ui !important;
+    font-weight: 400 !important;
+    text-transform: uppercase;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+/* --- GLOBALNI TEKSTUALNI STILOVI --- */
+.brand-text,
+.mono-text {
+    font-family: 'Sniglet', system-ui;
+    font-weight: 400 !important;
+}
+
+/* ZAŠTITA IKONICA */
+.material-icons {
+    font-family: 'Material Icons' !important;
+    font-weight: normal !important;
+}
+
+/* --- TRANZICIJE --- */
+#main-content {
+    /* Vraćeno na sigurnu tranziciju */
+    transition: opacity 0.4s ease;
+    background: transparent !important;
+}
+
+/* Optimizacija za modale bez kvarenja dizajna */
+.modal-box {
+    backface-visibility: hidden;
+}

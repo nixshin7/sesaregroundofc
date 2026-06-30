@@ -1,0 +1,244 @@
+{% load static %}
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=JetBrains+Mono:wght@400&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+
+<style>
+    /* --- POSEBNI ELEMENTI PRIKAZA --- */
+    
+    /* Sakriva 'user' info na mobilnim uređajima (ispod 769px) */
+    #user {
+        display: none;
+    }
+
+    /* Prikazuje 'user' info samo na desktopu i tabletima (769px i više) */
+    @media screen and (min-width: 769px) {
+        #user {
+            display: flex; /* Koristimo flex da bi zadržao unutrašnji raspored */
+        }
+    }
+
+    /* --- TIPOGRAFIJA --- */
+    .brand-text { font-family: 'Sniglet', system-ui; font-weight: 400; }
+    .mono-text { font-family: 'JetBrains Mono', monospace; }
+    
+    /* --- NAVBAR STILIZACIJA (GLASSMORPHISM) --- */
+    .glass-navbar {
+        background: rgba(10, 10, 10, 0.85) !important;
+        backdrop-filter: blur(20px) saturate(180%);
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        z-index: 9999 !important;
+    }
+
+    /* --- ANIMACIJE I EFEKTI --- */
+    
+    /* Animacija za svetlucajući tekst 'GROUND' */
+    .ground-glow {
+        font-weight: 400;
+        background: linear-gradient(90deg, #3b82f6 0%, #1e40af 40%, #93c5fd 50%, #1e40af 60%, #3b82f6 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+        animation: sync-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Avatar dugme - hover efekti */
+    .avatar-btn { 
+        cursor: pointer !important; 
+        transition: all 0.3s ease !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    }
+    .avatar-btn:hover, .dropdown:focus-within .avatar-btn {
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+    }
+
+    /* Dropdown meni sa plavim okvirom na hover */
+    .solid-dropdown {
+        background: #0a0a0a !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.8) !important;
+        padding: 0.5rem !important;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+    }
+    .solid-dropdown:hover {
+        border-color: rgba(59, 130, 246, 0.6) !important;
+        box-shadow: 0 10px 35px -5px rgba(59, 130, 246, 0.15) !important;
+    }
+
+    /* --- SKENIRAJUĆA LINIJA (ISPOD NAVBARA) --- */
+    .scan-line-container {
+        position: relative;
+        overflow: hidden;
+        height: 1px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    .scan-line-active {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent 0%, #1e40af 40%, #93c5fd 50%, #1e40af 60%, transparent 100%);
+        animation: sync-line 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Keyframes za animacije */
+    @keyframes sync-line { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes sync-glow { 0% { background-position: 200% center; } 100% { background-position: 0% center; } }
+
+    /* Fix za veoma male ekrane */
+    @media (max-width: 350px) {
+        .brand-text { font-size: 13px !important; letter-spacing: 0.1em !important; }
+        .nav-container { padding-left: 0.8rem !important; padding-right: 0.8rem !important; }
+    }
+
+    @keyframes shake-horizontal {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-3px); }
+    }
+
+    .shake-animation {
+        animation: shake-horizontal 0.4s ease-in-out;
+        color: #ef4444 !important; /* Jača crvena tokom animacije */
+    }
+
+    @keyframes shake-admin {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-2px); }
+    40% { transform: translateX(2px); }
+    60% { transform: translateX(-2px); }
+    80% { transform: translateX(2px); }
+    }
+
+    .animate-shake {
+        animation: shake-admin 0.4s ease-in-out infinite;
+    }
+</style>
+
+<nav class="fixed top-0 left-0 right-0 w-full z-[9999] glass-navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-24 flex items-center justify-between nav-container">
+        
+        <div class="flex items-center">
+            <a href="{% url 'main' %}" class="group no-underline">
+                <span class="brand-text uppercase text-[18px] sm:text-[22px] tracking-wider text-white">
+                    SESARE<span class="ground-glow">GROUND</span>
+                </span>
+            </a>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-6">
+            
+            <div id="user" class="flex-col items-end border-r border-white/10 pr-6">
+                <div class="flex items-center gap-2">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-40"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-600"></span>
+                    </span>
+                    <span class="mono-text text-[8px] tracking-[0.3em] text-blue-400 uppercase font-bold">Pristup Odobren</span>
+                </div>
+                <span class="mono-text text-[10px] text-white/70 mt-1 lowercase">
+                    {% if request.user.is_authenticated %} @{{ request.user.username }} {% else %} @gost {% endif %}
+                </span>
+            </div>
+
+            <div class="dropdown dropdown-end">
+                <button tabindex="0" class="avatar-btn btn btn-ghost btn-circle p-0 min-h-0 h-10 w-10 sm:h-11 sm:w-11 rounded-full overflow-hidden shadow-none">
+                    <div class="w-full h-full rounded-full overflow-hidden pointer-events-none">
+                        {% if request.user.is_authenticated and request.user.profile.profile_pic %}
+                            <img src="{{ request.user.profile.profile_pic.url }}" class="w-full h-full object-cover" />
+                        {% else %}
+                            <div class="w-full h-full bg-[#0a0a0a] flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white/10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            </div>
+                        {% endif %}
+                    </div>
+                </button>
+                
+                <ul tabindex="0" class="mt-4 z-[9999] p-2 dropdown-content menu menu-sm solid-dropdown rounded-md w-60 sm:w-64">
+                    {% if request.user.is_authenticated %}
+                        <li class="px-4 py-4 border-b border-white/5 mb-2 pointer-events-none">
+                            <span class="mono-text text-[7px] tracking-[0.4em] text-blue-500 uppercase font-bold block mb-1">Autorizovan Korisnik</span>
+                            <p class="mono-text text-[10px] sm:text-[11px] text-white tracking-wider">@{{ request.user.username }}</p>
+                        </li>
+                        
+                        <li><a href="{% url 'profile' request.user.username %}" class="flex items-center gap-3 py-3 hover:bg-white/5 text-white/70">
+                            <svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                            <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Moj Profil</span>
+                        </a></li>
+                        
+                        {% if request.user.is_staff %}
+                            <li>
+                                <a href="{% url 'access_requests' %}" class="flex items-center gap-3 py-3 hover:bg-blue-600/10 text-blue-400 font-bold transition-all">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                    <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Admin Panel</span>
+                                </a>
+                            </li>
+                        {% else %}
+                            <li>
+                                <div onclick="denyAdminAccess(this)" class="flex items-center gap-3 py-3 cursor-pointer group">
+                                    <svg class="w-4 h-4 text-red-500 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                    </svg>
+                                    <span id="admin-text" class="mono-text text-[10px] text-white tracking-[0.2em] uppercase opacity-80 group-hover:opacity-100 transition-all duration-300">
+                                        Admin Panel
+                                    </span>
+                                </div>
+                            </li>
+                        {% endif %}
+
+                        <li><a href="{% url 'settings' %}" class="flex items-center gap-3 py-3 hover:bg-white/5 text-white/70">
+                            <svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /></svg>
+                            <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Podešavanja</span>
+                        </a></li>
+
+                        <div class="h-px bg-white/5 my-1"></div>
+
+                        <li><a href="{% url 'logout' %}" class="flex items-center gap-3 py-3 hover:bg-red-950/20 text-red-500/80">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+                            <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Odjavi se</span>
+                        </a></li>
+                    {% else %}
+                        <li><a href="{% url 'login' %}" class="flex items-center gap-3 py-3 hover:bg-white/5 text-white/70">
+                            <svg class="w-4 h-4 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" /></svg>
+                            <span class="mono-text text-[10px] tracking-[0.2em] uppercase">Prijavi se</span>
+                        </a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="scan-line-container">
+        <div class="scan-line-active"></div>
+    </div>
+</nav>
+
+<script>
+function denyAdminAccess(element) {
+    const icon = element.querySelector('svg');
+    const textSpan = element.querySelector('#admin-text');
+    
+    // Originalne vrednosti da bismo ih vratili kasnije
+    const originalText = "Admin Panel";
+    const warningText = "Samo Admini Grupe! "; // Možeš staviti i "Čeka se odobrenje"
+
+    // 1. Dodaj shake animaciju na ikonicu
+    icon.classList.add('animate-shake');
+    
+    // 2. Promeni tekst i boju teksta u crvenu da se slaže sa ikonicom
+    textSpan.innerText = warningText;
+    textSpan.classList.add('text-red-500');
+    textSpan.classList.remove('text-white');
+
+    // 3. Posle 2 sekunde vrati sve na staro
+    setTimeout(() => {
+        icon.classList.remove('animate-shake');
+        textSpan.innerText = originalText;
+        textSpan.classList.remove('text-red-500');
+        textSpan.classList.add('text-white');
+    }, 700);
+}
+</script>

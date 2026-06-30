@@ -1,0 +1,196 @@
+<style>
+    /* DUGMADI ZA SLIKE I VIDEO */
+    .tab-container {
+        margin-top: 3rem; 
+        border-bottom: 1px solid rgba(255,255,255,0.05); 
+        display: flex; 
+        justify-content: center; 
+        gap: 40px;
+    }
+    
+    .tab-btn {
+        background: none; 
+        border: none; 
+        padding: 15px; 
+        color: rgba(255,255,255,0.4); 
+        font-size: 11px; 
+        letter-spacing: 2px; 
+        cursor: pointer;
+        transition: 0.3s;
+        border-bottom: 2px solid transparent;
+    }
+
+    .tab-btn {
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+    }
+
+    .tab-btn:hover {
+        color: #3b82f6;
+        text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    }
+    
+    .tab-btn.active {
+        color: white;
+        border-bottom: 2px solid #1e40af;
+    }
+
+    /* GRID ZA OBJEKTE */
+    .insta-grid { 
+        display: grid; 
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 8px; 
+        margin-top: 2rem; 
+    }
+    
+    @media (min-width: 768px) { 
+        .insta-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } 
+    }
+
+    .square-item { 
+        position: relative; 
+        width: 100%; 
+        padding-top: 100%; 
+        background: #0a0a0a; 
+        border-radius: 4px; 
+        cursor: pointer; 
+        overflow: hidden; 
+    }
+
+    .square-item img, .square-item video { 
+        position: absolute; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        height: 100%; 
+        object-fit: cover; 
+        filter: brightness(0.6); 
+        transition: 0.4s ease; 
+    }
+
+    /* HOVER EFEKAT - WINDOW IKONICA */
+    .hover-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: 0.3s ease;
+        z-index: 2;
+    }
+
+    .square-item:hover .hover-overlay {
+        opacity: 1;
+    }
+
+    .hover-overlay i {
+        color: white;
+        font-size: 24px;
+        transform: scale(0.8);
+        transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .square-item:hover .hover-overlay i {
+        transform: scale(1);
+    }
+
+    .square-item:hover img, .square-item:hover video { 
+        filter: brightness(1); 
+        transform: scale(1.05); 
+    }
+
+    /* STIL ZA PRAZNO STANJE */
+    .empty-state {
+        grid-column: 1 / -1;
+        padding: 100px 20px;
+        text-align: center;
+        color: rgba(255, 255, 255, 0.2);
+    }
+    .empty-state i {
+        display: block;
+        font-size: 40px;
+        margin-bottom: 15px;
+        color: rgba(255, 255, 255, 0.05);
+    }
+    .empty-state p {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .insta-grid.is-hidden {
+    display: none !important;
+}
+</style>
+
+<div class="tab-container">
+    <button onclick="switchTab('images')" id="tab-images" class="tab-btn active">SLIKE</button>
+    <button onclick="switchTab('videos')" id="tab-videos" class="tab-btn">VIDEO</button>
+</div>
+
+<div id="content-images" class="insta-grid">
+    {% if user_slike %}
+        {% for slika in user_slike %}
+        <div class="square-item" id="p-{{ slika.id }}" onclick="openPostModal('{{ slika.fajl.url }}', 'image', '{{ slika.naslov|escapejs }}', 'p-{{ slika.id }}', '{{ slika.id }}')">
+            <img src="{{ slika.fajl.url }}">
+            <div class="hover-overlay">
+                <i class="fa-solid fa-window-maximize"></i>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <i class="fa-regular fa-image"></i>
+            <p>Nema dostupnih slika</p>
+        </div>
+    {% endif %}
+</div>
+
+<div id="content-videos" class="insta-grid is-hidden">
+    {% if user_videa %}
+        {% for video in user_videa %}
+        <div class="square-item" id="pv-{{ video.id }}" onclick="openPostModal('{{ video.fajl.url }}', 'video', '{{ video.naslov|escapejs }}', 'pv-{{ video.id }}', '{{ video.id }}')">
+            <video src="{{ video.fajl.url }}" muted></video>
+            <div class="hover-overlay">
+                <i class="fa-solid fa-window-maximize"></i>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state">
+            <i class="fa-solid fa-clapperboard"></i>
+            <p>Nema dostupnih videa</p>
+        </div>
+    {% endif %}
+</div>
+
+
+<script>
+function switchTab(type) {
+    // 1. Uzmi sve gridove i svu dugmad
+    const imagesGrid = document.getElementById('content-images');
+    const videosGrid = document.getElementById('content-videos');
+    const btnImages = document.getElementById('tab-images');
+    const btnVideos = document.getElementById('tab-videos');
+
+    if (type === 'images') {
+        // Prikaži slike, sakrij video
+        imagesGrid.classList.remove('is-hidden');
+        videosGrid.classList.add('is-hidden');
+        
+        // Promeni izgled dugmadi
+        btnImages.classList.add('active');
+        btnVideos.classList.remove('active');
+    } else {
+        // Prikaži video, sakrij slike
+        videosGrid.classList.remove('is-hidden');
+        imagesGrid.classList.add('is-hidden');
+        
+        // Promeni izgled dugmadi
+        btnVideos.classList.add('active');
+        btnImages.classList.remove('active');
+    }
+}
+</script>

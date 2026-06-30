@@ -1,0 +1,303 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block navbar %}
+{% include 'nexus/main_navbar/main_navbar.html' %}
+{% endblock navbar %}
+
+{% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<div class="edit-fixed-bg">
+    <img src="/media/wallpepers/sung_jinwoo.jpg" alt="Background" loading="eager" fetchpriority="high">
+</div>
+<div class="edit-overlay"></div>
+
+<style>
+    /* Globalni Sniglet stilovi */
+    body {
+        font-family: 'Sniglet', cursive !important;
+        font-weight: 400;
+        -webkit-font-smoothing: antialiased;
+        background-color: #000;
+        color: white;
+    }
+
+    /* Pozadinski sistem preuzet iz access-a ali preimenovan */
+    .edit-fixed-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+        background-color: #000;
+    }
+
+    .edit-fixed-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        filter: brightness(0.35) saturate(1.1);
+        display: block;
+    }
+
+    .edit-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at center, transparent 10%, rgba(0, 0, 0, 0.5) 50%, #000 90%),
+                    linear-gradient(to bottom, #000 0%, transparent 15%, transparent 85%, #000 100%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .page-wrapper {
+        padding-top: 0.5rem;
+        padding-bottom: 4rem;
+        min-height: 100vh;
+        position: relative;
+        z-index: 10;
+    }
+
+    .content-container {
+        max-width: 1024px;
+        margin: 0 auto;
+        width: 100%;
+        padding: 0 1.5rem;
+        position: relative;
+    }
+
+    /* Pulsiranje ikonice - Smanjen scale na 1.05 */
+    @keyframes pulse-blue {
+        0% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 0 0 rgba(30, 64, 175, 0.7); }
+        70% { transform: scale(1.05); opacity: 1; box-shadow: 0 0 0 6px rgba(30, 64, 175, 0); }
+        100% { transform: scale(1); opacity: 0.8; }
+    }
+
+    .pulse-circle {
+        width: 38px;
+        height: 38px;
+        background: #1e40af;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse-blue 2s infinite ease-in-out;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    /* Banner */
+    .profile-banner {
+        height: 320px;
+        width: 100%;
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-top: 2rem;
+        cursor: pointer;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .profile-banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* Ikonica fiksirana gore desno */
+    .banner-edit-icon {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        z-index: 50;
+    }
+
+    /* Profilna slika */
+    .profile-info-section {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: -80px;
+        z-index: 20;
+    }
+
+    .profile-pic-container {
+        width: 160px;
+        height: 160px;
+        border-radius: 9999px;
+        border: 4px solid #bebebe;
+        overflow: hidden;
+        background: #223a5329;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+        position: relative;
+        cursor: pointer;
+    }
+
+    .pic-edit-icon {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 50;
+    }
+
+    /* Bio Box */
+    .custom-bio-box {
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(15, 23, 42, 0.4)) !important;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 2px solid rgba(255, 255, 255, 0.4) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 1.5rem;
+        width: 100%;
+        max-width: 450px;
+        text-align: center;
+    }
+
+    .bio-textarea {
+        background: transparent;
+        border: none;
+        color: white;
+        font-family: 'Sniglet', cursive;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        text-align: center;
+        width: 100%;
+        resize: none;
+        outline: none;
+    }
+
+    /* Dugmad */
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        margin-top: 2rem;
+    }
+
+    .btn-base {
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-family: 'Sniglet', cursive;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: 0.3s;
+        cursor: pointer;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+
+    .btn-save {
+        background: rgba(30, 64, 175, 0.8);
+        color: white;
+        border: 1px solid rgba(96, 165, 250, 0.3);
+    }
+
+    .btn-save:hover {
+        background: #1e40af;
+        box-shadow: 0 0 20px rgba(30, 64, 175, 0.4);
+    }
+
+    .btn-cancel {
+        background: rgba(220, 38, 38, 0.15);
+        color: #ef4444;
+        border: 1px solid rgba(220, 38, 38, 0.3);
+    }
+
+    .btn-cancel:hover {
+        background: rgba(220, 38, 38, 0.3);
+        color: white;
+    }
+
+    .hidden-input {
+        display: none;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="content-container">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="profile-banner" onclick="document.getElementById('banner_file').click()">
+                {% if profile.banner %}
+                <img id="banner-preview" src="{{ profile.banner.url }}">
+                {% else %}
+                <img id="banner-preview" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070">
+                {% endif %}
+
+                <div class="banner-edit-icon">
+                    <div class="pulse-circle">
+                        <span class="material-icons" style="font-size: 18px;">photo_camera</span>
+                    </div>
+                </div>
+                <input type="file" name="banner" id="banner_file" class="hidden-input"
+                    onchange="previewImage(this, 'banner-preview')">
+            </div>
+
+            <div class="profile-info-section">
+                <div class="profile-pic-container" onclick="document.getElementById('profile_file').click()">
+                    {% if profile.profile_pic %}
+                    <img id="profile-preview" src="{{ profile.profile_pic.url }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <img id="profile-preview" src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=1887" class="w-full h-full object-cover">
+                    {% endif %}
+
+                    <div class="pic-edit-icon">
+                        <div class="pulse-circle" style="width: 32px; height: 32px;">
+                            <span class="material-icons" style="font-size: 16px;">edit</span>
+                        </div>
+                    </div>
+                    <input type="file" name="profile_pic" id="profile_file" class="hidden-input"
+                        onchange="previewImage(this, 'profile-preview')">
+                </div>
+
+                <div class="text-center w-full flex flex-col items-center">
+                    <h1 class="text-4xl mt-6 lowercase tracking-tight">{{ user.username }}</h1>
+
+                    <div class="custom-bio-box">
+                        <p class="text-[10px] text-blue-400/50 uppercase tracking-[0.4em] mb-2">OPIS PROFILA</p>
+                        <textarea name="bio" class="bio-textarea" rows="2" placeholder="UNESI OPIS...">{{ profile.bio|default:'' }}</textarea>
+                    </div>
+
+                    <div class="action-buttons">
+                        <a href="{% url 'profile' user.username %}" class="btn-base btn-cancel">
+                            <span class="material-icons">close</span>
+                            Otkaži
+                        </a>
+                        <button type="submit" class="btn-base btn-save">
+                            <span class="material-icons">check</span>
+                            Sačuvaj
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function previewImage(input, previewId) {
+        if (input.files && input.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById(previewId).src = e.target.result;
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+</script>
+{% endblock %}

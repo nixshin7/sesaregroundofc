@@ -1,0 +1,54 @@
+{% load static %}
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="sr" class="bg-black">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}SESAREGROUND OFC{% endblock %}</title>
+    
+    {% tailwind_css %}
+
+    <link rel="stylesheet" href="{% static 'nexus/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'nexus/css/effects.css' %}">
+    <link rel="stylesheet" href="{% static 'nexus/css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'nexus/css/cursor.css' %}">
+    <link rel="stylesheet" href="{% static 'nexus/css/post_card.css' %}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body class="antialiased min-h-screen flex flex-col overflow-x-hidden">
+    <div class="custom-cursor"></div>
+    <div class="cursor-glow"></div>
+
+    {% block navbar %}
+        {% if request.resolver_match.url_name in 'home login access' %}
+            {% include 'nexus/landing_navbar/landing_navbar.html' %}
+        {% else %}
+            {% include 'nexus/main_navbar/main_navbar.html' %}
+        {% endif %}
+    {% endblock navbar %}
+
+    <main id="main-content" class="flex-grow pt-24 pb-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'nexus/footer.html' %}
+    {% include 'nexus/post_section/includes/post_modal_view.html' %}
+    <div id="dz-root" class="hidden"></div>
+
+    <script src="{% static 'nexus/js/cursor.js' %}" defer></script>
+    <script type="module" src="{% static 'nexus/js/post_card/post_card_manager.js' %}" defer></script>
+    <script src="{% static 'nexus/js/navbar.js' %}" defer></script>
+    <script src="https://e-cdns-files.dzcdn.net/js/min/dz.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% csrf_token %}
+
+<input type="checkbox" id="post-modal" class="modal-toggle" />
+<div class="modal">
+    <div class="modal-box bg-[#080808] w-full max-w-6xl h-[95vh] md:h-[85vh] 
+                flex flex-col md:flex-row overflow-hidden rounded-2xl border border-white/10 
+                shadow-[0_0_50px_rgba(0,0,0,0.5)] p-0">
+        
+        <div id="post-media-content" 
+             class="w-full h-1/2 md:h-full md:w-2/3 bg-black flex items-center justify-center 
+                    relative group overflow-hidden">
+        </div>
+
+        <div class="w-full h-1/2 md:h-full md:w-1/3 flex flex-col border-l border-white/5 bg-[#080808]">
+            {% include 'nexus/includes/post_card/post_modal_right_side.html' %}
+        </div>
+    </div>
+</div>
+
+<div id="zoom-overlay" 
+     class="fixed inset-0 z-[999999] hidden bg-black flex items-center justify-center p-0 m-0 overflow-hidden"
+     onclick="closeZoom()">
+    
+    <button class="absolute top-6 right-6 w-12 h-12 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white opacity-40 hover:opacity-100 hover:bg-white hover:text-black transition-all duration-300 z-[1000001] cursor-pointer" 
+            onclick="closeZoom()">
+        <span class="material-icons text-3xl">close</span>
+    </button>
+
+    <div id="zoom-content-container" class="w-full h-full flex items-center justify-center p-0 m-0 bg-black">
+        </div>
+</div>
+
+<div id="delete-confirm-modal" class="fixed inset-0 z-[10001] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#0f0f0f] border border-white/10 p-6 rounded-2xl max-w-sm w-full shadow-2xl transform transition-all">
+        <div class="text-center">
+            <div class="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/20">
+                <span class="material-icons text-3xl">delete_outline</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Obriši objavu?</h3>
+            <p class="text-zinc-400 mb-6 text-sm">Ova radnja je trajna. Objava će biti zauvek uklonjena sa tvog profila.</p>
+        </div>
+        <div class="flex gap-3">
+            <button onclick="closeDeleteModal()" 
+                    class="flex-1 py-3 px-4 rounded-xl bg-zinc-800 text-white font-semibold hover:bg-zinc-700 transition-all active:scale-95">
+                Otkaži
+            </button>
+            <button id="confirm-delete-btn" 
+                    class="flex-1 py-3 px-4 rounded-xl bg-red-600 text-white font-semibold hover:bg-red-700 transition-all shadow-lg shadow-red-600/20 active:scale-95">
+                Obriši
+            </button>
+        </div>
+    </div>
+</div>

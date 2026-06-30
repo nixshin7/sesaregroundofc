@@ -1,0 +1,50 @@
+/* --- SESAREGROUND LOGO GLOW --- */
+.ground-glow {
+    font-weight: 400;
+    background: linear-gradient(90deg, #3b82f6 0%, #1e40af 40%, #93c5fd 50%, #1e40af 60%, #3b82f6 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    animation: sync-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* --- SCAN LINE (ANIMIRANA LINIJA) --- */
+.scan-line-container {
+    position: relative;
+    overflow: hidden;
+    height: 1px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.scan-line-active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, #1e40af 40%, #93c5fd 50%, #1e40af 60%, transparent 100%);
+    animation: sync-line 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* --- ZAJEDNIČKE ANIMACIJE --- */
+@keyframes sync-line {
+    0% {
+        transform: translateX(-100%);
+    }
+
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes sync-glow {
+    0% {
+        background-position: 200% center;
+    }
+
+    100% {
+        background-position: 0% center;
+    }
+}

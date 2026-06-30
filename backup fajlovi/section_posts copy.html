@@ -1,0 +1,71 @@
+{% load static %}
+
+<section class="max-w-7xl mx-auto px-4 pt-8 font-['Sniglet']">
+    <h1 class="section-title text-3xl md:text-5xl mx-auto text-center mb-6 font-[400!important] uppercase">
+        Najnovije <span class="text-[#1e40af]">Objave</span>
+    </h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6" id="main-feed-container">
+        {% if feed %}
+            {% for post in feed|slice:":3" %}
+                <div class="post-card-item h-full transition-all duration-500">
+                    {% include 'nexus/includes/post_main_card.html' %}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <div id="empty-feed-message" class="{% if feed %}hidden{% endif %} py-10 pb-32 text-center">
+        <div class="flex flex-col items-center gap-4">
+            <span class="material-icons text-[120px] text-white/5">dashboard_customize</span>
+            <h3 class="text-xl font-[400] text-white/30 tracking-widest uppercase font-['Sniglet']">
+                Trenutno nema objava za prikaz
+            </h3>
+        </div>
+    </div>
+
+    <div id="view-all-container" class="{% if not feed %}hidden{% endif %} mt-10 text-center pt-6 pb-32">
+        <a href="{% url 'all_posts' %}" 
+        class="group inline-flex items-center gap-3 px-10 py-4 bg-[#1e40af]/40 text-white text-[11px] uppercase tracking-[0.2em] rounded-xl border border-blue-500/20 backdrop-blur-md hover:bg-[#1e40af] hover:border-blue-400 transition-all duration-700 active:scale-95 shadow-xl font-['Sniglet']">
+            
+            <span class="material-icons text-[20px] text-blue-300 group-hover:[transform:rotate(360deg)] transition-transform duration-700 ease-in-out">
+                explore
+            </span> 
+            
+            Prikaži sve objave
+        </a>
+    </div>
+</section>
+
+<style>
+    /* Sniglet font osiguranje */
+    .font-sniglet {
+        font-family: 'Sniglet', cursive;
+    }
+
+    #main-feed-container:empty {
+        display: none;
+    }
+
+    /* Animacija za nove objave */
+    .post-card-item {
+        animation: fadeInDown 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    /* Potpuno umirujemo pozadinu dok je modal aktivan */
+body:has(#post-modal:checked) #main-content {
+    filter: blur(5px); /* Umesto da modal muti pozadinu u realnom vremenu, zamuti ceo kontejner jednom */
+    pointer-events: none; /* Sprečava bilo kakvu interakciju sa karticama ispod */
+}
+</style>
+
+<script src="{% static 'nexus/js/post_card.js' %}"></script>

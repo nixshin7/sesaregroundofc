@@ -1,0 +1,183 @@
+/* ==========================================================
+   1. GLOBALNE I NASLOVNE KOMPONENTE
+   ========================================================== */
+
+.section-title {
+    font-weight: 400 !important;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 3rem !important;
+    color: white;
+    text-align: center;
+    display: block;
+    width: 100%;
+    contain: layout paint;
+}
+
+.nexus-feed-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+    max-width: 1200px;
+    margin: 0 auto;
+    contain: layout;
+    transition: visibility 0.2s;
+}
+
+/* ==========================================================
+   2. GRID KARTICE (POST ITEM) - FIXED GLITCH
+   ========================================================== */
+
+.post-card-item {
+    margin: 0 !important;
+    flex-shrink: 0;
+
+    /* 🔥 KLJUČNI FIX */
+    position: relative;
+    isolation: isolate;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+}
+
+.post-item {
+    background: rgba(15, 15, 15, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.25s ease;
+
+    content-visibility: auto;
+    contain-intrinsic-size: 320px 450px;
+}
+
+/* 🔥 FIX ZA HOVER GLITCH */
+.post-card-item.real-post {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    transform-origin: center center;
+}
+
+
+/* fallback hover unutra (ako ima .post-item wrapper) */
+.post-item:hover {
+    transform: translateY(-6px) translateZ(0);
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+
+.author-wrapper:hover .profile-ring {
+    border-color: #1e40af !important;
+    transform: scale(1.05);
+}
+
+.author-wrapper:hover .author-name {
+    color: #3b82f6 !important;
+}
+
+
+
+.profile-ring{
+    border:2px solid #fff;
+    box-sizing:border-box;
+    transition:border-color .3s ease, transform .3s ease;
+}
+
+.author-name{
+    transition:color .3s ease;
+}
+
+.author-wrapper:hover .profile-ring{
+    border-color:#1e40af;
+    transform:scale(1.05);
+}
+
+.author-wrapper:hover .author-name{
+    color:#3b82f6;
+}
+
+/* ==========================================================
+   FILTER FIX
+   ========================================================== */
+
+.post-card-item.force-hide,
+#main-grid[data-active-filter="video"] .post-card-item[data-type="image"],
+#posts-wrapper[data-active-filter="video"] .post-card-item[data-type="image"],
+#main-grid[data-active-filter="image"] .post-card-item[data-type="video"],
+#posts-wrapper[data-active-filter="image"] .post-card-item[data-type="video"] {
+    display: none !important;
+}
+
+#main-grid[data-active-filter="all"] .post-card-item,
+#posts-wrapper[data-active-filter="all"] .post-card-item {
+    display: block !important;
+}
+
+/* ==========================================================
+   MODAL (NE DIRANO)
+   ========================================================== */
+
+.modal {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    background-color: rgba(0, 0, 0, 0.85) !important;
+    transition: opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.25s;
+    will-change: opacity;
+    contain: strict;
+    z-index: 999;
+}
+
+.modal-toggle:checked + .modal {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* ==========================================================
+   MEDIA
+   ========================================================== */
+
+#post-media-content {
+    background-color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    aspect-ratio: 16 / 9;
+}
+
+/* ==========================================================
+   MOBILE FIX (bitno za flicker)
+   ========================================================== */
+
+@media (max-width: 768px) {
+    .post-card-item.real-post:hover {
+        transform: scale(1.01); /* manje agresivno na mobile */
+    }
+
+    .post-item {
+        backdrop-filter: none !important;
+    }
+}

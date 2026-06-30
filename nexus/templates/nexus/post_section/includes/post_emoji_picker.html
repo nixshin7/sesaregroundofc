@@ -1,0 +1,475 @@
+<div class="full-wrapper">
+    <div class="emoji-container">
+        <div class="emoji-search-container">
+            <div class="search-inner">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="emojiSearch" placeholder="PRETRAŽI MEGA ARSENAL..." onkeyup="searchEmojis()">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="emoji-content-wrapper" id="emojiContent">
+        
+        <div class="emoji-group">
+            <div class="emoji-title">Chaos & Fire</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💩', event)" data-name="shit sranje poop izmet">💩</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🔥', event)" data-name="fire vatra hot burn gori">🔥</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🖕', event)" data-name="fuck prst srednjak">🖕</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧨', event)" data-name="dynamite dinamit petarda tnt">🧨</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💢', event)" data-name="anger bes ljutnja stres anger">💢</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💥', event)" data-name="boom eksplozija bam explosion">💥</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💣', event)" data-name="bomb bomba bomb">💣</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🔫', event)" data-name="gun pištolj pistol pucanje">🔫</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🔪', event)" data-name="knife nož knife zakolji">🔪</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🩸', event)" data-name="blood krv blood drop">🩸</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Smajliji & Emocije</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😀', event)" data-name="smile osmeh sreća happy">😀</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😃', event)" data-name="smile osmeh sreća happy teeth">😃</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😄', event)" data-name="smile osmeh sreća happy laugh">😄</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😁', event)" data-name="grin osmeh zubi beam">😁</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😆', event)" data-name="laugh smeh hahah xd">😆</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😅', event)" data-name="sweat znoj olakšanje relief">😅</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤣', event)" data-name="rofl smejanje pod rolling floor">🤣</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😂', event)" data-name="joy suze smeh tears cry laugh">😂</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🙂', event)" data-name="smile blagi osmeh slight">🙂</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🙃', event)" data-name="upside naopako invert">🙃</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🫠', event)" data-name="melt topljenje vruće vruce hot">🫠</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😉', event)" data-name="wink mig wink">😉</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😊', event)" data-name="blush stid osmeh smile">😊</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😇', event)" data-name="angel anđeo andjeo halo">😇</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥰', event)" data-name="hearts srca ljubav love">🥰</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😍', event)" data-name="heart eyes zaljubljen love">😍</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤩', event)" data-name="star zvezde oduševljen wow">🤩</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😘', event)" data-name="kiss poljubac srce mwah">😘</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😗', event)" data-name="kiss poljubac usta">😗</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😚', event)" data-name="kiss poljubac closed eyes">😚</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😋', event)" data-name="yum njam ukusno food">😋</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😛', event)" data-name="tongue jezik bleh">😛</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😜', event)" data-name="wink tongue mig jezik">😜</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤪', event)" data-name="zany lud blesav crazy">🤪</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤨', event)" data-name="raised eyebrow sumnja upitno">🤨</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧐', event)" data-name="monocle monokl detektiv">🧐</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤓', event)" data-name="nerd geek štreber streber">🤓</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😎', event)" data-name="cool naočare naocare sunglasses">😎</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥸', event)" data-name="disguise maska mask">🥸</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😏', event)" data-name="smirks smirk smicalica">😏</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😒', event)" data-name="unamused smaranje bezveze boring">😒</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😞', event)" data-name="disappointed razočaran disappointed">😞</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😔', event)" data-name="pensive tužan tuzan sad">😔</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😟', event)" data-name="worried zabrinut worry">😟</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😕', event)" data-name="confused zbunjen confused">😕</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🙁', event)" data-name="frown tužan tuzan sad">🙁</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☹️', event)" data-name="frown jako tuzan sad">☹️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😣', event)" data-name="persevere mučenje mucenje struggle">😣</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😖', event)" data-name="confounded uff jao">😖</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😫', event)" data-name="tired umoran dosta">😫</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😩', event)" data-name="weary jauk umor">😩</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥺', event)" data-name="pleading molim te please">🥺</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😢', event)" data-name="cry plač plac tužan sad">😢</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😭', event)" data-name="sob plač plac jecaj loud cry">😭</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😮‍💨', event)" data-name="exhale uzdah umor puff">😮‍💨</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😤', event)" data-name="triumph bes ljutnja steam">😤</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😠', event)" data-name="angry ljut besan angry">😠</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😡', event)" data-name="pout ljut besan rage">😡</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤬', event)" data-name="cursing psovanje bes swear">🤬</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤯', event)" data-name="exploding head šok sok mind blown">🤯</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😳', event)" data-name="flushed šok sok crvenilo">😳</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥵', event)" data-name="hot vruće vruce znoj heat">🥵</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥶', event)" data-name="cold hladno led zima ice">🥶</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😱', event)" data-name="scream strah vrisak fear">😱</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😨', event)" data-name="fearful strah uplašen fear">😨</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😰', event)" data-name="anxious znoj strah sweat">😰</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😥', event)" data-name="sad relief tužan tuga">😥</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😓', event)" data-name="sweat znoj napor stress">😓</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🫣', event)" data-name="peeking viri strah oko">🫣</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤗', event)" data-name="hugs zagrljaj hug">🤗</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🫡', event)" data-name="salute pozdrav vojnik poštovanje">🫡</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤔', event)" data-name="thinking razmišljanje hm think">🤔</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤫', event)" data-name="shush tišina tisina silence">🤫</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😶', event)" data-name="no mouth bez teksta muk silence">😶</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😑', event)" data-name="expressionless smaranje ravan">😑</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😬', event)" data-name="grimace neprijatno grimasa">😬</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🙄', event)" data-name="rolling eyes prevrtanje očima">🙄</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😯', event)" data-name="hushed šok iznenađenje surprise">😯</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😴', event)" data-name="sleeping spavanje zzz sleep">😴</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤤', event)" data-name="drooling balavljenje ukusno drool">🤤</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('😷', event)" data-name="mask maska bolest bolesno sick">😷</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤮', event)" data-name="vomit povraćanje bljak puke">🤮</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥴', event)" data-name="woozy pijan vrtoglavica drunk">🥴</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Gesta & Telo</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👋', event)" data-name="wave mahni pozdrav hello hi">👋</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤚', event)" data-name="raised back ruka stop">🤚</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🖐️', event)" data-name="hand ruka prsti five">🖐️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('✋', event)" data-name="hand ruka stop stani">✋</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🖖', event)" data-name="vulcan pozdrav spock">🖖</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👌', event)" data-name="ok u redu vazi dobro">👌</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤌', event)" data-name="pinched italija šta hoćeš what">🤌</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤏', event)" data-name="pinching malo bit little">🤏</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('✌️', event)" data-name="victory mir peace pobeda">✌️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤞', event)" data-name="crossed fingers sreća sreca luck">🤞</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤟', event)" data-name="love you volim te">🤟</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤘', event)" data-name="rock metal rog ruka">🤘</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤙', event)" data-name="call pozovi me ruka">🤙</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👈', event)" data-name="left levo ruka">👈</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👉', event)" data-name="right desno ruka">👉</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👆', event)" data-name="up gore ruka">👆</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🖕', event)" data-name="fuck prst srednjak">🖕</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👇', event)" data-name="down dole ruka">👇</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☝️', event)" data-name="index jedan ruka up">☝️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👍', event)" data-name="thumbs up lajk bravo super like">👍</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👎', event)" data-name="thumbs down dislike loše lose">👎</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('✊', event)" data-name="fist pesnica borba power">✊</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👊', event)" data-name="punch pesnica udarac">👊</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤜', event)" data-name="fist desno pesnica">🤜</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤛', event)" data-name="fist levo pesnica">🤛</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👏', event)" data-name="clap aplauz bravo clap">👏</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🙌', event)" data-name="hands ruke proslava celebrate">🙌</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👐', event)" data-name="open ruka otvoreno">👐</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤲', event)" data-name="palms molitva dlanovi">🤲</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤝', event)" data-name="shake dogovor ruke hand">🤝</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🙏', event)" data-name="pray molitva hvala please thanks">🙏</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('✍️', event)" data-name="write pisanje olovka">✍️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💅', event)" data-name="nails nokti lakiranje">💅</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤳', event)" data-name="selfie selfi slikanje">🤳</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💪', event)" data-name="muscle mišić snaga moć bicep">💪</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦾', event)" data-name="robotic ruka robot">🦾</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦵', event)" data-name="leg noga foot">🦵</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦶', event)" data-name="foot stopalo noga">🦶</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👂', event)" data-name="ear uvo sluh listen">👂</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👃', event)" data-name="nose nos miris smell">👃</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧠', event)" data-name="brain mozak pamet mind">🧠</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🫀', event)" data-name="heart srce organ anatomija">🫀</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦷', event)" data-name="tooth zub stomatolog">🦷</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👀', event)" data-name="eyes oči oci gledam watch">👀</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Srcca & Simboli</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('❤️', event)" data-name="heart srce crveno love">❤️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧡', event)" data-name="heart srce narandžasto">🧡</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💛', event)" data-name="heart srce žuto zuto">💛</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💚', event)" data-name="heart srce zeleno">💚</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💙', event)" data-name="heart srce plavo">💙</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💜', event)" data-name="heart srce ljubičasto">💜</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🖤', event)" data-name="heart srce crno black">🖤</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤍', event)" data-name="heart srce belo white">🤍</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤎', event)" data-name="heart srce braon brown">🤎</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💔', event)" data-name="broken slomljeno srce tuga">💔</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('❣️', event)" data-name="heart uzvičnik srce">❣️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💕', event)" data-name="hearts srca ljubav">💕</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💞', event)" data-name="hearts rotacija srca">💞</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💓', event)" data-name="heart kucanje srce beat">💓</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💗', event)" data-name="heart raste srce">💗</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💖', event)" data-name="heart sjaj srce sparkle">💖</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💘', event)" data-name="heart amor strela srce cupid">💘</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💝', event)" data-name="heart poklon srce gift">💝</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💟', event)" data-name="heart srce ukras">💟</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☮️', event)" data-name="peace mir hipi">☮️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('✝️', event)" data-name="cross krst hrišćanstvo">✝️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☪️', event)" data-name="star crescent islam polumesec">☪️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🕉️', event)" data-name="om hinduizam religija">🕉️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☸️', event)" data-name="wheel točak budizam">☸️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('✡️', event)" data-name="star david jevreji">✡️</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Ulica & Cash</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💰', event)" data-name="money pare novac vreća bag">💰</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💵', event)" data-name="money pare dolar novčanica">💵</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💴', event)" data-name="money jen pare">💴</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💶', event)" data-name="money evro pare euro">💶</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💷', event)" data-name="money funta pare">💷</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💸', event)" data-name="money lete pare novac">💸</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💳', event)" data-name="card kartica banka credit">💳</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💎', event)" data-name="diamond dijamant nakit gem">💎</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💍', event)" data-name="ring prsten brak nakit">💍</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👑', event)" data-name="crown kruna kralj king">👑</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧢', event)" data-name="cap kapa kačket kacket">🧢</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🕶️', event)" data-name="glasses naočare naocare sunglasses">🕶️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧥', event)" data-name="coat kaput odeća">🧥</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👜', event)" data-name="bag torba tašna">👜</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👟', event)" data-name="shoe patika obuća sneaker">👟</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🚀', event)" data-name="rocket raketa svemir rocket">🚀</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🛸', event)" data-name="ufo nlo vanzemaljci">🛸</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🛰️', event)" data-name="satellite satelit svemir">🛰️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('⛓️', event)" data-name="chains lanci metal">⛓️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🚬', event)" data-name="smoking cigara duvan smoke">🚬</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Dark Side</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💀', event)" data-name="skull lobanja smrt dead">💀</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☠️', event)" data-name="skull lobanja smrt otrov">☠️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👻', event)" data-name="ghost duh strah horor">👻</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👽', event)" data-name="alien vanzemaljac ufo">👽</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👾', event)" data-name="monster monstrum igrica game">👾</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤖', event)" data-name="robot mašina bot">🤖</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👹', event)" data-name="ogre đavo djavo demon">👹</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('👺', event)" data-name="goblin maska crveno">👺</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🤡', event)" data-name="clown klovn strah joker">🤡</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧛', event)" data-name="vampire vampir drakula">🧛</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧟', event)" data-name="zombie zombi smrt">🧟</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧙', event)" data-name="wizard čarobnjak carobnjak mag">🧙</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🔮', event)" data-name="crystal ball kugla magija">🔮</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧿', event)" data-name="nazar oko zaštita magija">🧿</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('⚰️', event)" data-name="coffin sanduk smrt grob">⚰️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🪦', event)" data-name="headstone grob smrt spomenik">🪦</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💉', event)" data-name="syringe špric spric vakcina krv">💉</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💊', event)" data-name="pill lek tableta droga">💊</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Divljina</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦁', event)" data-name="lion lav životinja animal">🦁</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐯', event)" data-name="tiger tigar životinja">🐯</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐆', event)" data-name="leopard leopard životinja">🐆</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐺', event)" data-name="wolf vuk životinja">🐺</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦊', event)" data-name="fox lisica životinja">🦊</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦝', event)" data-name="raccoon rakun životinja">🦝</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐱', event)" data-name="cat mačka macka životinja">🐱</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐶', event)" data-name="dog pas životinja kuca">🐶</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐭', event)" data-name="mouse miš mis životinja">🐭</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐹', event)" data-name="hamster hrčak hrcak životinja">🐹</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐰', event)" data-name="rabbit zec životinja">🐰</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐻', event)" data-name="bear medved životinja">🐻</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐼', event)" data-name="panda panda životinja">🐼</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐨', event)" data-name="koala koala životinja">🐨</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐵', event)" data-name="monkey majmun životinja">🐵</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦍', event)" data-name="gorilla gorila životinja">🦍</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦧', event)" data-name="orangutan orangutan životinja">🦧</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐘', event)" data-name="elephant slon životinja">🐘</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐍', event)" data-name="snake zmija životinja">🐍</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦎', event)" data-name="lizard gušter guster životinja">🦎</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐲', event)" data-name="dragon zmaj glava">🐲</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐉', event)" data-name="dragon zmaj životinja">🐉</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦖', event)" data-name="t-rex dinosaurus životinja">🦖</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦕', event)" data-name="sauropod dinosaurus životinja">🦕</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦅', event)" data-name="eagle orao životinja">🦅</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦈', event)" data-name="shark ajkula životinja">🦈</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🐊', event)" data-name="crocodile krokodil životinja">🐊</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🦂', event)" data-name="scorpion škorpija skorpija">🦂</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🕷️', event)" data-name="spider pauk životinja">🕷️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🕸️', event)" data-name="web mreža pauk">🕸️</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Hrana & Party</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍕', event)" data-name="pizza pica hrana food">🍕</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍔', event)" data-name="burger pljeskavica hrana">🍔</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍟', event)" data-name="fries krompirići hrana">🍟</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌭', event)" data-name="hotdog viršla hrana">🌭</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥓', event)" data-name="bacon slanina hrana">🥓</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍣', event)" data-name="sushi suši hrana">🍣</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍦', event)" data-name="icecream sladoled hladno">🍦</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍩', event)" data-name="donut krofna slatko">🍩</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧁', event)" data-name="cupcake kolač slatko">🧁</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍻', event)" data-name="beer pivo živeli ziveli drink">🍻</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍺', event)" data-name="beer pivo drink">🍺</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍷', event)" data-name="wine vino piće drink">🍷</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥃', event)" data-name="whiskey viski piće rakija">🥃</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍸', event)" data-name="cocktail koktel piće">🍸</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍾', event)" data-name="champagne šampanjac proslava">🍾</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍹', event)" data-name="drink piće koktel">🍹</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🧉', event)" data-name="mate čaj piće">🧉</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🥤', event)" data-name="soda sok piće">🥤</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☕', event)" data-name="coffee kafa čaj tea drink">☕</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍵', event)" data-name="tea čaj piće">🍵</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Priroda & Vreme</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌍', event)" data-name="earth zemlja svet world">🌍</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌎', event)" data-name="earth zemlja svet world">🌎</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☀️', event)" data-name="sun sunce dan toplo weather">☀️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌙', event)" data-name="moon mesec noć night">🌙</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('⭐', event)" data-name="star zvezda sjaj">⭐</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌟', event)" data-name="star zvezda sjajna">🌟</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('✨', event)" data-name="sparkles sjaj magija">✨</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('☁️', event)" data-name="cloud oblak vreme weather">☁️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('⛈️', event)" data-name="storm oluja kiša grmljavina rain">⛈️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('❄️', event)" data-name="snow sneg zima hladno ice">❄️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌊', event)" data-name="wave talas more voda ocean">🌊</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌈', event)" data-name="rainbow duga boja">🌈</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌴', event)" data-name="palm palma drvo odmor">🌴</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌵', event)" data-name="cactus kaktus pustinja">🌵</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍀', event)" data-name="clover detelina sreća luck">🍀</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍁', event)" data-name="leaf list jesen javor">🍁</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌹', event)" data-name="rose ruža cvet rose">🌹</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🌻', event)" data-name="sunflower suncokret cvet">🌻</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🍄', event)" data-name="mushroom pečurka pecurka gljiva">🍄</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Tech & Gaming</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('📱', event)" data-name="phone telefon mobilni tech">📱</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('💻', event)" data-name="laptop kompjuter racunar tech">💻</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🖥️', event)" data-name="computer monitor ekran">🖥️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🖱️', event)" data-name="mouse miš mis klik">🖱️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('⌨️', event)" data-name="keyboard tastatura pisanje">⌨️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🎮', event)" data-name="game igrica džojstik play">🎮</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🕹️', event)" data-name="joystick džojstik igrica">🕹️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🎧', event)" data-name="headphones slušalice muzika music">🎧</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🎤', event)" data-name="mic mikrofon pevanje">🎤</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('📸', event)" data-name="camera aparat slikanje photo">📸</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🎥', event)" data-name="movie kamera film video">🎥</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🎬', event)" data-name="action klapa film movie">🎬</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('📺', event)" data-name="tv televizor film">📺</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('📡', event)" data-name="satellite satelit signal">📡</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🔋', event)" data-name="battery baterija struja power">🔋</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('⚙️', event)" data-name="gear zupčanik podešavanja settings">⚙️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🔓', event)" data-name="unlock otključano otkljucano">🔓</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🔒', event)" data-name="lock zaključano katanac">🔒</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🔑', event)" data-name="key ključ kljuc">🔑</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🗝️', event)" data-name="key ključ kljuc staro">🗝️</button>
+            </div>
+        </div>
+
+        <div class="emoji-group">
+            <div class="emoji-title">Zastave</div>
+            <div class="emoji-grid">
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇷🇸', event)" data-name="serbia srbija zastava flag rs">🇷🇸</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇭🇷', event)" data-name="croatia hrvatska zastava flag hr">🇭🇷</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇧🇦', event)" data-name="bosnia bosna zastava flag ba">🇧🇦</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇲🇪', event)" data-name="montenegro crna gora zastava flag me">🇲🇪</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇸🇮', event)" data-name="slovenia slovenija zastava flag si">🇸🇮</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇲🇰', event)" data-name="macedonia makedonija zastava flag mk">🇲🇰</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇺🇸', event)" data-name="usa amerika zastava flag us">🇺🇸</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇬🇧', event)" data-name="uk britanija zastava flag gb engleska">🇬🇧</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇩🇪', event)" data-name="germany nemacka nemačka de zastava flag">🇩🇪</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇫🇷', event)" data-name="france francuska fr zastava flag">🇫🇷</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇮🇹', event)" data-name="italy italija it zastava flag">🇮🇹</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇷🇺', event)" data-name="russia rusija ru zastava flag">🇷🇺</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇨🇳', event)" data-name="china kina cn zastava flag">🇨🇳</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇯🇵', event)" data-name="japan jp zastava flag sunce">🇯🇵</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇧🇷', event)" data-name="brazil br zastava flag fudbal">🇧🇷</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🇪🇺', event)" data-name="europe eu evropa unija zastava flag">🇪🇺</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🏁', event)" data-name="finish trka flag zastava cilj race">🏁</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🏴‍☠️', event)" data-name="pirate pirati gusari zastava flag smrt">🏴‍☠️</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🚩', event)" data-name="red flag crvena zastava upozorenje warning">🚩</button>
+                <button type="button" class="emoji-btn" onclick="appendEmoji('🏳️‍🌈', event)" data-name="rainbow duga pride lgbt zastava flag">🏳️‍🌈</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <style>
+
+        .full-wrapper {
+            background: #000 !important;
+            height: 400px;
+        }
+
+        .emoji-container {
+            display: flex;
+            flex-direction: column;
+            /* Rešenje: Fiksna visina ponovo, ali uz justify-content */ 
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(30, 64, 175, 0.3);
+            justify-content: flex-start; /* Drži elemente na vrhu */
+        }
+
+        /* SEARCH BAR - Fiksiran na vrh */
+        .emoji-search-container {
+            width: 100%;
+            flex-shrink: 0; /* Ne dozvoljava search-u da se skupi */
+            padding: 10px 12px;
+            background: #080808;
+            border-bottom: 1px solid rgba(30, 64, 175, 0.4);
+        }
+
+        .search-inner {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        #emojiSearch {
+            width: 100%;
+            height: 36px;
+            background: #000;
+            border: 1px solid #1e40af;
+            color: #fff;
+            padding: 0 10px 0 35px;
+            font-size: 11px;
+            outline: none;
+            border-radius: 4px;
+        }
+
+        /* CONTENT WRAPPER - Ključni deo */
+        .emoji-content-wrapper {
+            flex: 1; /* Ovo forsira wrapper da popuni SVE do dna (svih 400px) */
+            overflow-y: auto;
+            padding: 0 10px 15px 10px; /* 0px gore da ikonice budu uz liniju */
+            background: #000 !important;
+        }
+
+        /* Uklanjanje praznog prostora iznad prve grupe */
+        .emoji-group:first-child {
+            margin-top: 10px; /* Minimalan estetski razmak od linije */
+        }
+
+        .emoji-title { 
+            color: #3b82f6; 
+            font-size: 9px; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            letter-spacing: 0.15em;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            padding-left: 8px;
+            border-left: 2px solid #1e40af;
+            
+        }
+
+        .emoji-grid { 
+            display: grid; 
+            grid-template-columns: repeat(10, 1fr); 
+            gap: 5px; 
+        }
+
+        .emoji-btn { 
+            background: rgba(255,255,255,0.03); 
+            border: 1px solid rgba(255,255,255,0.05); 
+            font-size: 20px; 
+            aspect-ratio: 1/1; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            border-radius: 3px;
+        }
+
+        /* Scrollbar da ne kvari crnu pozadinu */
+        .emoji-content-wrapper::-webkit-scrollbar { width: 5px; }
+        .emoji-content-wrapper::-webkit-scrollbar-track { background: #000; }
+        .emoji-content-wrapper::-webkit-scrollbar-thumb { background: #1e40af; border-radius: 10px; }
+    </style>

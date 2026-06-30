@@ -1,0 +1,89 @@
+{% for komentar in komentari %}
+    {% if not komentar.parent %}
+    <div id="comment-box-{{ komentar.id }}" class="comment-item-wrapper group">
+        <div class="flex items-start gap-3">
+            <a href="/profile/{{ komentar.author.username }}/" class="shrink-0 mt-1">
+                <img src="{% if komentar.author.profile.profile_pic %}{{ komentar.author.profile.profile_pic.url }}{% else %}/media/default_profile_image/default_profile_image.jpg{% endif %}" 
+                     class="w-8 h-8 rounded-full object-cover border border-white/40 shadow-sm" />
+            </a>
+            
+            <div class="flex-1 min-w-0">
+                <div class="bg-[#2a2a2a] p-3 rounded-2xl rounded-tl-none border border-white/10 shadow-md">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-[900] uppercase tracking-wider text-white font-['Outfit']">
+                                {{ komentar.author.username }}
+                            </span>
+                            <span class="text-[8px] font-bold text-gray-500 uppercase font-['JetBrains_Mono'] tracking-tighter">
+                                PRE {{ komentar.created_at|timesince }}
+                            </span>
+                        </div>
+                        
+                        {% if komentar.author == request.user %}
+                        <button onclick="instantDeleteComment('{{ komentar.id }}')" 
+                                class="text-red-500/60 hover:text-red-500 transition-colors p-1">
+                            <span class="material-icons text-[16px]">delete_outline</span>
+                        </button>
+                        {% endif %}
+                    </div>
+                    
+                    <p class="text-[12px] text-white font-[400] uppercase leading-[1.2] tracking-normal break-words not-italic font-['Sniglet']">
+                        {{ komentar.text }}
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-4 mt-1.5 ml-2 font-['Outfit']">
+                    <button onclick="prepareReply('{{ komentar.id }}', '{{ komentar.author.username }}')" 
+                            class="text-[9px] font-[900] uppercase tracking-[2px] text-primary/80 hover:text-primary transition-all">
+                        ODGOVORI
+                    </button>
+
+                    {% if komentar.replies.exists %}
+                    <button onclick="toggleReplies('{{ komentar.id }}')" 
+                            class="text-[9px] font-[900] uppercase tracking-wider text-gray-400 hover:text-white flex items-center gap-1">
+                        <span id="toggle-icon-{{ komentar.id }}" class="material-icons text-[14px]">subdirectory_arrow_right</span>
+                        <span id="toggle-text-{{ komentar.id }}">ODGOVORI ({{ komentar.replies.count }})</span>
+                    </button>
+                    {% endif %}
+                </div>
+
+                <div id="replies-{{ komentar.id }}" class="hidden mt-3 space-y-3 border-l-2 border-white/10 ml-1 pl-4">
+                    {% for reply in komentar.replies.all %}
+                        <div id="comment-box-{{ reply.id }}" class="flex items-start gap-2">
+                            <img src="{% if reply.author.profile.profile_pic %}{{ reply.author.profile.profile_pic.url }}{% else %}/media/default_profile_image/default_profile_image.jpg{% endif %}" 
+                                 class="w-6 h-6 rounded-full object-cover border border-white/20 shrink-0 mt-0.5" />
+                            
+                            <div class="bg-[#333] p-2.5 rounded-xl rounded-tl-none flex-1 border border-white/5">
+                                <div class="flex items-center justify-between mb-0.5">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] font-[900] text-white uppercase font-['Outfit'] tracking-tighter">{{ reply.author.username }}</span>
+                                        <span class="text-[7px] text-gray-500 font-bold font-['JetBrains_Mono']">PRE {{ reply.created_at|timesince }}</span>
+                                    </div>
+                                    {% if reply.author == request.user %}
+                                    <button onclick="instantDeleteComment('{{ reply.id }}')" 
+                                            class="text-red-500/50 hover:text-red-500 transition-colors">
+                                        <span class="material-icons text-[14px]">delete_outline</span>
+                                    </button>
+                                    {% endif %}
+                                </div>
+                                <p class="text-[11px] text-gray-200 font-[400] uppercase leading-[1.2] not-italic font-['Sniglet']">
+                                    <span class="text-primary mr-1 font-[900] font-['Outfit'] text-[10px]">@{{ komentar.author.username }}</span>
+                                    {{ reply.text }}
+                                </p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if not forloop.last %}
+            <div class="h-[1px] bg-white/10 my-5 mx-4"></div>
+        {% endif %}
+    </div>
+    {% endif %}
+{% empty %}
+    <div class="flex flex-col items-center justify-center py-10 font-['Outfit']">
+        <p class="text-[10px] font-[900] uppercase tracking-[5px] text-white/60">TIŠINA</p>
+    </div>
+{% endfor %}

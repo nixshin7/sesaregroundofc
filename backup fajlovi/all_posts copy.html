@@ -1,0 +1,362 @@
+{% extends 'nexus/base.html' %}
+
+{% block navbar %}
+{% endblock navbar %}
+
+{% block content %}
+{% include 'nexus/main_navbar.html' %}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+
+<style>
+    /* --- BAZNI STIL --- */
+    body {
+        background-color: #050505;
+        background-image: linear-gradient(to bottom, rgba(5,5,5,0.85), rgba(5,5,5,0.98)), url('/static/nexus/images/bg.jpg');
+        background-attachment: fixed;
+        background-size: cover;
+    }
+
+    .nav-divider {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #1e40af, transparent);
+        width: 60%;
+        margin: 25px auto 40px auto;
+        opacity: 0.4;
+    }
+
+    /* --- LOADER --- */
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .loader-icon { animation: spin 1s linear infinite; color: #3b82f6; filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5)); }
+    #grid-loader { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; padding: 100px 0; }
+
+    /* EMPTY STATE */
+    #empty-state { grid-column: 1 / -1; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 15px; padding: 100px 0; opacity: 0.3; transition: all 0.3s ease; }
+
+    /* --- TABOVI --- */
+    .tabs-container { display: flex; justify-content: center; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+    .tab-btn {
+        display: flex; 
+        align-items: center; 
+        justify-content: center;
+        gap: 12px;
+        width: 220px; 
+        padding: 12px 18px; 
+        border-radius: 10px; 
+        font-size: 10px; 
+        font-weight: 800; 
+        color: rgba(255,255,255,0.5); 
+        border: 1px solid rgba(255,255,255,0.08); 
+        background: rgba(255,255,255,0.02); 
+        cursor: pointer;
+        transition: all 0.3s ease; 
+        text-transform: uppercase;
+    }
+    .tab-btn i { font-size: 14px; width: 18px; text-align: center; }
+    .tab-btn:hover { background: rgba(30, 64, 175, 0.15); border-color: rgba(59, 130, 246, 0.4); color: white; }
+    .tab-btn.active { color: white; background: rgba(30, 64, 175, 0.3); border-color: #1e40af; }
+    .tab-count { font-family: monospace; opacity: 0.3; margin-left: auto; }
+    .tab-btn.active .tab-count { opacity: 1; color: #3b82f6; }
+
+    /* --- GRID I HOVER --- */
+    .archive-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 280px)); gap: 1.5rem; justify-content: center; padding: 20px; max-width: 1400px; margin: 0 auto; }
+    .post-item { background: rgba(10, 10, 10, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; overflow: hidden; transition: 0.4s ease; cursor: pointer; position: relative; display: none; }
+    .post-item:hover { border-color: rgba(30, 64, 175, 0.8); transform: translateY(-5px); }
+
+    .post-overlay { 
+        position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; 
+        background: rgba(0, 0, 0, 0); opacity: 0; transition: all 0.3s ease; pointer-events: none; z-index: 10;
+    }
+    .post-item:hover .post-overlay { background: rgba(0, 0, 0, 0.4); opacity: 1; }
+    .post-overlay i { color: white; font-size: 32px; filter: drop-shadow(0 0 10px rgba(0,0,0,0.5)); }
+
+    /* --- PROFILNA --- */
+    .user-link { display: flex; align-items: center; gap: 8px; transition: 0.3s ease; text-decoration: none !important; }
+    .profile-img-btn { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.5); object-fit: cover; transition: all 0.3s ease; }
+    .username-txt { color: white; font-weight: 800; font-size: 11px; text-transform: uppercase; transition: 0.3s ease; }
+    .user-link:hover { opacity: 0.8; }
+
+    /* --- MODAL --- */
+    #post-modal { display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0,0,0,0.9); backdrop-filter: blur(15px); align-items: center; justify-content: center; padding: 15px; }
+    .post-window { background: #050505; border: 1px solid rgba(255, 255, 255, 0.1); width: 100%; max-width: 1100px; height: 85vh; border-radius: 20px; display: flex; overflow: hidden; position: relative; }
+    .post-media-side { flex: 1.6; background: #000; display: flex; align-items: center; justify-content: center; }
+    .post-content-side { flex: 1; display: flex; flex-direction: column; background: #080808; border-left: 1px solid rgba(255, 255, 255, 0.1); }
+
+    @media (max-width: 640px) { .post-window { flex-direction: column; height: 95vh; } .post-media-side { height: 40%; } }
+</style>
+
+<div class="min-h-screen">
+    <div class="text-center pt-10 px-5">
+        <a href="{% url 'main' %}" class="inline-flex items-center gap-2 text-white/50 hover:text-white text-[10px] uppercase font-bold tracking-widest mb-4">
+            <i class="fa-solid fa-chevron-left"></i> Nazad
+        </a>
+        <h1 class="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter">CENTRALNA <span class="text-[#1e40af]">ARHIVA</span></h1>
+        
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="filterArchive('all', this)">
+                <i class="fa-solid fa-layer-group"></i> <span class="tab-label">SVE OBJAVE</span> <span id="count-all" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" onclick="filterArchive('image', this)">
+                <i class="fa-solid fa-image"></i> <span class="tab-label">SLIKE</span> <span id="count-image" class="tab-count">0</span>
+            </button>
+            <button class="tab-btn" onclick="filterArchive('video', this)">
+                <i class="fa-solid fa-circle-play"></i> <span class="tab-label">SNIMCI</span> <span id="count-video" class="tab-count">0</span>
+            </button>
+        </div>
+        <div class="nav-divider"></div>
+    </div>
+
+    <div class="pb-20">
+        <div class="archive-grid" id="main-grid">
+            <div id="grid-loader">
+                <i class="fa-solid fa-circle-notch loader-icon text-3xl"></i>
+                <div class="loading-text text-white/40 uppercase text-[11px] font-black tracking-[0.2em]">Učitavanje iz baze podataka...</div>
+            </div>
+
+            <div id="empty-state">
+                <i id="empty-icon" class="fa-solid fa-folder-open text-4xl"></i>
+                <div id="empty-text" class="text-white uppercase text-[11px] font-black tracking-[0.2em]"></div>
+            </div>
+
+            {% for post in feed %}
+            <div class="post-item real-post" 
+                 id="post-card-{% if '.mp4' in post.fajl.url|lower or '.mov' in post.fajl.url|lower %}video{% else %}slika{% endif %}_{{ post.id }}"
+                 data-type="{% if '.mp4' in post.fajl.url|lower or '.mov' in post.fajl.url|lower %}video{% else %}image{% endif %}"
+                 onclick="openPostModal('{{ post.fajl.url }}', '{% if '.mp4' in post.fajl.url|lower or '.mov' in post.fajl.url|lower %}video{% else %}image{% endif %}', '{{ post.naslov|escapejs }}', '{{ post.autor.username }}', '{% if post.autor.profile.profile_pic %}{{ post.autor.profile.profile_pic.url }}{% else %}/media/default_pp.jpg{% endif %}', '{{ post.datum_objave|date:'d.m.Y' }}', '{{ post.id }}')">
+                
+                <div class="p-3 flex items-center justify-between">
+                    <a href="{% url 'profile' post.autor.username %}" class="user-link" onclick="event.stopPropagation()">
+                        <img src="{% if post.autor.profile.profile_pic %}{{ post.autor.profile.profile_pic.url }}{% else %}/media/default_pp.jpg{% endif %}" class="profile-img-btn">
+                        <span class="username-txt">{{ post.autor.username }}</span>
+                    </a>
+                    <div class="flex items-center gap-3">
+                        {% if '.mp4' in post.fajl.url|lower or '.mov' in post.fajl.url|lower %}
+                        <i class="fa-solid fa-volume-xmark text-white/30 text-[10px] mute-control" onclick="toggleGridMute(event, '{{ post.id }}')"></i>
+                        {% endif %}
+                        <span class="text-white text-[9px] font-bold">{{ post.datum_objave|date:'d.m.Y' }}</span>
+                    </div>
+                </div>
+
+                <div class="relative aspect-square overflow-hidden bg-black border-y border-white/5">
+                    {% if '.mp4' in post.fajl.url|lower or '.mov' in post.fajl.url|lower %}
+                        <video id="vid-{{ post.id }}" src="{{ post.fajl.url }}" class="w-full h-full object-cover" muted loop autoplay playsinline></video>
+                        <div class="post-overlay"> <i class="fa-solid fa-play"></i> </div>
+                    {% else %}
+                        <img src="{{ post.fajl.url }}" class="w-full h-full object-cover">
+                        <div class="post-overlay"> <i class="fa-solid fa-magnifying-glass-plus"></i> </div>
+                    {% endif %}
+                </div>
+
+                <div class="p-3 flex justify-between items-center">
+                    <p class="text-[10px] text-white/80 font-bold truncate uppercase max-w-[150px]">{{ post.naslov|default:"Bez Naslova" }}</p>
+                    <div class="flex gap-4 text-white/30 text-[12px]">
+                        <i class="fa-solid fa-heart grid-heart transition-all" onclick="event.stopPropagation()"></i>
+                        <i class="fa-solid fa-bookmark grid-book transition-all" onclick="event.stopPropagation()"></i>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div id="post-modal" onclick="closePostModal()">
+    <div class="post-window shadow-2xl" onclick="event.stopPropagation()">
+        <div id="delete-confirm-modal" style="display: none; position: absolute; inset: 0; background: rgba(5,5,5,0.97); z-index: 10000; align-items: center; justify-content: center; backdrop-filter: blur(12px);">
+            <div class="delete-box text-center">
+                <p class="text-white text-[13px] font-black uppercase mb-10 tracking-[0.2em]">Obrisati objavu?</p>
+                <div class="flex justify-center gap-16">
+                    <i class="fa-solid fa-check text-green-500 text-4xl cursor-pointer hover:scale-125 transition-all" onclick="executeDelete()"></i>
+                    <i class="fa-solid fa-xmark text-white/20 text-4xl cursor-pointer hover:text-white transition-all" onclick="hideDeleteModal()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="post-media-side" id="post-media-content"></div>
+        <div class="post-content-side">
+            <div class="p-4 border-b border-white/5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <a id="modal-user-link" href="" class="user-link">
+                        <img id="modal-author-pic" src="" class="profile-img-btn">
+                        <div>
+                            <span id="modal-author-name" class="username-txt"></span>
+                            <div><span id="modal-post-date" class="text-white text-[8px] font-bold"></span></div>
+                        </div>
+                    </a>
+                </div>
+                <div class="flex items-center gap-4 text-white/40">
+                    <i id="modal-video-expand" class="fa-solid fa-expand hover:text-white cursor-pointer transition-colors text-sm" onclick="toggleFullScreen()" style="display: none;"></i>
+                    <i id="modal-video-mute" class="fa-solid fa-volume-xmark mute-control cursor-pointer transition-colors text-sm" onclick="toggleModalMute(event)" style="display: none;"></i>
+                    <i class="fa-solid fa-bookmark hover:text-[#3b82f6] cursor-pointer transition-colors text-sm"></i>
+                    <i id="modal-delete-icon" class="fa-solid fa-trash-can hover:text-red-500 cursor-pointer transition-colors text-sm" onclick="showDeleteModal()"></i>
+                    <i class="fa-solid fa-xmark text-lg cursor-pointer hover:text-white transition-colors" onclick="closePostModal()"></i>
+                </div>
+            </div>
+            <div id="post-description-text" class="p-5 flex-1 overflow-y-auto text-white/80 text-[12px] uppercase font-bold tracking-tight border-b border-white/5"></div>
+            <div class="p-4 relative bg-black/20">
+                <div id="emoji-picker-container" style="position: absolute; bottom: 85px; right: 20px; z-index: 10001; display: none;"></div>
+                <div class="flex items-center bg-white/5 p-3 rounded-xl gap-3 border border-white/10">
+                    <i class="fa-solid fa-heart text-white/20 hover:text-[#ef4444] cursor-pointer transition text-sm"></i>
+                    <input type="text" id="comment-input" class="bg-transparent border-none text-white flex-1 outline-none text-[11px] font-bold" placeholder="DODAJ KOMENTAR...">
+                    <i class="fa-regular fa-face-smile text-white/40 cursor-pointer hover:text-[#3b82f6] transition" id="emoji-trigger"></i>
+                    <i class="fa-solid fa-feather-pointed text-[#1e40af] cursor-pointer hover:text-[#3b82f6] transition"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let activePostId = null;
+    let pickerInstance = null;
+
+    function checkEmptyState(type) {
+        const emptyState = document.getElementById('empty-state');
+        const emptyText = document.getElementById('empty-text');
+        const emptyIcon = document.getElementById('empty-icon');
+        const visiblePosts = Array.from(document.querySelectorAll('.real-post')).filter(p => p.style.display !== 'none').length;
+
+        if (visiblePosts === 0) {
+            emptyState.style.display = 'flex';
+            if (type === 'all') {
+                emptyText.innerText = "Nema Sadržaja Za Sve";
+                emptyIcon.className = "fa-solid fa-layer-group text-4xl";
+            } else if (type === 'image') {
+                emptyText.innerText = "Nema Dostupnih Slika";
+                emptyIcon.className = "fa-solid fa-image text-4xl";
+            } else if (type === 'video') {
+                emptyText.innerText = "Nema Dostupnih Snimaka";
+                emptyIcon.className = "fa-solid fa-circle-play text-4xl";
+            }
+        } else {
+            emptyState.style.display = 'none';
+        }
+    }
+
+    function updateCounts() {
+        const totalAll = document.querySelectorAll('.real-post').length;
+        const totalImage = document.querySelectorAll('.real-post[data-type="image"]').length;
+        const totalVideo = document.querySelectorAll('.real-post[data-type="video"]').length;
+
+        document.getElementById('count-all').innerText = totalAll;
+        document.getElementById('count-image').innerText = totalImage;
+        document.getElementById('count-video').innerText = totalVideo;
+    }
+
+    function filterArchive(type, btn) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.real-post').forEach(p => {
+            p.style.display = (type === 'all' || p.dataset.type === type) ? 'block' : 'none';
+        });
+        checkEmptyState(type);
+    }
+
+    function openPostModal(url, type, desc, authorName, authorPic, postDate, postId) {
+        activePostId = postId;
+        hideDeleteModal();
+        document.getElementById('modal-author-name').innerText = authorName;
+        document.getElementById('modal-author-pic').src = authorPic;
+        document.getElementById('modal-post-date').innerText = postDate;
+        document.getElementById('post-description-text').innerText = desc || "NEMA DODATNIH INFORMACIJA.";
+        document.getElementById('modal-user-link').href = `/profile/${authorName}/`;
+        const current_user = "{{ request.user.username }}";
+        document.getElementById('modal-delete-icon').style.display = (current_user === authorName) ? 'block' : 'none';
+        const mediaSide = document.getElementById('post-media-content');
+        if (type === 'video') {
+            mediaSide.innerHTML = `<video id="modal-video-player" src="${url}" autoplay loop playsinline style="width:100%; height:100%; object-fit:contain;"></video>`;
+            document.getElementById('modal-video-mute').style.display = 'block';
+            document.getElementById('modal-video-expand').style.display = 'block';
+        } else {
+            mediaSide.innerHTML = `<img src="${url}" style="width:100%; height:100%; object-fit:contain;">`;
+            document.getElementById('modal-video-mute').style.display = 'none';
+            document.getElementById('modal-video-expand').style.display = 'none';
+        }
+        document.getElementById('post-modal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePostModal() { 
+        document.getElementById('post-media-content').innerHTML = ''; 
+        document.getElementById('post-modal').style.display = 'none'; 
+        document.body.style.overflow = 'auto';
+    }
+
+    function showDeleteModal() { document.getElementById('delete-confirm-modal').style.display = 'flex'; }
+    function hideDeleteModal() { document.getElementById('delete-confirm-modal').style.display = 'none'; }
+    function executeDelete() { if(activePostId) window.location.href = `/delete-post/${activePostId}/`; }
+
+    function initEmojiPicker() {
+        if (!pickerInstance) {
+            pickerInstance = new EmojiMart.Picker({
+                onEmojiSelect: (emoji) => {
+                    const input = document.getElementById('comment-input');
+                    input.value += emoji.native;
+                    input.focus();
+                },
+                theme: 'dark'
+            });
+            document.getElementById('emoji-picker-container').appendChild(pickerInstance);
+        }
+    }
+
+    document.getElementById('emoji-trigger')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        initEmojiPicker();
+        const container = document.getElementById('emoji-picker-container');
+        container.style.display = container.style.display === 'block' ? 'none' : 'block';
+    });
+
+    function toggleGridMute(event, postId) {
+        event.stopPropagation();
+        const video = document.getElementById('vid-' + postId);
+        if (video) {
+            video.muted = !video.muted;
+            event.currentTarget.classList.toggle('fa-volume-high', !video.muted);
+            event.currentTarget.classList.toggle('fa-volume-xmark', video.muted);
+        }
+    }
+
+    function toggleModalMute(event) {
+        event.preventDefault(); event.stopPropagation();
+        const video = document.getElementById('modal-video-player');
+        const icon = document.getElementById('modal-video-mute');
+        if (video) {
+            video.muted = !video.muted;
+            icon.classList.toggle('fa-volume-high', !video.muted);
+            icon.classList.toggle('fa-volume-xmark', video.muted);
+        }
+    }
+
+    function toggleFullScreen() {
+        const video = document.getElementById('modal-video-player');
+        if (!video) return;
+        if (video.requestFullscreen) video.requestFullscreen();
+        else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+    }
+
+    // ISPRAVLJENO UCITAVANJE
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const loader = document.getElementById('grid-loader');
+            if(loader) loader.style.display = 'none';
+            
+            // Prikazujemo postove po tacnom redosledu kako su u DOM-u (Django redosled)
+            document.querySelectorAll('.real-post').forEach(p => {
+                p.style.display = 'block';
+            });
+            
+            updateCounts();
+            checkEmptyState('all');
+        }, 800);
+    });
+
+    document.addEventListener('click', (e) => {
+        const container = document.getElementById('emoji-picker-container');
+        if (container && !container.contains(e.target) && e.target.id !== 'emoji-trigger') {
+            container.style.display = 'none';
+        }
+    });
+</script>
+
+{% endblock content %}

@@ -1,0 +1,34 @@
+    /* Ekstremno zbijen grid centriran od sredine */
+    .custom-archive-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        /* Centriranje kartica */
+        gap: 20px;
+        /* Minimalni razmak između objava */
+        margin: 0 auto;
+        max-width: 1400px;
+        /* Širina kontejnera */
+        padding: 0 5px;
+    }
+
+    /* Širina kartice - podesi po želji (npr. 300px ili 350px) */
+    .post-card-item.real-post {
+        width: 100%;
+        max-width: 320px;
+        flex-shrink: 0;
+        margin: 0 !important;
+        /* Ubijamo bilo kakav spoljni margin iz post_card.css */
+    }
+
+    /* Mobilna verzija - dve kartice skoro spojene */
+    @media (max-width: 768px) {
+        .post-card-item.real-post {
+            max-width: calc(50% - 5px);
+            /* Tačno pola ekrana minus pola gapa */
+        }
+
+        .custom-archive-grid {
+            gap: 5px;
+        }
+    }

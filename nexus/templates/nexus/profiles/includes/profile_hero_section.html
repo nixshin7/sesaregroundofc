@@ -1,0 +1,147 @@
+{% load static %}
+
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+<style>
+    /* Globalna primena fonta */
+    .profile-hero-section {
+        font-family: 'Sniglet', cursive !important;
+        font-weight: 400 !important;
+        padding-top: 30px;
+    }
+
+    /* Transparent Window Box - Optimizovan za performanse */
+    .custom-stat-box {
+        background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(15, 23, 42, 0.4)) !important;
+        backdrop-filter: blur(6px); 
+        -webkit-backdrop-filter: blur(6px);
+        
+        border-bottom: 2px solid rgba(30, 64, 175, 0.4) !important; 
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        
+        transition: all 0.3s ease;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 0.5rem;
+        border-radius: 8px;
+    }
+
+    .custom-stat-box:hover {
+        background: rgba(30, 58, 138, 0.4) !important;
+        border-bottom-color: #3b82f6 !important;
+        transform: translateY(-2px);
+    }
+
+    /* Smanjeni tekstovi u statistici */
+    .stat-val {
+        font-size: 1.1rem !important;
+        letter-spacing: 0.05em;
+        color: white;
+    }
+
+    .stat-lbl {
+        font-size: 9px;
+        color: rgba(255, 255, 255, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 2px;
+    }
+
+    /* Dugme Izmeni Profil */
+    .btn-edit-profile {
+        background-color: #1a2a40 !important;
+        color: white !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        font-family: 'Sniglet', cursive !important;
+        font-weight: 400 !important;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        transition: all 0.3s ease !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .btn-edit-profile:hover {
+        background-color: #1e3a8a !important;
+        border-color: #3b82f6 !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-edit-profile .material-icons {
+        font-size: 16px;
+    }
+</style>
+
+<div class="profile-hero-section">
+    <div class="relative w-full h-48 md:h-80 overflow-hidden rounded-xl border border-white/5 bg-neutral-900">
+        <img src="{% if viewed_user.profile.banner %}{{ viewed_user.profile.banner.url }}{% else %}{% static 'nexus/images/default_banner.jpg' %}{% endif %}" 
+             class="w-full h-full object-cover transition-transform duration-[3000ms] hover:scale-110" 
+             alt="Banner">
+    </div>
+
+    <div class="relative flex flex-col items-center -mt-20 md:-mt-24 pb-10 z-10">
+        
+        <div class="avatar">
+            <div class="w-32 md:w-40 rounded-full ring ring-base-400/50 ring-offset-base-400 ring-offset-2 shadow-2xl overflow-hidden bg-neutral-800">
+                <img src="{% if viewed_user.profile.profile_pic %}{{ viewed_user.profile.profile_pic.url }}{% else %}{% static 'nexus/images/default_pp.jpg' %}{% endif %}" 
+                     class="w-full h-full object-cover"
+                     alt="{{ viewed_user.username }}" />
+            </div>
+        </div>
+
+        <h1 class="mt-4 text-3xl md:text-4xl font-bold lowercase tracking-tighter text-white">
+            {{ viewed_user.username }}
+        </h1>
+
+        <div class="flex flex-col md:flex-row gap-3 mt-6 w-full max-w-lg px-4">
+            
+            <div class="custom-stat-box">
+                <span class="stat-lbl">Objave</span>
+                <span class="stat-val" id="count-display">{{ posts_count }}</span>
+            </div>
+            
+            <div class="custom-stat-box">
+                <span class="stat-lbl">Pridružio se</span>
+                <span class="stat-val">{{ viewed_user.date_joined|date:"d.m.Y" }}</span>
+            </div>
+            
+            <div class="custom-stat-box">
+                <span class="stat-lbl">Status</span>
+                <span class="stat-val text-success">AKTIVAN</span>
+            </div>
+            
+        </div>
+
+        <div class="mt-4 w-full max-w-lg px-6 py-10 rounded-xl border border-white/5 shadow-2xl flex flex-col items-center" 
+                    style="background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(15, 23, 42, 0.4)); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 2px solid rgba(255, 255, 255, 0.4); font-family: 'Sniglet', cursive !important; font-weight: 400 !important;">
+                    
+                    <p class="text-[12px] text-blue-400/60 uppercase tracking-[0.3em] mb-2 font-bold" 
+                    style="font-family: 'Sniglet', cursive !important; font-weight: 400 !important;">
+                        Opis Profila
+                    </p>
+                    
+                    <p class="text-[12px] md:text-base text-white/90 text-center leading-relaxed uppercase tracking-wide"
+                    style="font-family: 'Sniglet', cursive !important; font-weight: 400 !important;">
+                        {{ viewed_user.profile.bio|default:"NEMA OPISA" }}
+                    </p>
+                </div>
+
+                {% if request.user == viewed_user %}
+                    <a href="{% url 'edit_profile' %}" 
+                    class="btn-edit-profile w-auto mt-6 justify-center rounded-lg py-2.5 px-6 text-[12px] transition-all duration-300 flex items-center gap-1 group shadow-lg"
+                    style="font-family: 'Sniglet', cursive !important; font-weight: 400 !important;">
+                        <span class="material-icons text-[18px] group-hover:rotate-12 transition-transform p-2">edit_note</span>
+                        <span class="">Izmeni Profil</span>
+                    </a>
+                {% endif %}
+        </div>
+
+    </div>
+</div>

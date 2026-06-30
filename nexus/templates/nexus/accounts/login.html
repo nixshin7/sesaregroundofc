@@ -1,0 +1,105 @@
+{% extends 'nexus/base.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'nexus/css/login.css' %}">
+<script src="{% static 'nexus/js/login.js' %}" defer></script>
+
+<div class="login-fixed-bg">
+    <img src="/media/wallpepers/sung_jinwoo.jpg"
+         alt="Background" 
+         loading="eager" 
+         fetchpriority="high">
+</div>
+
+<div class="login-overlay"></div>
+
+<section class="login-wrapper">
+    <div class="login-glow-center"></div>
+
+    <div class="form-glass-card">
+        <div id="login_spinner" class="login-spinner"></div>
+
+        <div class="text-center mb-8">
+            <h2 class="brand-text text-[24px] tracking-[0.4em] text-white uppercase mb-1">Prijavi se</h2>
+            <div class="mono-text text-[8px] tracking-[0.5em] text-blue-400 uppercase opacity-70">Sistem Autentifikacije</div>
+        </div>
+
+        {% if messages %}
+            <div id="auth-messages-container">
+                {% for message in messages %}
+                    {% if 'login_msg' in message.tags %}
+                        {# Provera nivoa poruke za promenu boje #}
+                        <div class="auth-message mb-6 p-3 mono-text uppercase tracking-widest text-center text-[10px] border 
+                            {% if message.level_tag == 'warning' %}
+                                bg-blue-500/10 border-blue-500/50 text-blue-400
+                            {% else %}
+                                bg-red-500/10 border-red-500/50 text-red-400
+                            {% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form id="loginForm" method="POST" class="space-y-8">
+            {% csrf_token %}
+
+            <div class="relative group">
+                <span class="absolute left-0 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-400 transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+                </span>
+                <input type="text" name="username" id="username_input" placeholder="KORISNIČKO IME" required 
+                    class="luxury-input w-full py-3 pl-8 text-[11px] tracking-widest placeholder-gray-500 text-black">
+            </div>
+
+            <div class="relative group">
+                <span class="absolute left-0 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-400 transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+                </span>
+                <input type="password" name="password" id="password_input" placeholder="LOZINKA" required 
+                    class="luxury-input w-full py-3 pl-8 pr-10 text-[11px] tracking-[0.3em] placeholder-gray-500 text-black">
+                
+                <button type="button" id="toggle_password" class="absolute right-0 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-all opacity-0 pointer-events-none cursor-pointer">
+                    <span id="eye_container">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" /></svg>
+                    </span>
+                </button>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" class="btn-login-action mono-text !py-4 text-[10px] text-white uppercase">
+                    Potvrdi ulaz
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-10 text-center space-y-4">
+            <p class="mono-text text-[9.5px] leading-relaxed text-white/70 uppercase tracking-wider max-w-[280px] mx-auto">
+                Nemaš kreiran nalog? Ispuni formu i pošalji zahtev administratoru.
+            </p>
+            
+            <a href="{% url 'access' %}" class="mono-text text-[9px] tracking-[0.2em] text-blue-400 font-bold hover:text-white transition-all underline underline-offset-4 cursor-pointer uppercase block">
+                POKRENI PROCEDURU PRISTUPA
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const container = document.getElementById('auth-messages-container');
+        if (container) {
+            // Čekaj 4 sekunde pre nego što kreneš sa brisanjem
+            setTimeout(function() {
+                container.style.transition = "opacity 1s ease";
+                container.style.opacity = "0";
+                setTimeout(function() {
+                    container.remove();
+                }, 1000);
+            }, 4000);
+        }
+    });
+</script>
+{% endblock %}

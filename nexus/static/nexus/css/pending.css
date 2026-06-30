@@ -1,0 +1,131 @@
+/* nexus/css/pending.css */
+
+.pending-fixed-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #000;
+}
+
+.pending-fixed-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    filter: brightness(0.25) saturate(1.1);
+    display: block;
+}
+
+.pending-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 10%, rgba(0, 0, 0, 0.5) 50%, #000 90%),
+        linear-gradient(to bottom, #000 0%, transparent 15%, transparent 85%, #000 100%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.login-glow-center {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+    z-index: -1;
+}
+
+.pending-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* KARTICA SA GLATKIM PRELAZOM */
+.form-glass-card {
+    background: rgba(6, 6, 6, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 1);
+    padding: 4rem 2.5rem;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 4px;
+    position: relative;
+    transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    /* Fade efekat */
+    animation: cardPulse 3s ease-in-out infinite;
+}
+
+/* Uklanjamo animaciju na hover ali uz dozvolu tranzicije */
+.form-glass-card:hover {
+    animation: none !important;
+    border-color: rgba(96, 165, 250, 0.8) !important;
+    box-shadow: 0 0 50px rgba(59, 130, 246, 0.4) !important;
+}
+
+/* PLAVI UGLOVI */
+.form-glass-card::before,
+.form-glass-card::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: #60a5fa;
+    border-style: solid;
+    opacity: 0.6;
+}
+
+.form-glass-card::before {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+}
+
+.form-glass-card::after {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+}
+
+/* STIL ZA DUGME (Isto kao access.html) */
+.btn-access-action {
+    background: rgba(30, 64, 175, 0.3);
+    border: 1px solid rgba(96, 165, 250, 0.4);
+    transition: all 0.4s ease;
+    letter-spacing: 0.4em !important;
+    text-decoration: none;
+    /* Uklanja underline sa linka */
+}
+
+.btn-access-action:hover {
+    background: #3b82f6 !important;
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+    border-color: #93c5fd;
+    color: white !important;
+}
+
+/* ANIMACIJA DISANJA */
+@keyframes cardPulse {
+
+    0%,
+    100% {
+        border-color: rgba(96, 165, 250, 0.15);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 1), 0 0 5px rgba(59, 130, 246, 0.05);
+    }
+
+    50% {
+        border-color: rgba(96, 165, 250, 0.5);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 1), 0 0 30px rgba(59, 130, 246, 0.25);
+    }
+}

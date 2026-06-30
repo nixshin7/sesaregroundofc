@@ -1,0 +1,39 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'nexus/css/archive_tabs.css' %}">
+
+<div class="text-center pt-10 px-5 font-['Sniglet']">
+    <a href="{% url 'main' %}" class="inline-flex items-center gap-2 text-white/50 hover:text-white text-[10px] uppercase font-normal tracking-widest mb-4">
+        <i class="fa-solid fa-chevron-left"></i> Nazad
+    </a>
+
+    <h1 class="text-4xl md:text-6xl font-normal text-white uppercase tracking-tighter">
+        CENTRALNA <span class="text-[#1e40af]">ARHIVA</span>
+    </h1>
+    
+    <div class="tabs-container">
+        <button id="btn-all" class="tab-btn active" onclick="filterArchive('all', this)">
+            <i class="fa-solid fa-layer-group"></i> 
+            <span class="tab-label font-normal">SVE OBJAVE</span> 
+            <span id="count-all" class="tab-count">{{ count_all }}</span>
+        </button>
+        <button id="btn-image" class="tab-btn" onclick="filterArchive('image', this)">
+            <i class="fa-solid fa-image"></i> 
+            <span class="tab-label font-normal">SLIKE</span> 
+            <span id="count-image" class="tab-count">{{ count_images }}</span>
+        </button>
+        <button id="btn-video" class="tab-btn" onclick="filterArchive('video', this)">
+            <i class="fa-solid fa-circle-play"></i> 
+            <span class="tab-label font-normal">SNIMCI</span> 
+            <span id="count-video" class="tab-count">{{ count_videos }}</span>
+        </button>
+    </div>
+
+    <div class="nav-divider"></div>
+
+    <div id="empty-state" class="hidden flex-col items-center justify-center py-20 opacity-40">
+        <span id="empty-icon" class="material-icons text-6xl mb-4 text-white">folder_off</span>
+        <p id="empty-text" class="text-white text-xs font-normal uppercase tracking-[0.3em]">
+            Nema sadržaja za prikaz
+        </p>
+    </div>
+</div>

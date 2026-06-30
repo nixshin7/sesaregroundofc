@@ -1,0 +1,111 @@
+<link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+
+<div class="navbar bg-[#080808] border-b border-white/[0.05] sticky top-0 z-10 px-4 font-['Sniglet'] h-16">
+  <div class="flex items-center gap-3 w-fit" onclick="event.stopPropagation();">
+
+    <a id="modal-profile-link" class="relative shrink-0 flex items-center justify-center w-11 h-11 cursor-pointer"
+      onmouseenter="document.getElementById('modal-author-name').style.color='#1e40af'; document.getElementById('modal-ring').style.boxShadow='0 0 0 2px #080808, 0 0 0 4px #1e40af'"
+      onmouseleave="document.getElementById('modal-author-name').style.color=''; document.getElementById('modal-ring').style.boxShadow='0 0 0 2px #080808, 0 0 0 4px #fff'">
+
+      <div id="modal-ring" style="box-shadow: 0 0 0 2px #080808, 0 0 0 4px #ffffffeb;"
+        class="w-9 h-9 rounded-full overflow-hidden bg-[#111] transition-all duration-300">
+        <img id="modal-author-pic" src="" alt="Profile" class="w-full h-full object-cover" />
+      </div>
+      <div class="absolute bottom-1 right-1 w-2.5 h-2.5 bg-[#22c55e] border-2 border-[#080808] rounded-full"></div>
+    </a>
+
+    <div class="flex flex-col min-w-0">
+      <h2 id="modal-author-name"
+        class="text-[13px] font-[400] text-white uppercase truncate transition-colors tracking-wide cursor-pointer w-fit block"
+        onmouseenter="document.getElementById('modal-author-name').style.color='#1e40af'; document.getElementById('modal-ring').style.boxShadow='0 0 0 2px #080808, 0 0 0 4px #1e40af'"
+        onmouseleave="document.getElementById('modal-author-name').style.color=''; document.getElementById('modal-ring').style.boxShadow='0 0 0 2px #080808, 0 0 0 4px #fff'">
+        {{ request.user.username }}
+      </h2>
+      <p id="modal-post-date" class="text-[9px] font-[400] text-white/50 uppercase tracking-widest cursor-default"></p>
+    </div>
+  </div>
+
+  <div class="ml-auto flex items-center gap-1">
+    <button id="modal-save-btn-main"
+      class="btn btn-ghost btn-circle btn-sm text-white/30 hover:text-yellow-500 transition-colors"
+      onclick="handleSaveFromModal(this)">
+      <span id="modal-save-icon" class="material-icons text-[20px]">bookmark_border</span>
+    </button>
+
+    <label for="post-modal" class="btn btn-ghost btn-circle btn-sm">
+      <span class="material-icons text-white/30 hover:text-red-500 transition-colors text-[20px]">close</span>
+    </label>
+  </div>
+</div>
+
+<div id="modal-comments-list"
+  class="flex-1 overflow-y-auto p-5 space-y-6 custom-scrollbar bg-[#080808] font-['Sniglet']">
+
+  <div class="relative pl-4 border-l-2 border-[#1e40af]/30 mb-8 mt-2">
+    <div id="post-description-text"
+      class="text-[13px] font-[400] text-white/90 uppercase tracking-wide leading-relaxed">
+    </div>
+  </div>
+
+  <div id="comments-container-inner" class="space-y-5">
+    <div class="flex justify-center py-10 opacity-20">
+      <span class="loading loading-spinner loading-md text-[#1e40af]"></span>
+    </div>
+  </div>
+</div>
+
+<div class="p-4 border-t border-white/[0.05] bg-[#080808] relative font-['Sniglet']">
+  {% include 'nexus/includes/post_card/post_emoji_picker.html' %}
+
+  <div class="flex items-center gap-3 bg-[#111] rounded-2xl px-4 py-2 w-full border border-white/[0.05]">
+
+    <button class="flex items-center gap-1.5 text-white/30 hover:text-red-500 transition-all group shrink-0"
+      onclick="handleLikeFromModal(this)">
+      <span id="modal-like-icon" class="material-icons text-[20px] group-hover:scale-110">favorite_border</span>
+      <span id="modal-like-count" class="text-[11px] font-[400] tracking-tighter">0</span>
+    </button>
+
+    <div class="w-px h-5 bg-white/10 shrink-0"></div>
+
+    <input id="main-comment-input" type="text" placeholder="OSTAVI KOMENTAR..."
+      class="flex-1 bg-transparent text-[12px] focus:outline-none uppercase font-[400] tracking-wide placeholder:text-white/20 h-8"
+      data-parent-id="" />
+
+    <button class="text-white/30 hover:text-white transition-colors shrink-0 flex items-center justify-center"
+      onclick="toggleEmojiBox(event)">
+      <span class="material-icons text-[20px]">sentiment_satisfied_alt</span>
+    </button>
+
+    <button
+      class="flex items-center justify-center w-8 h-8 rounded-full bg-[#1e40af] text-white hover:bg-blue-600 transition-all shadow-lg active:scale-95 shrink-0"
+      onclick="submitComment()">
+      <span class="material-icons text-[16px] leading-none">rocket_launch</span>
+    </button>
+  </div>
+</div>
+
+<span id="current-user-name" style="display:none;" data-username="{{ request.user.username }}"></span>
+<span id="current-user-pic" style="display:none;"
+  data-avatar="{% if request.user.is_authenticated and request.user.profile.profile_pic %}{{ request.user.profile.profile_pic.url }}{% else %}/media/default_profile_image/default_profile_image.jpg{% endif %}"></span>
+
+<style>
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+  }
+
+  #main-comment-input::placeholder {
+    text-transform: uppercase;
+    font-family: 'Sniglet', cursive;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+</style>

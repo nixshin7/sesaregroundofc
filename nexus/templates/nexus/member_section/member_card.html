@@ -1,0 +1,48 @@
+<div class="member-card group relative p-6 bg-[#070707] border border-white/5 rounded-2xl transition-all duration-500 hover:border-[#3b82f6]/30 hover:-translate-y-2 w-full max-w-[280px] flex flex-col">
+    
+    <div class="flex items-center gap-5 mb-8">
+        <div class="relative w-14 h-14 flex-shrink-0">
+            <div class="absolute inset-0 rounded-full border border-[#3b82f6]/20 group-hover:border-[#3b82f6] transition-colors duration-500"></div>
+            <img src="{{ member.profile.profile_pic.url }}" 
+                 loading="lazy"
+                 class="w-full h-full rounded-full object-cover p-1 transition-transform duration-700 group-hover:scale-110" 
+                 alt="{{ member.username }}">
+            <div class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#3b82f6] border-2 border-[#070707] rounded-full"></div>
+        </div>
+
+        <div class="overflow-hidden">
+            <h4 class="text-[13px] tracking-widest uppercase font-black text-white/90 truncate group-hover:text-white transition-colors">
+                @{{ member.username }}
+            </h4>
+            <p class="text-[8px] text-[#3b82f6] font-black tracking-[0.2em] mt-1 uppercase">
+                {% if member.is_staff %}Administrator{% else %}Aktivni_Član{% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4 py-4 border-y border-white/[0.03]">
+        <div class="flex flex-col">
+            <span class="text-[7px] font-black text-white/20 uppercase tracking-widest mb-1">Objave</span>
+            <span class="text-xs font-mono font-bold text-white group-hover:text-[#3b82f6] transition-colors">
+                {{ member.slika_set.count|add:member.video_set.count }}
+            </span>
+        </div>
+        <div class="flex flex-col border-l border-white/5 pl-4">
+            <span class="text-[7px] font-black text-white/20 uppercase tracking-widest mb-1">U grupi</span>
+            <span class="text-[10px] font-mono font-bold text-white/60">
+                {{ member.date_joined|date:"d.m.Y" }}
+            </span>
+        </div>
+    </div>
+
+    <a href="{% url 'profile' member.username %}" class="mt-6 flex items-center justify-between group/link">
+        <span class="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] group-hover/link:text-white transition-colors">Pogledaj Profil</span>
+        <div class="relative flex items-center justify-center w-8 h-8 rounded-full bg-white/5 transition-all duration-300 group-hover/link:bg-[#3b82f6]">
+            <span class="material-icons text-[18px] text-white/40 group-hover/link:text-white">east</span>
+        </div>
+    </a>
+
+    <span class="absolute top-4 right-4 text-[14px] font-mono font-black text-white/10 group-hover:text-white/60 transition-colors italic">
+        #{{ forloop.counter }}
+    </span>
+</div>

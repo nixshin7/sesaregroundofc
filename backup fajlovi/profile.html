@@ -1,0 +1,637 @@
+{% extends 'nexus/base.html' %}
+
+    {% block content %}
+    <dialog id="media-fullscreen-overlay" class="modal p-0 m-0 w-screen h-screen max-w-none max-h-none border-none bg-black overflow-hidden" style="color: white; z-index: 9999;">
+        <div id="fullscreen-content-holder" class="relative w-full h-full flex items-center justify-center bg-black overflow-hidden">
+            </div>
+        <button onclick="closeFullscreen()" class="absolute top-4 right-4 z-[10000] bg-white/10 hover:bg-white/20 text-white w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-md transition-all border-none cursor-pointer">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+    </dialog>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #000000; color: white; }
+        #media-fullscreen-overlay::backdrop { background: black; opacity: 1; }
+
+        /* CSS KOJI FORSIRA SKROZ FULL SCREEN */
+        #fullscreen-content-holder video, 
+        #fullscreen-content-holder img {
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover; /* Ovo popunjava ceo ekran */
+        }
+
+        /* --- LOADER STIL --- */
+        .icon-circle-dashed {
+            width: 110px; height: 110px; 
+            display: flex; align-items: center; justify-content: center;
+            border: 2px dashed rgba(255, 255, 255, 0.2); border-radius: 50%; 
+            margin: 0 auto 1.5rem auto; position: relative;
+        }
+
+        .loading-circle { 
+            width: 34px; height: 34px; 
+            border: 3px solid rgba(255, 255, 255, 0.1); border-top: 3px solid #ffffff; 
+            border-radius: 50%; animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .loader-container { 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            min-height: 400px; width: 100%; 
+        }
+
+        /* --- OSTALI STILOVI --- */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(37, 99, 235, 0.3); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(37, 99, 235, 0.6); }
+
+        .tab-active { border-bottom: 2px solid #2563eb !important; color: white !important; opacity: 1 !important; }
+        #tab-images, #tab-videos, #tab-saved { cursor: pointer; }
+
+        .grid-item-overlay {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.2); 
+            display: flex; align-items: center; justify-content: center; 
+            opacity: 0; transition: all 0.3s ease; z-index: 10;
+        }
+        .group:hover .grid-item-overlay { opacity: 1; }
+        .group:hover img, .group:hover video { transform: scale(1.05); }
+
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        .fab-pulse { animation: pulse-blue 2s infinite; }
+
+        .comment-user-link { display: flex; align-items: center; gap: 10px; text-decoration: none; transition: all 0.3s ease; cursor: pointer; width: fit-content; }
+        .comment-avatar { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid white; transition: all 0.3s ease; object-fit: cover; }
+        .comment-username { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: white; transition: all 0.3s ease; }
+        
+        .modal-user-link { display: flex; align-items: center; gap: 0.75rem; transition: all 0.3s ease; text-decoration: none; }
+        .modal-user-link .avatar div { --tw-ring-color: rgba(255, 255, 255, 0.4); transition: all 0.3s ease; }
+        .modal-user-link:hover .avatar div { --tw-ring-color: #2563eb !important; }
+
+        .is-liked i { color: #ef4444 !important; font-weight: 900 !important; }
+        .is-saved i { color: #eab308 !important; font-weight: 900 !important; }
+        
+        .btn-like-post { cursor: pointer !important; position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; }
+        .btn-like-post i { font-size: 28px; transition: transform 0.2s; }
+        #like-count { position: absolute; font-size: 8px; font-weight: 900; color: rgba(255,255,255,0.5); pointer-events: none; margin-top: 1px; }
+
+        .comment-input-wrapper {
+            display: flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 1rem; padding: 0.5rem; 
+            transition: all 0.3s ease; width: 100%; box-sizing: border-box;
+        }
+        #comment-input { background: transparent; border: none !important; outline: none !important; flex: 1; min-width: 0; padding: 0 4px; color: white; }
+
+        .btn-send-square {
+            width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
+            background: rgba(255, 255, 255, 0.05); border-radius: 10px; transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.05); flex-shrink: 0; 
+            cursor: pointer;
+        }
+        /* HOVER FIX ZA SEND DUGME */
+        .btn-send-square:hover {
+            border-color: #2563eb !important;
+            color: #2563eb !important;
+            background: rgba(37, 99, 235, 0.1) !important;
+        }
+
+        .comment-item { margin-bottom: 1.5rem; border-left: 2px solid rgba(255,255,255,0.05); padding-left: 12px; }
+        .comment-text { font-size: 11px; font-weight: 500; text-transform: uppercase; color: rgba(255,255,255,0.85); line-height: 1.4; margin-top: 4px; }
+
+        .btn-reply { font-size: 8px; font-weight: 900; color: #2563eb; text-transform: uppercase; cursor: pointer; margin-top: 6px; }
+        .show-replies { font-size: 8px; font-weight: 900; color: rgba(255,255,255,0.4); text-transform: uppercase; cursor: pointer; margin-top: 10px; }
+        .replies-container { margin-left: 20px; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 15px; margin-top: 10px; display: none; }
+
+        .emoji-popup {
+            display: none; position: absolute; background: #080808; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px;
+            padding: 16px; width: 280px; max-height: 300px; z-index: 100; flex-direction: column; 
+            overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,1); backdrop-filter: blur(20px);
+        }
+        #emoji-picker-add { bottom: 100%; right: 0; margin-bottom: 15px; }
+        #emoji-picker { bottom: 85px; right: 20px; }
+
+        .emoji-popup span { cursor: pointer; font-size: 1.3rem; transition: transform 0.2s; display: inline-block; padding: 6px; }
+        .emoji-category-title { font-size: 8px; text-transform: uppercase; font-weight: 900; color: rgba(255,255,255,0.3); margin: 15px 0 8px 0; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 12px; }
+        .emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; }
+
+        .preview-box-contain { width: 100%; height: 400px; background: #000; display: flex; align-items: center; justify-content: center; position: relative; }
+        .content-hidden { display: none !important; }
+
+        /* MUTE BUTTON STIL */
+        .video-controls-overlay { position: absolute; bottom: 20px; left: 20px; z-index: 50; }
+        .btn-mute { background: rgba(0,0,0,0.5); width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; backdrop-filter: blur(10px); cursor: pointer; transition: 0.3s; }
+        .btn-mute:hover { background: rgba(255,255,255,0.1); }
+
+        /* CSS KOJI PAMETNO PRIKAZUJE FULL SCREEN */
+        #fullscreen-content-holder video, 
+        #fullscreen-content-holder img {
+        width: 100vw;
+        height: 100vh;
+        /* 'contain' čuva proporcije slike bez sečenja i rastezanja */
+        object-fit: contain; 
+        background-color: black; /* Osigurava da je pozadina iza slike uvek crna */
+}
+    </style>
+
+    <div class="min-h-screen bg-[#000000] text-white pb-32">
+        <div class="max-w-5xl mx-auto px-4 pt-4">
+            {% include 'nexus/includes/profile_header.html' %}
+
+            <div class="flex justify-center gap-6 md:gap-12 border-b border-white/10 mt-10">
+                <button id="tab-images" class="pb-3 text-[11px] uppercase font-black tracking-[0.2em] border-b-2 border-transparent text-white/30 hover:text-white transition-all flex items-center gap-2 tab-active" onclick="switchTab('images')">
+                    <i class="fa-solid fa-table-cells text-sm"></i> Slike
+                </button>
+                <button id="tab-videos" class="pb-3 text-[11px] uppercase font-black tracking-[0.2em] border-b-2 border-transparent text-white/30 hover:text-white transition-all flex items-center gap-2" onclick="switchTab('videos')">
+                    <i class="fa-solid fa-clapperboard text-sm"></i> Snimci
+                </button>
+                <button id="tab-saved" class="pb-3 text-[11px] uppercase font-black tracking-[0.2em] border-b-2 border-transparent text-white/30 hover:text-white transition-all flex items-center gap-2" onclick="switchTab('saved')">
+                    <i class="fa-solid fa-bookmark text-sm"></i> Sačuvano
+                </button>
+            </div>
+
+            <div id="main-loader" class="loader-container mt-12 text-white/60">
+                <div class="icon-circle-dashed">
+                    <div class="loading-circle"></div>
+                </div>
+                <p class="text-[9px] uppercase font-black tracking-[0.4em]">Inicijalizacija sistema...</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mt-8 content-hidden" id="content-images">
+                {% if user_posts %}
+                    {% for post in user_posts %}
+                        <div class="group relative aspect-square bg-neutral-950 overflow-hidden cursor-pointer rounded-lg border border-white/5" 
+                            onclick="openPostModal('{{ post.fajl.url }}', 'image', '{{ post.naslov|escapejs }}', '{{ post.autor.username }}', '{{ post.autor.profile.profile_pic.url }}', '{{ post.datum_objave|date:'d.m.Y' }}', '{{ post.id }}')">
+                            <div class="grid-item-overlay text-white text-xl"><i class="fa-solid fa-magnifying-glass"></i></div>
+                            <img src="{{ post.fajl.url }}" class="w-full h-full object-cover transition-transform duration-700">
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-full py-24 flex flex-col items-center justify-center text-white/30">
+                        <div class="icon-circle-dashed"><i class="fa-solid fa-image text-4xl"></i></div>
+                        <p class="uppercase tracking-[0.3em] text-[10px] font-black">Nema objavljenih slika</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mt-8 content-hidden" id="content-videos">
+                {% if user_posts_video %}
+                    {% for post in user_posts_video %}
+                        <div class="group relative aspect-square bg-neutral-950 overflow-hidden cursor-pointer rounded-lg border border-white/5"
+                            onclick="openPostModal('{{ post.fajl.url }}', 'video', '{{ post.naslov|escapejs }}', '{{ post.autor.username }}', '{{ post.autor.profile.profile_pic.url }}', '{{ post.datum_objave|date:'d.m.Y' }}', '{{ post.id }}')">
+                            <div class="grid-item-overlay text-white text-xl"><i class="fa-solid fa-play"></i></div>
+                            <video src="{{ post.fajl.url }}" class="w-full h-full object-cover transition-transform duration-700" muted loop playsinline></video>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-full py-24 flex flex-col items-center justify-center text-white/30">
+                        <div class="icon-circle-dashed"><i class="fa-solid fa-clapperboard text-4xl"></i></div>
+                        <p class="uppercase tracking-[0.3em] text-[10px] font-black">Nema objavljenih snimaka</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-4 mt-8 content-hidden" id="content-saved">
+                {% if saved_posts %}
+                    {% for post in saved_posts %}
+                        {% if ".mp4" in post.fajl.url|lower or ".mov" in post.fajl.url|lower or ".webm" in post.fajl.url|lower %}
+                            <div id="saved-card-{{ post.id }}" class="group relative aspect-square bg-neutral-950 overflow-hidden cursor-pointer rounded-lg border border-white/5"
+                                onclick="openPostModal('{{ post.fajl.url }}', 'video', '{{ post.naslov|escapejs }}', '{{ post.autor.username }}', '{{ post.autor.profile.profile_pic.url }}', '{{ post.datum_objave|date:'d.m.Y' }}', '{{ post.id }}')">
+                                <div class="grid-item-overlay text-white text-xl"><i class="fa-solid fa-bookmark"></i></div>
+                                <video src="{{ post.fajl.url }}" class="w-full h-full object-cover" muted loop playsinline></video>
+                            </div>
+                        {% else %}
+                            <div id="saved-card-{{ post.id }}" class="group relative aspect-square bg-neutral-950 overflow-hidden cursor-pointer rounded-lg border border-white/5"
+                                onclick="openPostModal('{{ post.fajl.url }}', 'image', '{{ post.naslov|escapejs }}', '{{ post.autor.username }}', '{{ post.autor.profile.profile_pic.url }}', '{{ post.datum_objave|date:'d.m.Y' }}', '{{ post.id }}')">
+                                <div class="grid-item-overlay text-white text-xl"><i class="fa-solid fa-bookmark"></i></div>
+                                <img src="{{ post.fajl.url }}" class="w-full h-full object-cover">
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-full py-24 flex flex-col items-center justify-center text-white/30" id="saved-empty-msg">
+                        <div class="icon-circle-dashed"><i class="fa-solid fa-bookmark text-4xl"></i></div>
+                        <p class="uppercase tracking-[0.3em] text-[10px] font-black">Nema sačuvanih stavki</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-8 right-8 z-[50]">
+        <button class="btn btn-primary btn-circle btn-lg fab-pulse border-none shadow-2xl" onclick="document.getElementById('add_post_modal').showModal()">
+            <i class="fa-solid fa-plus text-2xl text-white"></i>
+        </button>
+    </div>
+
+    <dialog id="post_modal_daisy" class="modal backdrop-blur-md">
+        <div class="modal-box p-0 max-w-5xl h-[90vh] md:h-[85vh] bg-[#080808] border border-white/10 flex flex-col md:flex-row overflow-hidden rounded-3xl">
+            <div class="h-[45%] md:h-full md:flex-[1.6] bg-black flex items-center justify-center relative overflow-hidden" 
+                id="modal-media-wrap" 
+                ondblclick="openFullscreen()"></div>
+
+            <div class="flex-1 flex flex-col border-t md:border-t-0 md:border-l border-white/10 bg-[#080808] min-h-0 overflow-hidden">
+                <div class="p-4 flex items-center justify-between border-b border-white/5 shrink-0">
+                    <div class="flex flex-col">
+                        <a id="m-profile-link" href="#" class="modal-user-link">
+                            <div class="avatar"><div class="w-9 rounded-full ring ring-offset-2 ring-offset-black overflow-hidden transition-all duration-300"><img id="m-pic-img" src="" class="object-cover" /></div></div>
+                            <p id="m-user" class="font-black text-[11px] uppercase tracking-widest text-white transition-colors duration-300"></p>
+                        </a>
+                        <p id="m-date" class="text-[10px] text-white font-black uppercase mt-1 ml-12 opacity-60"></p>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button class="btn btn-sm btn-circle btn-ghost text-white/30" onclick="openFullscreen()"><i class="fa-solid fa-expand text-xs"></i></button>
+                        <button id="btn-save-post" class="btn btn-sm btn-circle btn-ghost text-white/30 transition-all" onclick="toggleSave()">
+                            <i class="fa-regular fa-bookmark text-sm"></i>
+                        </button>
+                        <button id="btn-delete-post" onclick="document.getElementById('confirmDeleteModal').showModal()" class="btn btn-sm btn-circle btn-ghost text-white/30 hover:text-red-500" style="display: none;">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                        <form method="dialog"><button class="btn btn-sm btn-circle btn-ghost text-white/30">✕</button></form>
+                    </div>
+                </div>
+                <div class="p-6 flex-1 overflow-y-auto custom-scrollbar min-h-0">
+                    <div id="m-desc" class="text-[11px] uppercase text-white/90 mb-8 leading-relaxed font-semibold"></div>
+                    <hr class="border-white/5">
+                    <div id="comments-container" class="py-4 flex flex-col"></div>
+                </div>
+                <div class="p-4 border-t border-white/5 bg-black shrink-0 relative">
+                    <div class="comment-input-wrapper">
+                        <button id="btn-like-post" onclick="toggleLike()" class="btn-like-post text-white/30">
+                            <i class="fa-solid fa-heart"></i><span id="like-count">0</span>
+                        </button>
+                        <input type="text" id="comment-input" autocomplete="off" placeholder="OSTAVI KOMENTAR..." class="text-[10px] font-black uppercase flex-1" onkeypress="handleCommentEnter(event)">
+                        <div class="flex items-center gap-1 flex-shrink-0">
+                            <button onclick="toggleEmojiPicker('emoji-picker')" class="btn btn-ghost btn-sm btn-circle text-white/30 hover:text-white transition-colors"><i class="fa-regular fa-face-smile text-lg"></i></button>
+                            <button class="btn-send-square" onclick="submitComment()"><i class="fa-solid fa-paper-plane text-xs"></i></button>
+                        </div>
+                    </div>
+                    <div id="emoji-picker" class="emoji-popup custom-scrollbar"></div>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="add_post_modal" class="modal backdrop-blur-xl p-4 md:p-12">
+        <div class="modal-box p-0 max-w-lg md:max-w-2xl max-h-[95vh] bg-[#080808] border border-white/10 overflow-hidden rounded-3xl flex flex-col">
+            <div class="p-4 border-b border-white/5 flex items-center justify-between shrink-0">
+                <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-white">Nova Objava</h3>
+                <div onclick="closeAndResetModal()" class="btn btn-sm btn-circle btn-ghost text-white/40 cursor-pointer">✕</div>
+            </div>
+            <form action="{% url 'add_image' %}" method="POST" enctype="multipart/form-data" id="add-post-form" class="flex flex-col flex-1 min-h-0">
+                {% csrf_token %}
+                <div class="preview-box-contain cursor-pointer" onclick="document.getElementById('file-input').click()">
+                    <div id="upload-placeholder" class="text-center px-10">
+                        <i class="fa-solid fa-cloud-arrow-up text-2xl opacity-20 mb-4"></i>
+                        <p class="text-[10px] uppercase font-black tracking-widest opacity-20">Odaberi fajl</p>
+                    </div>
+                    <div id="media-preview-container" class="absolute inset-0 flex items-center justify-center p-2 hidden"></div>
+                </div>
+                <input type="file" id="file-input" name="fajl" class="hidden" accept="image/*,video/*" onchange="previewMedia(this)" required>
+                <div class="p-6 shrink-0 bg-[#080808] border-t border-white/5 pb-12 md:pb-8">
+                    <div class="relative w-full">
+                        <textarea name="naslov" id="add-post-desc" class="textarea textarea-ghost w-full bg-white/5 border border-white/5 text-[11px] uppercase font-bold rounded-2xl mb-4 pr-12 no-scrollbar" placeholder="DODAJ OPIS..." rows="2"></textarea>
+                        <div class="absolute right-4 bottom-8">
+                            <i class="fa-regular fa-face-smile text-lg text-white/30 hover:text-white cursor-pointer" onclick="toggleEmojiPicker('emoji-picker-add')"></i>
+                            <div id="emoji-picker-add" class="emoji-popup custom-scrollbar"></div>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <button type="button" class="btn btn-ghost flex-1 uppercase text-[10px] font-black" onclick="closeAndResetModal()">Otkaži</button>
+                        <button type="submit" class="btn btn-primary flex-1 uppercase text-[10px] font-black text-white">Objavi</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="confirmDeleteModal" class="modal backdrop-blur-sm">
+        <div class="modal-box bg-[#0a0a0a] border border-white/10 text-center p-8 rounded-3xl max-w-sm">
+            <div class="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4"><i class="fa-solid fa-trash-can text-2xl"></i></div>
+            <h3 class="font-black uppercase text-[12px] mb-2">Da li ste sigurni?</h3>
+            <p class="text-[9px] uppercase font-bold text-white/40 mb-6">Ova akcija će trajno obrisati objavu.</p>
+            <div class="flex gap-4">
+                <button onclick="document.getElementById('confirmDeleteModal').close()" class="btn btn-ghost flex-1 text-[10px] font-black">ODUSTANI</button>
+                <button onclick="confirmRealDelete()" class="btn btn-error flex-1 text-[10px] font-black text-white">POTVRDI</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        let activePostId = null;
+        let activeReplyId = null;
+        let currentTab = 'images';
+        const emojiData = {
+            "Smajliji": ["😀", "😍", "🔥", "🙌", "😂", "❤️", "👏", "✨", "😊", "😎", "🤩", "🤔", "😳", "😭"],
+            "Simboli": ["❤️", "🧡", "💛", "💚", "💙", "💜", "🖤", "🤍", "🔥", "✨"],
+            "Ruke": ["👍", "👎", "👌", "✌️", "🤞", "🤟", "🤘", "💪", "🙏", "👏", "🙌"]
+        };
+
+        // GASI ZVUK PRI ZATVARANJU MODALA
+        document.getElementById('post_modal_daisy').addEventListener('close', () => {
+            const wrap = document.getElementById('modal-media-wrap');
+            const video = wrap.querySelector('video');
+            if (video) {
+                video.pause();
+                video.src = "";
+                video.load();
+            }
+            wrap.innerHTML = '';
+        });
+
+        // FULLSCREEN LOGIKA
+        function openFullscreen() {
+            const holder = document.getElementById('fullscreen-content-holder');
+            const wrap = document.getElementById('modal-media-wrap');
+            const originalMedia = wrap.querySelector('img, video');
+            if (!originalMedia) return;
+
+            holder.innerHTML = '';
+            const clone = originalMedia.cloneNode(true);
+            if (clone.tagName === 'VIDEO') {
+                clone.controls = false;
+                clone.autoplay = true;
+                clone.muted = originalMedia.muted;
+            }
+            holder.appendChild(clone);
+            
+            const overlay = document.getElementById('media-fullscreen-overlay');
+            overlay.showModal();
+
+            if (holder.requestFullscreen) holder.requestFullscreen();
+            else if (holder.webkitRequestFullscreen) holder.webkitRequestFullscreen();
+        }
+
+        function closeFullscreen() {
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+            document.getElementById('media-fullscreen-overlay').close();
+        }
+
+        // MUTE FIX
+        function toggleVideoMute(btn, videoId) {
+            const v = document.getElementById(videoId);
+            if (v) {
+                v.muted = !v.muted;
+                const icon = btn.querySelector('i');
+                icon.className = v.muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+            }
+        }
+
+        // ORIGINALNE FUNKCIJE - SVE TU
+        function confirmRealDelete() {
+            fetch(`/delete-post/${activePostId}/`, {
+                method: 'POST',
+                headers: { 'X-CSRFToken': '{{ csrf_token }}' }
+            }).then(res => { if (res.ok) location.reload(); });
+        }
+
+        function handleCommentEnter(e) { if (e.key === 'Enter') submitComment(); }
+
+        function focusCommentField(username, commentId) {
+            const input = document.getElementById('comment-input');
+            input.value = `@${username} `;
+            input.focus();
+            activeReplyId = commentId;
+        }
+
+        function submitComment() {
+            const input = document.getElementById('comment-input');
+            const tekst = input.value.trim();
+            if (!tekst || !activePostId) return;
+            const type = document.getElementById('modal-video-element') ? 'video' : 'image';
+            fetch(`/comment/add/${type}/${activePostId}/`, {
+                method: 'POST',
+                headers: { 'X-CSRFToken': '{{ csrf_token }}', 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: `tekst=${encodeURIComponent(tekst)}${activeReplyId ? `&parent_id=${activeReplyId}` : ''}`
+            }).then(() => {
+                input.value = '';
+                activeReplyId = null;
+                loadComments(activePostId, type);
+            });
+        }
+
+        function loadComments(id, type) {
+            fetch(`/comments/get/${type}/${id}/`).then(res => res.json()).then(data => {
+                document.getElementById('like-count').innerText = data.likes_count;
+                const likeBtn = document.getElementById('btn-like-post');
+                if(data.is_liked) likeBtn.classList.add('is-liked'); else likeBtn.classList.remove('is-liked');
+
+                const saveBtn = document.getElementById('btn-save-post');
+                const saveIcon = saveBtn.querySelector('i');
+                if(data.is_saved) {
+                    saveBtn.classList.add('is-saved');
+                    saveIcon.className = 'fa-solid fa-bookmark text-sm';
+                } else {
+                    saveBtn.classList.remove('is-saved');
+                    saveIcon.className = 'fa-regular fa-bookmark text-sm';
+                }
+                
+                const container = document.getElementById('comments-container');
+                const mainComments = data.comments.filter(c => !c.parent_id);
+                const replies = data.comments.filter(c => c.parent_id);
+
+                container.innerHTML = mainComments.map(c => {
+                    const commentReplies = replies.filter(r => r.parent_id == c.id);
+                    const repliesHtml = commentReplies.map(r => `
+                        <div class="mb-4">
+                            <div class="flex items-center gap-2 mb-1">
+                                <img src="${r.user_pic}" class="w-5 h-5 rounded-full object-cover border border-white/20">
+                                <span class="text-[9px] font-black uppercase text-white/50">${r.user}</span>
+                            </div>
+                            <p class="text-[10px] uppercase font-medium text-white/80 pl-7">${r.tekst}</p>
+                        </div>`).join('');
+
+                    return `
+                    <div class="comment-item">
+                        <a href="/profile/${c.user}/" class="comment-user-link">
+                            <img src="${c.user_pic}" class="comment-avatar">
+                            <span class="comment-username">${c.user}</span>
+                        </a>
+                        <p class="comment-text">${c.tekst}</p>
+                        <div class="btn-reply" onclick="focusCommentField('${c.user}', ${c.id})"><i class="fa-solid fa-reply"></i> ODGOVORI</div>
+                        <div class="show-replies" onclick="toggleReplies(${c.id})">
+                            <i class="fa-solid fa-chevron-down"></i> PRIKAŽI ODGOVORE (${commentReplies.length})
+                        </div>
+                        <div class="replies-container" id="replies-${c.id}">${repliesHtml || '<p class="text-[9px] uppercase opacity-30 mt-2">Nema odgovora.</p>'}</div>
+                    </div>`;
+                }).join('');
+            });
+        }
+
+        function openPostModal(url, type, desc, user, pic, date, id) {
+            activePostId = id;
+            activeReplyId = null;
+            document.getElementById('m-user').innerText = user;
+            document.getElementById('m-date').innerText = date;
+            document.getElementById('m-desc').innerText = desc || "NEMA OPISA.";
+            document.getElementById('m-pic-img').src = pic;
+            document.getElementById('m-profile-link').href = '/profile/' + user + '/';
+            
+            const deleteBtn = document.getElementById('btn-delete-post');
+            if (user === "{{ request.user.username }}") deleteBtn.style.display = 'flex'; else deleteBtn.style.display = 'none';
+
+            const wrap = document.getElementById('modal-media-wrap');
+            if(type === 'video') {
+                wrap.innerHTML = `
+                    <video id="modal-video-element" src="${url}" class="w-full h-full object-contain" autoplay loop playsinline></video>
+                    <div class="video-controls-overlay">
+                        <div class="btn-mute" onclick="event.stopPropagation(); toggleVideoMute(this, 'modal-video-element')">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </div>
+                    </div>`;
+            } else {
+                wrap.innerHTML = `<img src="${url}" class="w-full h-full object-contain">`;
+            }
+            loadComments(id, type);
+            document.getElementById('post_modal_daisy').showModal();
+        }
+
+        function toggleLike() {
+            const type = document.getElementById('modal-video-element') ? 'video' : 'image';
+            fetch(`/like/${type}/${activePostId}/`, { method: 'POST', headers: { 'X-CSRFToken': '{{ csrf_token }}' } }).then(() => loadComments(activePostId, type));
+        }
+
+        function toggleSave() {
+            const type = document.getElementById('modal-video-element') ? 'video' : 'image';
+            fetch(`/save/${type}/${activePostId}/`, {   
+                method: 'POST', 
+                headers: { 'X-CSRFToken': '{{ csrf_token }}' } 
+            })
+            .then(res => res.json()) // Pretpostavljamo da tvoj backend vraća JSON sa statusom
+            .then(data => {
+                // Prvo osveži komentare i ikonicu unutar modala
+                loadComments(activePostId, type);
+                
+                // LOGIKA ZA DINAMIČKO OSVEŽAVANJE "SAČUVANO" GRIDA
+                const savedGrid = document.getElementById('content-saved');
+                const existingCard = document.getElementById(`saved-card-${activePostId}`);
+
+                if (existingCard) {
+                    // Ako je već bila tu, a mi smo kliknuli "unsave", obriši je iz grida
+                    existingCard.remove();
+                    
+                    // Ako je grid ostao prazan, prikaži poruku "Nema sačuvanih stavki"
+                    if (savedGrid.querySelectorAll('.group').length === 0) {
+                        const emptyMsg = document.getElementById('saved-empty-msg');
+                        if (emptyMsg) emptyMsg.classList.remove('hidden');
+                    }
+                } else {
+                    // Ako dodajemo u sačuvano, moramo da "kloniramo" karticu iz originalnog grida
+                    // Tražimo originalnu karticu u Images ili Videos gridu
+                    const originalCard = document.querySelector(`[onclick*="'${activePostId}'"]`).closest('.group');
+                    if (originalCard && savedGrid) {
+                        const newCard = originalCard.cloneNode(true);
+                        newCard.id = `saved-card-${activePostId}`; // Dodeljujemo joj ID da bismo mogli da je obrišemo kasnije
+                        
+                        // Menjamo ikonicu u overlay-u da bude bookmark
+                        const overlayIcon = newCard.querySelector('.grid-item-overlay i');
+                        if (overlayIcon) overlayIcon.className = 'fa-solid fa-bookmark';
+                        
+                        // Skloni poruku "Nema sačuvanih stavki" ako postoji
+                        const emptyMsg = document.getElementById('saved-empty-msg');
+                        if (emptyMsg) emptyMsg.style.display = 'none';
+
+                        savedGrid.appendChild(newCard);
+                    }
+                }
+            });
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            ['images', 'videos', 'saved'].forEach(t => {
+                document.getElementById(`content-${t}`).classList.add('content-hidden');
+                document.getElementById(`tab-${t}`).classList.remove('tab-active');
+            });
+            document.getElementById(`content-${tab}`).classList.remove('content-hidden');
+            document.getElementById(`tab-${tab}`).classList.add('tab-active');
+        }
+
+        function initEmojiPickers() {
+            ['emoji-picker', 'emoji-picker-add'].forEach(id => {
+                const picker = document.getElementById(id);
+                if (!picker) return;
+                
+                let html = '';
+                for (const [category, emojis] of Object.entries(emojiData)) {
+                    html += `<div class="emoji-category-title">${category}</div><div class="emoji-grid">`;
+                    emojis.forEach(emoji => {
+                        html += `<span onclick="insertEmoji('${emoji}', '${id}')">${emoji}</span>`;
+                    });
+                    html += `</div>`;
+                }
+                picker.innerHTML = html;
+            });
+        }
+
+        function insertEmoji(emoji, pickerId) {
+            const inputId = (pickerId === 'emoji-picker-add') ? 'add-post-desc' : 'comment-input';
+            const input = document.getElementById(inputId);
+            input.value += emoji;
+            input.focus();
+        }
+
+        function toggleEmojiPicker(id) {
+            const p = document.getElementById(id);
+            const isVisible = p.style.display === 'flex';
+            document.querySelectorAll('.emoji-popup').forEach(el => el.style.display = 'none');
+            p.style.display = isVisible ? 'none' : 'flex';
+        }
+
+        function toggleReplies(id) {
+            const container = document.getElementById(`replies-${id}`);
+            container.style.display = container.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function previewMedia(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const container = document.getElementById('media-preview-container');
+                    const placeholder = document.getElementById('upload-placeholder');
+                    container.innerHTML = input.files[0].type.startsWith('video/') 
+                        ? `<video src="${e.target.result}" class="max-h-full max-w-full rounded-xl" autoplay loop muted></video>`
+                        : `<img src="${e.target.result}" class="max-h-full max-w-full rounded-xl object-contain">`;
+                    placeholder.classList.add('hidden');
+                    container.classList.remove('hidden');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function closeAndResetModal() {
+            document.getElementById('add_post_modal').close();
+            document.getElementById('add-post-form').reset();
+            document.getElementById('media-preview-container').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+        }
+
+        window.onclick = function(event) {
+            if (!event.target.matches('.fa-face-smile') && !event.target.closest('.emoji-popup')) {
+                document.querySelectorAll('.emoji-popup').forEach(p => p.style.display = 'none');
+            }
+        }
+
+        window.addEventListener('load', () => {
+            initEmojiPickers();
+            setTimeout(() => {
+                document.getElementById('main-loader').style.display = 'none';
+                switchTab('images');
+            }, 800);
+        });
+    </script>
+    {% endblock %}

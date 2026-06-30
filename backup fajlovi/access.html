@@ -1,0 +1,229 @@
+{% extends 'nexus/base.html' %}
+
+{% block content %}
+<style>
+    /* POZADINA I MREŽICA */
+    body { background-color: #000; margin: 0; }
+
+    .login-bg-grid {
+        position: fixed;
+        inset: 0;
+        background-image: 
+            linear-gradient(to right, rgba(59, 130, 246, 0.12) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(59, 130, 246, 0.12) 1px, transparent 1px);
+        background-size: 60px 60px;
+        background-position: center center;
+        z-index: -1;
+        -webkit-mask-image: 
+            radial-gradient(circle at center, black 30%, transparent 80%),
+            linear-gradient(to bottom, black 75%, transparent 98%);
+        mask-image: 
+            radial-gradient(circle at center, black 30%, transparent 80%),
+            linear-gradient(to bottom, black 75%, transparent 98%);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+    }
+
+    .login-glow-center {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(circle, rgba(37, 99, 235, 0.07) 0%, transparent 70%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .access-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 0 1.5rem; 
+        min-height: 85vh;
+        position: relative;
+        z-index: 10;
+    }
+
+    /* KARTICA FORMULARA */
+    .form-glass-card {
+        background: rgba(6, 6, 6, 0.85);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(96, 165, 250, 0.3);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 1), 0 0 20px rgba(59, 130, 246, 0.1);
+        padding: 3rem 2.5rem;
+        border-radius: 4px;
+        position: relative;
+        transition: all 0.5s ease;
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .form-glass-card:hover {
+        border-color: rgba(96, 165, 250, 0.6);
+        box-shadow: 0 0 50px rgba(59, 130, 246, 0.2);
+    }
+
+    .form-glass-card::before, .form-glass-card::after {
+        content: ''; position: absolute; width: 20px; height: 20px;
+        transition: all 0.5s ease;
+    }
+    .form-glass-card::before { top: -1px; left: -1px; border-top: 2px solid #60a5fa; border-left: 2px solid #60a5fa; }
+    .form-glass-card::after { bottom: -1px; right: -1px; border-bottom: 2px solid #60a5fa; border-right: 2px solid #60a5fa; }
+
+    .luxury-input {
+        font-family: 'JetBrains Mono', monospace;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        background: transparent;
+        transition: border-color 0.3s ease;
+    }
+    .luxury-input:focus {
+        border-bottom: 1px solid #60a5fa;
+        outline: none;
+    }
+
+    .btn-access-action {
+        background: rgba(30, 64, 175, 0.3);
+        border: 1px solid rgba(96, 165, 250, 0.4);
+        transition: all 0.4s ease;
+        letter-spacing: 0.4em !important;
+        cursor: pointer;
+    }
+    .btn-access-action:hover {
+        background: #3b82f6 !important;
+        box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+        border-color: #93c5fd;
+    }
+
+    input::-ms-reveal, input::-ms-clear { display: none !important; }
+</style>
+
+<section class="access-wrapper">
+    <div class="login-bg-grid"></div>
+    <div class="login-glow-center"></div>
+
+    <div class="form-glass-card">
+        <div class="text-center mb-12">
+            <h2 class="brand-text text-[24px] tracking-[0.5em] text-white uppercase mb-1">Registracija</h2>
+            <div class="mono-text text-[8px] tracking-[0.5em] text-blue-400 uppercase opacity-70">Zahtev za pristup grupi</div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                {% if "access_msg" in message.tags %}
+                    <p class="mono-text text-[10px] text-red-400 tracking-widest uppercase text-center mb-8 border border-red-900/50 py-2 bg-red-900/10">
+                        {{ message }}
+                    </p>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+        <form id="accessForm" method="POST" class="space-y-10">
+            {% csrf_token %}
+
+            <div class="grid grid-cols-2 gap-6">
+                <div class="relative group">
+                    <span class="absolute left-0 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-400 transition-colors">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+                    </span>
+                    <input type="text" name="first_name" placeholder="IME" required 
+                        class="luxury-input w-full py-3 pl-8 uppercase text-[11px] tracking-widest">
+                </div>
+                <div class="relative group">
+                    <span class="absolute left-0 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-400 transition-colors">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 19.5h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>
+                    </span>
+                    <input type="text" name="last_name" placeholder="PREZIME" required 
+                        class="luxury-input w-full py-3 pl-8 uppercase text-[11px] tracking-widest">
+                </div>
+            </div>
+
+            <div class="relative group">
+                <span class="absolute left-0 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-400 transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+                </span>
+                <input type="text" name="username" id="username_input" placeholder="KORISNIČKO IME" required 
+                    class="luxury-input w-full py-3 pl-8 uppercase text-[11px] tracking-widest">
+            </div>
+
+            <div class="relative group">
+                <span class="absolute left-0 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-400 transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" /></svg>
+                </span>
+                <input type="email" name="email" id="email_input" placeholder="EMAIL ADRESA" required 
+                    class="luxury-input w-full py-3 pl-8 uppercase text-[11px] tracking-widest">
+            </div>
+
+            <div class="relative group">
+                <span class="absolute left-0 top-1/2 -translate-y-1/2 text-white/20 group-focus-within:text-blue-400 transition-colors">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+                </span>
+                <input type="password" name="password" id="password_input" placeholder="LOZINKA" required 
+                    autocomplete="off"
+                    class="luxury-input w-full py-3 pl-8 pr-10 text-[11px] tracking-[0.3em]">
+                
+                <button type="button" id="toggle_password" class="absolute right-0 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-all opacity-0 pointer-events-none cursor-pointer">
+                    <span id="eye_container">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" /></svg>
+                    </span>
+                </button>
+            </div>
+
+            <div class="pt-4 flex justify-center">
+                <button type="submit" class="btn-access-action w-full py-4 rounded-sm mono-text text-[10px] text-white uppercase font-bold">
+                    Podnesi Zahtev
+                </button>
+            </div>
+        </form>
+
+        <div class="mt-12 text-center space-y-6">
+            <p class="mono-text text-[9px] tracking-[0.2em] text-white/60 uppercase leading-relaxed">
+                Već imate nalog? <br>
+                <a href="{% url 'login' %}" class="inline-block mt-2 text-blue-400 font-bold hover:text-white transition-all underline underline-offset-4">
+                    POVRATAK NA PRIJAVU
+                </a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+    const accessForm = document.querySelector('#accessForm');
+    const usernameInput = document.querySelector('#username_input');
+    const emailInput = document.querySelector('#email_input');
+    const passwordInput = document.querySelector('#password_input');
+    const toggleBtn = document.querySelector('#toggle_password');
+    const eyeContainer = document.querySelector('#eye_container');
+
+    // SILA U MALA SLOVA PRE SLANJA (Ključna izmena)
+    accessForm.addEventListener('submit', function() {
+        usernameInput.value = usernameInput.value.toLowerCase().trim();
+        emailInput.value = emailInput.value.toLowerCase().trim();
+        passwordInput.value = passwordInput.value.toLowerCase().trim(); // Sređivanje lozinke
+    });
+
+    // PASSWORD TOGGLE LOGIKA
+    const eyeOpen = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M2.036 12.322a1.012 1.012 0 0 1 0-.644C3.301 7.697 7.234 4.5 12 4.5c4.766 0 8.699 3.197 9.964 7.178.07.22.07.456 0 .644-1.265 4.482-5.198 7.678-9.964 7.678-4.766 0-8.699-3.197-9.964-7.178Z" /><path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>`;
+    const eyeClosed = `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" /></svg>`;
+
+    passwordInput.addEventListener('input', function() {
+        if (this.value.length > 0) {
+            toggleBtn.style.opacity = "1";
+            toggleBtn.style.pointerEvents = "auto";
+        } else {
+            toggleBtn.style.opacity = "0";
+            toggleBtn.style.pointerEvents = "none";
+        }
+    });
+
+    toggleBtn.addEventListener('click', function() {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        eyeContainer.innerHTML = isPassword ? eyeOpen : eyeClosed;
+        this.classList.toggle('text-blue-400', isPassword);
+    });
+</script>
+{% endblock %}

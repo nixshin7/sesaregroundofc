@@ -1,0 +1,25 @@
+/* member_shared.css */
+
+.member-card {
+    /* Definišemo transition za sve promene */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, border-color;
+    /* Optimizacija za grafičku karticu */
+}
+
+/* Animacija za pojavljivanje (koju već imaš) */
+@keyframes fadeInMember {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.member-card.show-all {
+    animation: fadeInMember 0.4s ease-out forwards;
+}
